@@ -35,6 +35,8 @@ const RULES_HEADER = GUARD_KIT
     + 'rules_ui.md وحده يُقرأ كاملاً قبل أي عمل على الواجهات.';
 const GUARDED_TOOLS = new Set(['read', 'write', 'edit', 'patch', 'shell', 'grep']);
 const EDIT_TOOLS = new Set(['write', 'edit', 'patch']);
+/** أدوات OpenCode التي تجلب نصاً من الإنترنت؛ أدوات MCP فيه بأسماء خوادمها فلا يمكن تمييزها بالاسم (حد معروف). */
+const FETCH_TOOLS = new Set(['webfetch', 'websearch']);
 const FOLLOW_UP_PREFIX = `⚙️ رسالة آلية من ${GUARD_KIT ? 'الحارس' : 'حماية القالب'} (لا تحتاج رداً منك):\n\n`;
 
 function parseJson(text) {
@@ -175,7 +177,15 @@ export async function createBridge(ctx, { root = ROOT, node = NODE, run = (scrip
 
   await ctx.tool.hook('execute.after', async (event) => {
     pendingAsks.delete(event.id);
-    if (event.status !== 'completed' || !EDIT_TOOLS.has(event.tool)) return;
+    if (event.status !== 'completed') return;
+    if (FETCH_TOOLS.has(event.tool)) {
+      const warning = contextOf(await run('scan-fetched.mjs', {
+        hook_event_name: 'PostToolUse', session_id: event.sessionID, tool_name: event.tool, tool_response: event.result,
+      }));
+      if (warning && Array.isArray(event.result?.content)) event.result.content.push({ type: 'text', text: warning });
+      return;
+    }
+    if (!EDIT_TOOLS.has(event.tool)) return;
     const notes = [];
     // بالتتابع: كل استدعاء يحدّث ملف حالة الجلسة نفسه
     for (const call of singleFileCalls(event.tool, event.input).filter((c) => c.tool !== 'delete')) {

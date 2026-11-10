@@ -65,8 +65,8 @@ check('KIT: the template beginner layer is not copied (no skills, rules files or
   && !p.has('.claude/launchpad/scripts/roadmap') && !p.has('project_map.md'));
 check('KIT: CLAUDE.md untouched', p.read('CLAUDE.md') === '# قواعد مشروعي\n');
 let settings = p.json('.claude/settings.json');
-check('KIT: own hook and permission kept, kit hooks added for the five events', settings.hooks.PostToolUse[0].hooks[0].command === 'echo mine'
-  && settings.permissions.allow.includes('Bash(npm test)') && kitCommands(settings).length === 5, JSON.stringify(settings).slice(0, 500));
+check('KIT: own hook and permission kept, kit hooks added for the five events (six hooks, with the fetch scan)', settings.hooks.PostToolUse[0].hooks[0].command === 'echo mine'
+  && settings.permissions.allow.includes('Bash(npm test)') && kitCommands(settings).length === 6, JSON.stringify(settings).slice(0, 500));
 check('KIT: secrets deny list and status line added', settings.permissions.deny.includes('Read(.env)') && settings.statusLine.command.includes('.claude/launchpad/statusline.mjs'));
 check('KIT: destructive Git and rm -rf ask first, as in the full template', settings.permissions.ask.includes('Bash(git reset --hard:*)') && settings.permissions.ask.includes('Bash(rm -rf:*)'), JSON.stringify(settings.permissions.ask));
 check('KIT: .gitignore gets the state folder', p.read('.gitignore').includes('.claude/state/'));
@@ -112,7 +112,7 @@ p.put('.claude/launchpad/hooks/lib/stale.mjs', '// من إصدار قديم\n');
 p.put('.claude/launchpad.json', JSON.stringify({ mode: 'prototype', checks: [] }));
 r = p.install();
 settings = p.json('.claude/settings.json');
-check('KU: re-run → update message, hooks not duplicated', r.code === 0 && r.out.includes('حُدّثت') && kitCommands(settings).length === 5, r.out);
+check('KU: re-run → update message, hooks not duplicated', r.code === 0 && r.out.includes('حُدّثت') && kitCommands(settings).length === 6, r.out);
 check('KU: files removed by a newer template do not linger', !p.has('.claude/launchpad/hooks/lib/stale.mjs'));
 check('KU: the owner config is never overwritten', p.json('.claude/launchpad.json').mode === 'prototype' && r.out.includes('لم يُمس'), r.out);
 check('KU: .gitignore block not repeated', p.read('.gitignore').split('.claude/state/').length === 2, p.read('.gitignore'));

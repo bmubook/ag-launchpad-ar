@@ -303,6 +303,7 @@ await import('./quality.test.mjs');
 await import('./gate.test.mjs');
 await import('./hosts.test.mjs');
 await import('./attacks.test.mjs');
+await import('./fetched.test.mjs');
 await import('./leaks.test.mjs');
 await import('./release.test.mjs');
 await import('./opencode.test.mjs');

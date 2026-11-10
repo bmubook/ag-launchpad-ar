@@ -72,7 +72,7 @@ export const PROTECTED_INSTRUCTION_PATHS = [
 /** ملفات القالب التي تحتوي عبارات الفحص نفسها كقوائم مرجعية — تأخذ سؤال الحوكمة العادي لا إنذار الحقن. */
 export const INJECTION_SCAN_EXEMPT = [
   /^\.claude\/skills\/(import-skill|db-change|fix|launch-check)\/SKILL\.md$/,
-  /^\.claude\/(launchpad\/)?hooks\/lib\/patterns\.mjs$/,
+  /^\.claude\/(launchpad\/)?hooks\/lib\/(patterns|external-content)\.mjs$/,
   /^rules_security\.md$/,
 ];
 
