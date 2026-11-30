@@ -2,6 +2,7 @@
 name: performance-critic
 description: "Performance Critic — مُراجع الأداء وجودة الكود المستقل في بوابة الإجماع (البند 7)، يستخدمه /consensus-gate لفحص التعديلات للقراءة فقط: file size ceilings, clean code, DRY/SOLID, N+1 queries, bundle size, re-renders, dependencies, tests. يُعيد درجة من 10 وتقريراً بصيغة ثابتة."
 tools: Read, Grep, Glob, Bash
+model: sonnet
 ---
 <div dir="rtl">
 

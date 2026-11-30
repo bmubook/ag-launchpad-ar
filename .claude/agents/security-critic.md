@@ -2,6 +2,7 @@
 name: security-critic
 description: "Security Critic — مُراجع الأمن المستقل في بوابة الإجماع (البند 7)، يستخدمه /consensus-gate لفحص التعديلات للقراءة فقط: secrets, .env, Firebase Security Rules, prompt injection, input validation, authz, SQL/NoSQL injection, XSS/CSRF, dependencies, migrations. يُعيد درجة من 10 وتقريراً بصيغة ثابتة."
 tools: Read, Grep, Glob, Bash
+model: inherit
 ---
 <div dir="rtl">
 

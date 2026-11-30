@@ -2,6 +2,7 @@
 name: ux-critic
 description: "UI/UX Critic — مُراجع تجربة المستخدم والواجهات المستقل في بوابة الإجماع (البند 7)، يستخدمه /consensus-gate لفحص تعديلات الواجهات للقراءة فقط: design tokens, component states, empty state, responsive 375px, WCAG 2.1 AA, RTL, i18n. يُعيد درجة من 10 وتقريراً بصيغة ثابتة."
 tools: Read, Grep, Glob, Bash
+model: sonnet
 ---
 <div dir="rtl">
 
