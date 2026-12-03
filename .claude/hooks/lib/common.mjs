@@ -6,6 +6,7 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync, unlinkSync } from 'node:fs';
 import { join, resolve, relative, basename } from 'node:path';
 import { parseHookInput, toHostOutput } from './host.mjs';
+import { resolveLang } from './i18n.mjs';
 import { GUARD_KIT, kitProjectState } from './kit.mjs';
 
 export const GOVERNANCE_FILES = [
@@ -54,32 +55,32 @@ export function toProjectRelative(filePath) {
 }
 
 const ANCHORS = {
-  projectName: /\*\*اسم المشروع:\*\*[ \t]*(.*)/,
-  projectType: /\*\*طبيعة المشروع:\*\*[ \t]*(.*)/,
-  callSign: /\*\*اسم النداء \(Call Sign\):\*\*[ \t]*(.*)/,
-  mode: /\*\*وضع التشغيل النشط:\*\*[ \t]*(.*)/,
-  phase: /\*\*المرحلة النشطة حالياً:\*\*[ \t]*(.*)/,
-  experience: /\*\*مستوى الخبرة:\*\*[ \t]*(.*)/,
-  learning: /\*\*وضع التعلّم:\*\*[ \t]*(.*)/,
-  suggestions: /\*\*اقتراحات التطوير:\*\*[ \t]*(.*)/,
+  projectName: /(?:<!--\s*key:projectName\s*-->|\*\*(?:اسم المشروع|Project Name|项目名称):\*\*)[ \t]*(.*)/i,
+  projectType: /(?:<!--\s*key:projectType\s*-->|\*\*(?:طبيعة المشروع|Project Type|项目类型):\*\*)[ \t]*(.*)/i,
+  callSign: /(?:<!--\s*key:callSign\s*-->|\*\*(?:اسم النداء \(Call Sign\)|اسم النداء|Call Sign|称呼):\*\*)[ \t]*(.*)/i,
+  mode: /(?:<!--\s*key:mode\s*-->|\*\*(?:وضع التشغيل النشط|Active Mode|运行模式):\*\*)[ \t]*(.*)/i,
+  phase: /(?:<!--\s*key:phase\s*-->|\*\*(?:المرحلة النشطة حالياً|Active Phase|当前阶段):\*\*)[ \t]*(.*)/i,
+  experience: /(?:<!--\s*key:experience\s*-->|\*\*(?:مستوى الخبرة|Experience Level|开发经验):\*\*)[ \t]*(.*)/i,
+  learning: /(?:<!--\s*key:learning\s*-->|\*\*(?:وضع التعلّم|وضع التعلم|Learning Mode|学习模式):\*\*)[ \t]*(.*)/i,
+  suggestions: /(?:<!--\s*key:suggestions\s*-->|\*\*(?:اقتراحات التطوير|Feature Suggestions|改进建议):\*\*)[ \t]*(.*)/i,
 };
 
 function cleanValue(value) {
-  const v = (value || '').trim();
+  const v = (value || '').replace(/<!--\s*key:[^>]+-->/g, '').trim();
   return !v || v.startsWith('[') ? null : v;
 }
 
-/** مفعّل/معطّل مع تجاهل التشكيل (مفعل = مفعّل). null إذا لم يُحدَّد بعد. */
+/** مفعّل/معطّل مع تجاهل التشكيل ودعم الإنجليزية والصينية. null إذا لم يُحدَّد بعد. */
 function toggleValue(value) {
   const plain = (value || '').replace(/[ً-ْ]/g, '');
-  if (/معطل/.test(plain)) return false;
-  if (/مفعل/.test(plain)) return true;
+  if (/معطل|disabled|off|false|关闭|禁用/i.test(plain)) return false;
+  if (/مفعل|enabled|on|true|开启|启用/i.test(plain)) return true;
   return null;
 }
 
 /** يقرأ مراسي project_map.md (الاسم، الطبيعة، اسم النداء، الوضع، المرحلة، التعلّم، الاقتراحات). في الحقيبة: lib/kit.mjs. */
 export function readProjectState() {
-  if (GUARD_KIT) return kitProjectState(projectDir());
+  if (GUARD_KIT) return { ...kitProjectState(projectDir()), lang: resolveLang(projectDir()) };
   const map = readProjectFile('project_map.md') || '';
   const state = {};
   for (const [key, re] of Object.entries(ANCHORS)) {
@@ -89,12 +90,15 @@ export function readProjectState() {
   state.mode = /prototype/i.test(state.mode || '') ? 'prototype' : 'production';
   state.learning = toggleValue(state.learning);
   state.suggestions = toggleValue(state.suggestions);
-  state.backlogOpen = tableRows(map, /أفكار التطوير المستقبلية/)
+  state.backlogOpen = tableRows(map, /أفكار التطوير المستقبلية|Backlog|未来想法|待办/i)
     .filter((cells) => /⬜|🟡/.test(cells[cells.length - 1] || '')).length;
   state.kickedOff = Boolean(state.projectName);
   state.mapFound = map.length > 0;
+  state.lang = resolveLang(projectDir());
   return state;
 }
+
+const EMPTY_ROW = /لا توجد|No (?:entries|flows|lessons|ideas|bugs|decisions)|暂无/i;
 
 /** صفوف جدول Markdown الأول بعد عنوان يطابق headingRe (دون صف العناوين والفاصل). */
 export function tableRows(markdown, headingRe) {
@@ -110,7 +114,7 @@ export function tableRows(markdown, headingRe) {
     if (!isRow && /^#{1,6}\s/.test(line)) break;
     if (isRow) { inTable = true; rows.push(line.trim()); }
   }
-  return rows.slice(2).map(splitRow).filter((cells) => !cells.some((c) => c.includes('لا توجد')));
+  return rows.slice(2).map(splitRow).filter((cells) => !cells.some((c) => EMPTY_ROW.test(c)));
 }
 
 function splitRow(row) {

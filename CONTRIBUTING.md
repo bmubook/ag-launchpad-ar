@@ -10,6 +10,7 @@ Thank you for your interest in **ag-launchpad-ar**, an Arabic-first starter temp
 
 - 🐞 Report bugs and problems (Issues)
 - 💡 Propose new rules or skills
+- 🌍 Add a new language translation (see [TRANSLATING.md](TRANSLATING.md))
 - 📚 Improve documentation (Arabic or English)
 
 ### Open an Issue
@@ -39,6 +40,7 @@ By contributing, you agree that your contributions are licensed under the [MIT L
 
 - 🐞 الإبلاغ عن الأخطاء والمشكلات (Issues)
 - 💡 اقتراح قواعد أو مهارات جديدة
+- 🌍 إضافة ترجمة للغة جديدة (راجع [TRANSLATING.md](TRANSLATING.md))
 - 📚 تحسين التوثيق (بالعربية أو الإنجليزية)
 
 ### فتح Issue

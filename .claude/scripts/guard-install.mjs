@@ -2,81 +2,90 @@
 /**
  * حقيبة الحارس: يركّب حواجز القالب وحدها في مشروع قائم، أو يحدّثها، أو يزيلها.
  * التشغيل من مجلد القالب:
- *   node .claude/scripts/guard-install.mjs <مسار المشروع>            تركيب، أو تحديث إذا كانت مركّبة
- *   node .claude/scripts/guard-install.mjs <مسار المشروع> --remove   إزالة كل ما أضافته الحقيبة
- * يركّبها لـ Claude Code و OpenCode و Cursor معاً. لا يمس كود المشروع ولا CLAUDE.md ولا AGENTS.md، ويدمج إعداداته في
- * .claude/settings.json و .cursor/hooks.json و opencode.json دون حذف ما كتبه صاحب المشروع.
- * رموز الخروج: 0 نجاح، 1 خطأ (يُطبع سببه، ولا يتغير شيء إن كان الخطأ قبل الكتابة).
+ *   node .claude/scripts/guard-install.mjs <مسار المشروع> [--lang ar|en|zh-CN] [--remove]
  */
 import { resolve } from 'node:path';
+import { getLocale, hasLocale, listLocales } from '../hooks/lib/i18n.mjs';
 import { CURSOR_HOOKS, CURSOR_IGNORE, CURSOR_RULES, OPENCODE_CONFIG, OPENCODE_PLUGIN } from './guard-kit/hosts.mjs';
 import { CONFIG_FILE, KIT_DIR, KitError, RULES_FILE, install, remove } from './guard-kit/install.mjs';
 
-const args = process.argv.slice(2);
-const FLAGS = new Set(['--remove', '--help']);
-const target = args.find((arg) => !arg.startsWith('--'));
-const unknown = args.filter((arg) => arg.startsWith('--') && !FLAGS.has(arg));
-const USAGE = [
-  'الاستخدام: node .claude/scripts/guard-install.mjs <مسار مشروعك> [--remove]',
-  '  بلا خيارات: يركّب حقيبة الحارس في المشروع، أو يحدّثها إذا كانت مركّبة.',
-  '  --remove : يزيل الحقيبة وكل ما أضافته.',
-].join('\n');
-
-function checksLines(checks) {
-  if (!checks.length) {
-    return [
-      '⚠️ لم أجد أوامر فحص أعرفها في هذا المشروع، فلن تُفحص التعديلات آلياً حتى تكتبها في',
-      `   ${CONFIG_FILE}، مثلاً: "checks": [{ "step": "test", "run": "pytest -q" }]`,
-    ];
+function parseArgs(argv) {
+  let target = null;
+  let lang = null;
+  let removeMode = false;
+  let help = false;
+  let missingLang = false;
+  const unknown = [];
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === '--remove') removeMode = true;
+    else if (arg === '--help') help = true;
+    else if (arg === '--lang') {
+      if (i + 1 < argv.length && !argv[i + 1].startsWith('--')) { lang = argv[i + 1]; i += 1; }
+      else missingLang = true;
+    } else if (arg.startsWith('--lang=')) {
+      lang = arg.slice(7);
+      if (!lang) missingLang = true;
+    } else if (arg.startsWith('--')) {
+      unknown.push(arg);
+    } else if (!target) {
+      target = arg;
+    }
   }
-  return [
-    'أوامر الفحص التي وجدتُها (يشغّلها الحارس قبل أن يُسمح للوكيل بإعلان النجاح):',
-    ...checks.map((step) => `  • ${step.label}: ${step.cmd}`),
-  ];
+  return { target, lang, removeMode, help, missingLang, unknown };
 }
 
-function printInstall(dir, result) {
+function checksLines(checks, t) {
+  if (!checks.length) return [t('guard.noChecks1'), t('guard.noChecks2', { configFile: CONFIG_FILE })];
+  return [t('guard.checksFound'), ...checks.map((step) => `  • ${step.label}: ${step.cmd}`)];
+}
+
+function printInstall(dir, result, t) {
   const heading = result.previousVersion
-    ? `🛡️ حُدّثت حقيبة الحارس من v${result.previousVersion} إلى v${result.version} في: ${dir}`
-    : `🛡️ رُكّبت حقيبة الحارس v${result.version} في: ${dir}`;
+    ? t('guard.updated', { prev: result.previousVersion, version: result.version, dir })
+    : t('guard.installed', { version: result.version, dir });
   const opencode = result.opencodeJsonc
-    ? `${OPENCODE_PLUGIN} (لم ألمس opencode.jsonc؛ الإضافة نفسها تمنع قراءة ملفات الأسرار)`
-    : `${OPENCODE_PLUGIN} و ${OPENCODE_CONFIG}`;
+    ? t('guard.opencodeJsonc', { plugin: OPENCODE_PLUGIN })
+    : t('guard.opencodeBoth', { plugin: OPENCODE_PLUGIN, config: OPENCODE_CONFIG });
   const lines = [
-    heading, '', 'ما أُضيف إلى المشروع:',
-    `  • ${KIT_DIR}/ — الحواجز وأداة الفحص، للبرامج الثلاثة (لا تعدّل ما فيه؛ التحديث يستبدله)`,
-    `  • ${CONFIG_FILE} — إعداداتك: الوضع وأوامر الفحص وسقف الحجم${result.configCreated ? '' : ' (موجود من قبل، لم يُمس)'}`,
-    `  • لـ Claude Code: .claude/settings.json (دُمجت فيه الحواجز دون حذف شيء) و ${RULES_FILE}`,
-    `  • لـ OpenCode: ${opencode}`,
-    `  • لـ Cursor: ${CURSOR_HOOKS} و ${CURSOR_RULES} و ${CURSOR_IGNORE}`,
+    heading, '', t('guard.addedHeading'),
+    t('guard.addedKit', { kitDir: KIT_DIR }),
+    t('guard.addedConfig', { configFile: CONFIG_FILE, existingNote: result.configCreated ? '' : t('guard.configExistingNote') }),
+    t('guard.addedClaude', { rulesFile: RULES_FILE }),
+    t('guard.addedOpencode', { opencode }),
+    t('guard.addedCursor', { hooks: CURSOR_HOOKS, rules: CURSOR_RULES, ignore: CURSOR_IGNORE }),
   ];
-  if (result.gitignoreAdded) lines.push('  • .gitignore — سطر واحد: .claude/state/');
-  lines.push('', ...checksLines(result.checks), '', 'الخطوة التالية: افتح المشروع في برنامجك (Claude Code أو OpenCode أو Cursor) وابدأ جلسة جديدة.');
-  lines.push('في آخر كل رد عدّل فيه الوكيل كوداً يذكر لك نتيجة الفحص.');
-  lines.push(result.ownStatusLine
-    ? 'ℹ️ سطر الحالة الخاص بك بقي كما هو، فلن تظهر فيه شارة الحارس.'
-    : 'وفي الطرفية يعرضها سطر الحالة أيضاً بجانب «🛡️ الحارس» (تطبيق سطح المكتب لا يعرض سطر الحالة).');
-  lines.push('للتحديث بعد تحديث القالب: أعد الأمر نفسه. للإزالة: أضف --remove.');
+  if (result.gitignoreAdded) lines.push(t('guard.addedGitignore'));
+  lines.push('', ...checksLines(result.checks, t), '', t('guard.nextStep'), t('guard.nextVerify'));
+  lines.push(result.ownStatusLine ? t('guard.ownStatusLine') : t('guard.guardStatusLine'));
+  lines.push(t('guard.updateHint'));
   process.stdout.write(`${lines.join('\n')}\n`);
 }
 
-function printRemoval(dir, result) {
-  const lines = [`🧹 أُزيلت حقيبة الحارس من: ${dir}`, 'حُذفت الحواجز وتعليمات الوكيل، وأُعيدت .claude/settings.json إلى ما كانت عليه قبل الحقيبة.'];
-  if (result.configKept) lines.push(`ℹ️ تركتُ ${CONFIG_FILE} لأن فيه إعداداتك؛ احذفه بنفسك إن لم تعد تحتاجه.`);
+function printRemoval(dir, result, t) {
+  const lines = [t('guard.removed', { dir }), t('guard.removedNote')];
+  if (result.configKept) lines.push(t('guard.configKept', { configFile: CONFIG_FILE }));
   process.stdout.write(`${lines.join('\n')}\n`);
 }
 
 function main() {
-  if (!target || unknown.length || args.includes('--help')) {
-    if (unknown.length) process.stderr.write(`❌ خيار غير معروف: ${unknown.join(' ')}\n`);
-    process.stdout.write(`${USAGE}\n`);
-    process.exitCode = args.includes('--help') && !unknown.length ? 0 : 1;
+  const opts = parseArgs(process.argv.slice(2));
+  const { t } = getLocale(opts.target ? resolve(opts.target) : process.cwd(), opts.lang);
+  if (opts.missingLang || (opts.lang && !hasLocale(opts.lang))) {
+    process.stderr.write(`${t('guard.unknownLang', { lang: opts.lang || '(empty)', available: listLocales().join(', ') })}\n`);
+    process.exitCode = 1;
     return;
   }
-  const dir = resolve(target);
+  if (!opts.target || opts.unknown.length || opts.help) {
+    if (opts.unknown.length) process.stderr.write(`${t('guard.unknownOption', { flags: opts.unknown.join(' ') })}\n`);
+    process.stdout.write(`${t('guard.usage')}\n`);
+    process.exitCode = opts.help && !opts.unknown.length ? 0 : 1;
+    return;
+  }
+  const dir = resolve(opts.target);
   try {
-    if (args.includes('--remove')) printRemoval(dir, remove(dir));
-    else printInstall(dir, install(dir));
+    if (opts.removeMode) printRemoval(dir, remove(dir), t);
+    else printInstall(dir, install(dir, { lang: opts.lang }), t);
   } catch (error) {
     if (!(error instanceof KitError)) throw error;
     process.stderr.write(`❌ ${error.message}\n`);

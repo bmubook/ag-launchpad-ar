@@ -1,194 +1,202 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
-    <title>AG Launchpad AR — مولّد الإقلاع</title>
+    <title>AG Launchpad — Setup Wizard</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="setup-guide/tokens.css">
     <link rel="stylesheet" href="setup-guide/styles.css">
     <script>
-        /* تطبيق الوضع المحفوظ قبل الرسم لتفادي وميض الألوان */
-        try { const t = localStorage.getItem('ag-launchpad-ar.theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) { /* التخزين غير متاح */ }
+        try {
+            const t = localStorage.getItem('ag-launchpad-ar.theme');
+            if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+            const l = localStorage.getItem('ag-launchpad-ar.lang');
+            if (l) { document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr'; }
+        } catch (e) { /* storage unavailable */ }
     </script>
 </head>
 <body>
-<a class="skip-link" href="#wizard">تخطَّ إلى النموذج</a>
+<a class="skip-link" href="#wizard" data-i18n="wizard.skipLink">Skip to form</a>
 
 <header class="topbar">
     <div class="brand">
         <span class="brand-mark" aria-hidden="true">⚡</span>
-        <div><strong>AG Launchpad AR</strong><span class="brand-sub">مولّد الإقلاع — Claude Code و Antigravity و Cursor و OpenCode</span></div>
+        <div><strong>AG Launchpad</strong><span class="brand-sub" data-i18n="wizard.brandSub">Setup Wizard — Claude Code, Antigravity, Cursor & OpenCode</span></div>
     </div>
-    <button type="button" class="icon-btn" id="themeToggle" aria-label="تبديل الوضع الفاتح والداكن"><span id="themeIcon" aria-hidden="true">🌙</span></button>
+    <div class="topbar-actions">
+        <select id="langSelect" class="lang-select" data-i18n-aria="wizard.langLabel" aria-label="Choose language"></select>
+        <button type="button" class="icon-btn" id="themeToggle" data-i18n-aria="wizard.themeToggleAria" aria-label="Toggle light and dark theme"><span id="themeIcon" aria-hidden="true">🌙</span></button>
+    </div>
 </header>
 
 <main class="container" id="wizard">
     <div class="intro">
-        <h1>لنجهّز مشروعك في دقيقتين</h1>
-        <p>أجب عن بضعة أسئلة بسيطة، وسنكتب لك نص البداية جاهزاً للنسخ. إجاباتك تُحفظ تلقائياً على جهازك.</p>
+        <h1 data-i18n="wizard.introHeading">Let's set up your project in two minutes</h1>
+        <p data-i18n="wizard.introLead">Answer a few simple questions and we'll generate a ready-to-paste kickoff prompt. Your answers are auto-saved locally.</p>
     </div>
 
-    <nav class="progress" aria-label="خطوات الإعداد">
-        <div class="progress-label"><span>الخطوة <strong id="stepNow">1</strong> من <strong id="stepTotal">5</strong></span><span id="stepName"></span></div>
+    <nav class="progress" data-i18n-aria="wizard.progressAria" aria-label="Setup steps">
+        <div class="progress-label"><span id="progressLabelText">Step 1 of 5</span><span id="stepName"></span></div>
         <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
         <ol class="progress-steps" id="progressSteps"></ol>
     </nav>
 
     <form id="wizardForm" class="card" novalidate>
-        <!-- الخطوة 1: بيئة العمل -->
+        <!-- Step 1: Environment -->
         <section class="step" data-step="env" aria-labelledby="h-env">
-            <h2 class="step-title" id="h-env" tabindex="-1">أين ستبني مشروعك؟</h2>
-            <p class="step-lead">اختر الأداة التي ستعمل بها. يمكنك تغيير اختيارك لاحقاً.</p>
+            <h2 class="step-title" id="h-env" tabindex="-1" data-i18n="wizard.env.heading">Where will you build your project?</h2>
+            <p class="step-lead" data-i18n="wizard.env.lead">Pick the AI coding tool you'll use. You can switch later.</p>
             <fieldset class="field" data-field="env" aria-describedby="e-env">
-                <legend class="q">بيئة العمل</legend>
+                <legend class="q" data-i18n="wizard.env.legend">Workspace Tool</legend>
                 <div class="choices choices-4">
-                    <label class="choice"><input type="radio" name="env" value="claude"><span class="choice-body"><span class="choice-title">🤖 Claude Code<span class="badge">موصى به</span></span><span class="choice-desc">تطبيق Claude لسطح المكتب (تبويب Code) أو الطرفية</span></span></label>
-                    <label class="choice"><input type="radio" name="env" value="antigravity"><span class="choice-body"><span class="choice-title">⚡ Google Antigravity</span><span class="choice-desc">محرر Antigravity 2.0</span></span></label>
-                    <label class="choice"><input type="radio" name="env" value="cursor"><span class="choice-body"><span class="choice-title">🖱️ Cursor</span><span class="choice-desc">محرر Cursor في وضع Agent — دعم تجريبي</span></span></label>
-                    <label class="choice"><input type="radio" name="env" value="opencode"><span class="choice-body"><span class="choice-title">🧩 OpenCode</span><span class="choice-desc">تطبيق OpenCode 2 لسطح المكتب أو الطرفية — دعم تجريبي</span></span></label>
+                    <label class="choice"><input type="radio" name="env" value="claude"><span class="choice-body"><span class="choice-title"><span data-i18n="wizard.env.claudeTitle">🤖 Claude Code</span><span class="badge" data-i18n="wizard.env.recommendedBadge">Recommended</span></span><span class="choice-desc" data-i18n="wizard.env.claudeDesc">Claude Desktop app (Code tab) or terminal CLI</span></span></label>
+                    <label class="choice"><input type="radio" name="env" value="antigravity"><span class="choice-body"><span class="choice-title" data-i18n="wizard.env.antigravityTitle">⚡ Google Antigravity</span><span class="choice-desc" data-i18n="wizard.env.antigravityDesc">Antigravity 2.0 IDE</span></span></label>
+                    <label class="choice"><input type="radio" name="env" value="cursor"><span class="choice-body"><span class="choice-title" data-i18n="wizard.env.cursorTitle">🖱️ Cursor</span><span class="choice-desc" data-i18n="wizard.env.cursorDesc">Cursor editor in Agent mode — Beta support</span></span></label>
+                    <label class="choice"><input type="radio" name="env" value="opencode"><span class="choice-body"><span class="choice-title" data-i18n="wizard.env.opencodeTitle">🧩 OpenCode</span><span class="choice-desc" data-i18n="wizard.env.opencodeDesc">OpenCode 2 Desktop or CLI — Beta support</span></span></label>
                 </div>
-                <p class="error" id="e-env">اختر بيئة العمل للمتابعة</p>
+                <p class="error" id="e-env" data-i18n="wizard.env.error">Select a workspace tool to continue</p>
             </fieldset>
         </section>
 
-        <!-- الخطوة 2: المشروع -->
+        <!-- Step 2: Project -->
         <section class="step" data-step="project" aria-labelledby="h-project" hidden>
-            <h2 class="step-title" id="h-project" tabindex="-1">حدّثنا عن مشروعك</h2>
-            <p class="step-lead">لا تقلق من التفاصيل التقنية — الوكيل سيسألك عنها لاحقاً في جلسة العصف الذهني.</p>
+            <h2 class="step-title" id="h-project" tabindex="-1" data-i18n="wizard.project.heading">Tell us about your project</h2>
+            <p class="step-lead" data-i18n="wizard.project.lead">Don't worry about technical details — the agent will guide you through them during brainstorming.</p>
             <div class="field" data-field="name">
-                <label class="q" for="name">اسم المشروع</label>
-                <input class="text-input" type="text" id="name" name="name" autocomplete="off" placeholder="مثال: متجر راهو" aria-describedby="e-name">
-                <p class="error" id="e-name">اكتب اسماً لمشروعك</p>
+                <label class="q" for="name" data-i18n="wizard.project.nameLabel">Project Name</label>
+                <input class="text-input" type="text" id="name" name="name" autocomplete="off" data-i18n-placeholder="wizard.project.namePlaceholder" placeholder="e.g., Raho Store" aria-describedby="e-name">
+                <p class="error" id="e-name" data-i18n="wizard.project.nameError">Enter a name for your project</p>
             </div>
             <fieldset class="field" data-field="type" aria-describedby="e-type">
-                <legend class="q">ماذا ستبني؟</legend>
+                <legend class="q" data-i18n="wizard.project.typeLegend">What are you building?</legend>
                 <div class="choices choices-4">
-                    <label class="choice"><input type="radio" name="type" value="web"><span class="choice-body"><span class="choice-title">🌐 تطبيق ويب</span><span class="choice-desc">يعمل في المتصفح على كل الشاشات</span></span></label>
-                    <label class="choice"><input type="radio" name="type" value="flutter"><span class="choice-body"><span class="choice-title">📱 جوال — Flutter</span><span class="choice-desc">Android و iOS بلغة Dart</span></span></label>
-                    <label class="choice"><input type="radio" name="type" value="rn"><span class="choice-body"><span class="choice-title">📱 جوال — React Native</span><span class="choice-desc">Android و iOS بلغة JavaScript</span></span></label>
-                    <label class="choice"><input type="radio" name="type" value="backend"><span class="choice-body"><span class="choice-title">⚙️ باك إند فقط</span><span class="choice-desc">خادم وقاعدة بيانات بلا واجهات</span></span></label>
+                    <label class="choice"><input type="radio" name="type" value="web"><span class="choice-body"><span class="choice-title" data-i18n="wizard.project.webTitle">🌐 Web App</span><span class="choice-desc" data-i18n="wizard.project.webDesc">Runs in the browser across all screen sizes</span></span></label>
+                    <label class="choice"><input type="radio" name="type" value="flutter"><span class="choice-body"><span class="choice-title" data-i18n="wizard.project.flutterTitle">📱 Mobile — Flutter</span><span class="choice-desc" data-i18n="wizard.project.flutterDesc">Android & iOS with Dart</span></span></label>
+                    <label class="choice"><input type="radio" name="type" value="rn"><span class="choice-body"><span class="choice-title" data-i18n="wizard.project.rnTitle">📱 Mobile — React Native</span><span class="choice-desc" data-i18n="wizard.project.rnDesc">Android & iOS with JavaScript</span></span></label>
+                    <label class="choice"><input type="radio" name="type" value="backend"><span class="choice-body"><span class="choice-title" data-i18n="wizard.project.backendTitle">⚙️ Backend Only</span><span class="choice-desc" data-i18n="wizard.project.backendDesc">Server & database with no frontend UI</span></span></label>
                 </div>
-                <p class="error" id="e-type">اختر نوع المشروع</p>
+                <p class="error" id="e-type" data-i18n="wizard.project.typeError">Select a project type</p>
             </fieldset>
             <div class="field" data-field="idea">
-                <label class="q" for="idea">ما فكرتك؟</label>
-                <textarea class="text-input" id="idea" name="idea" placeholder="مثال: تطبيق يربط المرضى بالأطباء لحجز المواعيد، مع إشعارات تذكير ودفع إلكتروني" aria-describedby="h-idea e-idea"></textarea>
-                <p class="hint" id="h-idea">💡 سطران أو ثلاثة تكفي: من المستخدم؟ ما المشكلة؟ ما الحل؟</p>
-                <p class="error" id="e-idea">اكتب فكرتك ولو في سطر واحد</p>
+                <label class="q" for="idea" data-i18n="wizard.project.ideaLabel">What is your idea?</label>
+                <textarea class="text-input" id="idea" name="idea" data-i18n-placeholder="wizard.project.ideaPlaceholder" placeholder="e.g., An app connecting patients with doctors..." aria-describedby="h-idea e-idea"></textarea>
+                <p class="hint" id="h-idea" data-i18n="wizard.project.ideaHint">💡 Two or three sentences are enough: Who is the user? What is the problem? What is the solution?</p>
+                <p class="error" id="e-idea" data-i18n="wizard.project.ideaError">Describe your idea in at least one sentence</p>
             </div>
         </section>
 
-        <!-- الخطوة 3: التصميم (للويب والجوال فقط) -->
+        <!-- Step 3: Design (Web & Mobile only) -->
         <section class="step" data-step="design" aria-labelledby="h-design" hidden>
-            <h2 class="step-title" id="h-design" tabindex="-1">شكل التطبيق</h2>
-            <p class="step-lead">كل الحقول هنا اختيارية — إن تركتها سيختار الوكيل الأنسب لفكرتك.</p>
+            <h2 class="step-title" id="h-design" tabindex="-1" data-i18n="wizard.design.heading">Look & Feel</h2>
+            <p class="step-lead" data-i18n="wizard.design.lead">All fields here are optional — leave any blank and the agent will pick what fits best.</p>
             <div class="field">
-                <label class="q" for="audience">من سيستخدم تطبيقك؟ <span class="optional">(اختياري)</span></label>
-                <textarea class="text-input" id="audience" name="audience" rows="2" placeholder="مثال: أصحاب المطاعم الصغيرة، يحتاجون إدارة الطلبات بسرعة من الجوال"></textarea>
+                <label class="q" for="audience"><span data-i18n="wizard.design.audienceLabel">Who will use your app?</span> <span class="optional" data-i18n="wizard.design.optionalTag">(optional)</span></label>
+                <textarea class="text-input" id="audience" name="audience" rows="2" data-i18n-placeholder="wizard.design.audiencePlaceholder" placeholder="e.g., Small restaurant owners..."></textarea>
             </div>
             <fieldset class="field">
-                <legend class="q">الطابع العام <span class="optional">(اختياري)</span></legend>
+                <legend class="q"><span data-i18n="wizard.design.styleLegend">Visual Tone</span> <span class="optional" data-i18n="wizard.design.optionalTag">(optional)</span></legend>
                 <div class="choices choices-4">
-                    <label class="choice"><input type="radio" name="style" value="احترافي تقني — خطوط نظيفة، ألوان محايدة، يعطي ثقة وجدية"><span class="choice-body"><span class="choice-title">💼 احترافي</span><span class="choice-desc">أعمال وخدمات SaaS</span></span></label>
-                    <label class="choice"><input type="radio" name="style" value="تجاري حيوي — ألوان دافئة وجذابة، يشجع على الشراء والتفاعل"><span class="choice-body"><span class="choice-title">🛒 تجاري</span><span class="choice-desc">متاجر وتسوّق</span></span></label>
-                    <label class="choice"><input type="radio" name="style" value="إبداعي جريء — تدرجات وتأثيرات بصرية، يُبهر المستخدم عند الدخول"><span class="choice-body"><span class="choice-title">✨ إبداعي</span><span class="choice-desc">تسويق ومحتوى إبداعي</span></span></label>
-                    <label class="choice"><input type="radio" name="style" value="رسمي موثوق — هادئ ومنظم، يعطي انطباع الموثوقية والرسمية"><span class="choice-body"><span class="choice-title">🏛️ رسمي</span><span class="choice-desc">حكومي وتعليمي</span></span></label>
+                    <label class="choice"><input type="radio" name="style" value="pro"><span class="choice-body"><span class="choice-title" data-i18n="wizard.design.styleProTitle">💼 Professional</span><span class="choice-desc" data-i18n="wizard.design.styleProDesc">Business & SaaS tools</span></span></label>
+                    <label class="choice"><input type="radio" name="style" value="commerce"><span class="choice-body"><span class="choice-title" data-i18n="wizard.design.styleCommerceTitle">🛒 Commercial</span><span class="choice-desc" data-i18n="wizard.design.styleCommerceDesc">Stores & e-commerce</span></span></label>
+                    <label class="choice"><input type="radio" name="style" value="creative"><span class="choice-body"><span class="choice-title" data-i18n="wizard.design.styleCreativeTitle">✨ Creative</span><span class="choice-desc" data-i18n="wizard.design.styleCreativeDesc">Marketing & expressive media</span></span></label>
+                    <label class="choice"><input type="radio" name="style" value="formal"><span class="choice-body"><span class="choice-title" data-i18n="wizard.design.styleFormalTitle">🏛️ Formal</span><span class="choice-desc" data-i18n="wizard.design.styleFormalDesc">Institutional & educational</span></span></label>
                 </div>
             </fieldset>
             <fieldset class="field">
-                <legend class="q">الوضع البصري <span class="optional">(اختياري)</span></legend>
+                <legend class="q"><span data-i18n="wizard.design.colorModeLegend">Color Mode</span> <span class="optional" data-i18n="wizard.design.optionalTag">(optional)</span></legend>
                 <div class="choices choices-2">
-                    <label class="choice"><input type="radio" name="colorMode" value="وضع فاتح (Light Mode)"><span class="choice-body"><span class="choice-title">☀️ فاتح</span><span class="choice-desc">أوضح للقراءة الطويلة</span></span></label>
-                    <label class="choice"><input type="radio" name="colorMode" value="وضع داكن (Dark Mode)"><span class="choice-body"><span class="choice-title">🌙 داكن</span><span class="choice-desc">أريح للعين في الإضاءة الخافتة</span></span></label>
+                    <label class="choice"><input type="radio" name="colorMode" value="light"><span class="choice-body"><span class="choice-title" data-i18n="wizard.design.lightTitle">☀️ Light</span><span class="choice-desc" data-i18n="wizard.design.lightDesc">Crisper for long reading sessions</span></span></label>
+                    <label class="choice"><input type="radio" name="colorMode" value="dark"><span class="choice-body"><span class="choice-title" data-i18n="wizard.design.darkTitle">🌙 Dark</span><span class="choice-desc" data-i18n="wizard.design.darkDesc">Easier on the eyes in low light</span></span></label>
                 </div>
             </fieldset>
             <div class="field">
-                <label class="q" for="color">لون مفضل <span class="optional">(اختياري)</span></label>
-                <input class="text-input" type="text" id="color" name="color" autocomplete="off" placeholder="مثال: أزرق / أخضر زمردي / #4f46e5">
-                <div class="chips" aria-label="ألوان مقترحة">
-                    <button type="button" class="chip" data-fill="color" data-value="أزرق ملكي #3b82f6"><span class="dot" style="background:#3b82f6"></span>أزرق</button>
-                    <button type="button" class="chip" data-fill="color" data-value="أخضر زمردي #10b981"><span class="dot" style="background:#10b981"></span>زمردي</button>
-                    <button type="button" class="chip" data-fill="color" data-value="بنفسجي #6c63ff"><span class="dot" style="background:#6c63ff"></span>بنفسجي</button>
-                    <button type="button" class="chip" data-fill="color" data-value="برتقالي دافئ #f59e0b"><span class="dot" style="background:#f59e0b"></span>برتقالي</button>
-                    <button type="button" class="chip" data-fill="color" data-value="أحمر مرجاني #ef4444"><span class="dot" style="background:#ef4444"></span>مرجاني</button>
+                <label class="q" for="color"><span data-i18n="wizard.design.colorLabel">Preferred Brand Color</span> <span class="optional" data-i18n="wizard.design.optionalTag">(optional)</span></label>
+                <input class="text-input" type="text" id="color" name="color" autocomplete="off" data-i18n-placeholder="wizard.design.colorPlaceholder" placeholder="e.g., Blue / Emerald / #4f46e5">
+                <div class="chips" data-i18n-aria="wizard.design.chipsAria" aria-label="Suggested colors">
+                    <button type="button" class="chip" data-fill="color" data-i18n-fill="wizard.design.chipBlueVal" data-value="Royal Blue #3b82f6"><span class="dot" style="background:#3b82f6"></span><span data-i18n="wizard.design.chipBlue">Blue</span></button>
+                    <button type="button" class="chip" data-fill="color" data-i18n-fill="wizard.design.chipEmeraldVal" data-value="Emerald Green #10b981"><span class="dot" style="background:#10b981"></span><span data-i18n="wizard.design.chipEmerald">Emerald</span></button>
+                    <button type="button" class="chip" data-fill="color" data-i18n-fill="wizard.design.chipPurpleVal" data-value="Indigo #6c63ff"><span class="dot" style="background:#6c63ff"></span><span data-i18n="wizard.design.chipPurple">Purple</span></button>
+                    <button type="button" class="chip" data-fill="color" data-i18n-fill="wizard.design.chipAmberVal" data-value="Warm Amber #f59e0b"><span class="dot" style="background:#f59e0b"></span><span data-i18n="wizard.design.chipAmber">Amber</span></button>
+                    <button type="button" class="chip" data-fill="color" data-i18n-fill="wizard.design.chipCoralVal" data-value="Coral Red #ef4444"><span class="dot" style="background:#ef4444"></span><span data-i18n="wizard.design.chipCoral">Coral</span></button>
                 </div>
             </div>
         </section>
 
-        <!-- الخطوة 4: طريقة العمل -->
+        <!-- Step 4: Workflow -->
         <section class="step" data-step="work" aria-labelledby="h-work" hidden>
-            <h2 class="step-title" id="h-work" tabindex="-1">كيف تحب أن نعمل معاً؟</h2>
-            <p class="step-lead">هذه الإعدادات تحدد صرامة القواعد ومستوى الشرح الذي ستحصل عليه.</p>
+            <h2 class="step-title" id="h-work" tabindex="-1" data-i18n="wizard.work.heading">How should we work together?</h2>
+            <p class="step-lead" data-i18n="wizard.work.lead">These settings control rule strictness and how detailed explanations should be.</p>
             <fieldset class="field" data-field="level" aria-describedby="e-level">
-                <legend class="q">ما مستوى خبرتك البرمجية؟</legend>
+                <legend class="q" data-i18n="wizard.work.levelLegend">What is your coding experience?</legend>
                 <div class="choices choices-3">
-                    <label class="choice"><input type="radio" name="level" value="مبتدئ تماماً"><span class="choice-body"><span class="choice-title">🌱 مبتدئ تماماً</span><span class="choice-desc">لم أكتب كوداً من قبل</span></span></label>
-                    <label class="choice"><input type="radio" name="level" value="لدي أساسيات"><span class="choice-body"><span class="choice-title">📘 لدي أساسيات</span><span class="choice-desc">جرّبت كوداً بسيطاً (دورة أو درس)، ولم أبنِ تطبيقاً كاملاً بعد</span></span></label>
-                    <label class="choice"><input type="radio" name="level" value="مطوّر"><span class="choice-body"><span class="choice-title">🛠️ مطوّر</span><span class="choice-desc">بنيت تطبيقات من قبل، وأفضّل ردوداً مختصرة</span></span></label>
+                    <label class="choice"><input type="radio" name="level" value="beginner"><span class="choice-body"><span class="choice-title" data-i18n="wizard.work.levelBeginnerTitle">🌱 Complete Beginner</span><span class="choice-desc" data-i18n="wizard.work.levelBeginnerDesc">Never written code before</span></span></label>
+                    <label class="choice"><input type="radio" name="level" value="basics"><span class="choice-body"><span class="choice-title" data-i18n="wizard.work.levelBasicsTitle">📘 Know the Basics</span><span class="choice-desc" data-i18n="wizard.work.levelBasicsDesc">Tried simple tutorials, haven't built a full app yet</span></span></label>
+                    <label class="choice"><input type="radio" name="level" value="developer"><span class="choice-body"><span class="choice-title" data-i18n="wizard.work.levelDevTitle">🛠️ Developer</span><span class="choice-desc" data-i18n="wizard.work.levelDevDesc">Built apps before and prefer concise replies</span></span></label>
                 </div>
-                <p class="hint">🎓 أول خيارين يفعّلان «وضع التعلّم»: شرح مبسّط لكل قرار مهم وقاموس مصطلحات عربي. إن ترددت فاختر «مبتدئ تماماً»، ويمكنك تغييره لاحقاً.</p>
-                <p class="error" id="e-level">اختر مستوى خبرتك</p>
+                <p class="hint" data-i18n="wizard.work.levelHint">🎓 The first two options enable «Learning Mode»...</p>
+                <p class="error" id="e-level" data-i18n="wizard.work.levelError">Select your experience level</p>
             </fieldset>
             <fieldset class="field" data-field="mode" aria-describedby="e-mode">
-                <legend class="q">ما هدفك الآن؟</legend>
+                <legend class="q" data-i18n="wizard.work.modeLegend">What is your goal right now?</legend>
                 <div class="choices choices-2">
-                    <label class="choice"><input type="radio" name="mode" value="prototype"><span class="choice-body"><span class="choice-title">🧪 تجربة سريعة (prototype)</span><span class="choice-desc">نموذج أولي لاختبار الفكرة — قواعد مخففة مع بقاء الحماية الأمنية</span></span></label>
-                    <label class="choice"><input type="radio" name="mode" value="production"><span class="choice-body"><span class="choice-title">🏭 منتج حقيقي (production)<span class="badge">موصى به</span></span><span class="choice-desc">تطبيق سيستخدمه الناس — كل القواعد والمراجعات مفعّلة</span></span></label>
+                    <label class="choice"><input type="radio" name="mode" value="prototype"><span class="choice-body"><span class="choice-title" data-i18n="wizard.work.modeProtoTitle">🧪 Quick Prototype (prototype)</span><span class="choice-desc" data-i18n="wizard.work.modeProtoDesc">Fast validation build — relaxed workflow rules with security guards active</span></span></label>
+                    <label class="choice"><input type="radio" name="mode" value="production"><span class="choice-body"><span class="choice-title"><span data-i18n="wizard.work.modeProdTitle">🏭 Real Product (production)</span><span class="badge" data-i18n="wizard.env.recommendedBadge">Recommended</span></span><span class="choice-desc" data-i18n="wizard.work.modeProdDesc">Production app for real users — full rules and reviews active</span></span></label>
                 </div>
-                <p class="error" id="e-mode">اختر هدفك</p>
+                <p class="error" id="e-mode" data-i18n="wizard.work.modeError">Select your goal</p>
             </fieldset>
             <div class="field" data-field="callSign">
-                <label class="q" for="callSign">بماذا يناديك الوكيل؟</label>
-                <input class="text-input" type="text" id="callSign" name="callSign" autocomplete="off" placeholder="مثال: يا مدير" aria-describedby="h-call e-call">
-                <div class="chips" aria-label="أسماء نداء مقترحة">
-                    <button type="button" class="chip" data-fill="callSign" data-value="يا مدير">يا مدير</button>
-                    <button type="button" class="chip" data-fill="callSign" data-value="يا كابتن">يا كابتن</button>
-                    <button type="button" class="chip" data-fill="callSign" data-value="يا باشمهندس">يا باشمهندس</button>
+                <label class="q" for="callSign" data-i18n="wizard.work.callSignLabel">What should the agent call you?</label>
+                <input class="text-input" type="text" id="callSign" name="callSign" autocomplete="off" data-i18n-placeholder="wizard.work.callSignPlaceholder" placeholder="e.g., Boss" aria-describedby="h-call e-call">
+                <div class="chips" data-i18n-aria="wizard.work.callSignChipsAria" aria-label="Suggested call signs">
+                    <button type="button" class="chip" data-fill="callSign" data-i18n="wizard.work.callSign1" data-i18n-fill="wizard.work.callSign1" data-value="Boss">Boss</button>
+                    <button type="button" class="chip" data-fill="callSign" data-i18n="wizard.work.callSign2" data-i18n-fill="wizard.work.callSign2" data-value="Chief">Chief</button>
+                    <button type="button" class="chip" data-fill="callSign" data-i18n="wizard.work.callSign3" data-i18n-fill="wizard.work.callSign3" data-value="Captain">Captain</button>
                 </div>
-                <p class="hint" id="h-call">💡 يفتتح الوكيل كل رد بهذا الاسم. إذا نسيه يوماً، فهذا يعني أنه فقد السياق — ذكّره بالقواعد.</p>
-                <p class="error" id="e-call">اكتب اسم النداء أو اختر واحداً من المقترحات</p>
+                <p class="hint" id="h-call" data-i18n="wizard.work.callSignHint">💡 The agent opens every reply with this call sign...</p>
+                <p class="error" id="e-call" data-i18n="wizard.work.callSignError">Enter a call sign or pick a suggestion</p>
             </div>
         </section>
 
-        <!-- الخطوة 5: المراجعة -->
+        <!-- Step 5: Review -->
         <section class="step" data-step="review" aria-labelledby="h-review" hidden>
-            <h2 class="step-title" id="h-review" tabindex="-1">راجع إجاباتك</h2>
-            <p class="step-lead">تأكد من البيانات، ثم اضغط «توليد نص البداية».</p>
+            <h2 class="step-title" id="h-review" tabindex="-1" data-i18n="wizard.review.heading">Review Your Answers</h2>
+            <p class="step-lead" data-i18n="wizard.review.lead">Double-check your info, then click «Generate Kickoff Prompt».</p>
             <div class="review" id="reviewList"></div>
         </section>
 
         <div class="nav-buttons">
-            <button type="button" class="btn btn-ghost" id="btnBack">→ السابق</button>
-            <button type="submit" class="btn btn-primary" id="btnNext">التالي ←</button>
+            <button type="button" class="btn btn-ghost" id="btnBack" data-i18n="wizard.nav.back">← Back</button>
+            <button type="submit" class="btn btn-primary" id="btnNext" data-i18n="wizard.nav.next">Next →</button>
         </div>
     </form>
 
-    <!-- النتيجة -->
+    <!-- Result -->
     <section class="result card" id="result" aria-labelledby="h-result" hidden>
         <div class="result-head">
             <span class="result-icon" aria-hidden="true">✓</span>
-            <div><h2 class="step-title" id="h-result" tabindex="-1">نص البداية جاهز</h2><p class="step-lead" id="resultLead"></p></div>
+            <div><h2 class="step-title" id="h-result" tabindex="-1" data-i18n="wizard.result.heading">Your Kickoff Prompt is Ready</h2><p class="step-lead" id="resultLead"></p></div>
         </div>
-        <div class="output" id="output" tabindex="0" aria-label="النص المولَّد"></div>
+        <div class="output" id="output" tabindex="0" data-i18n-aria="wizard.result.outputAria" aria-label="Generated prompt"></div>
         <div class="copy-row">
-            <button type="button" class="btn btn-primary" id="btnCopy">📋 نسخ النص</button>
-            <button type="button" class="btn btn-ghost" id="btnEdit">✏️ تعديل الإجابات</button>
+            <button type="button" class="btn btn-primary" id="btnCopy" data-i18n="wizard.result.copy">📋 Copy Prompt</button>
+            <button type="button" class="btn btn-ghost" id="btnEdit" data-i18n="wizard.result.edit">✏️ Edit Answers</button>
         </div>
-        <div class="next-steps"><h3>ماذا أفعل الآن؟</h3><ol id="nextSteps"></ol></div>
-        <p class="hint"><button type="button" class="btn-link" id="btnReset">🗑️ البدء من جديد بمشروع آخر</button></p>
+        <div class="next-steps"><h3 data-i18n="wizard.result.nextTitle">What do I do next?</h3><ol id="nextSteps"></ol></div>
+        <p class="hint"><button type="button" class="btn-link" id="btnReset" data-i18n="wizard.result.reset">🗑️ Start over with a new project</button></p>
     </section>
 </main>
 
-<footer class="footer">AG Launchpad AR — مولّد الإقلاع v4.0 · يعمل بالكامل على جهازك دون إرسال أي بيانات</footer>
+<footer class="footer" data-i18n="wizard.footer">AG Launchpad — Setup Wizard v4.0 · Runs 100% locally in your browser with zero data sent</footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="setup-guide/locales.js"></script>
 <script src="setup-guide/theme.js"></script>
-<script src="setup-guide/prompts.js"></script>
 <script src="setup-guide/ui.js"></script>
+<script src="setup-guide/prompts.js"></script>
 <script src="setup-guide/app.js"></script>
 </body>
 </html>

@@ -15,6 +15,7 @@ export function freshProject({ kicked = false, mode = 'production', extraChangel
   if (tmp) rmSync(tmp, { recursive: true, force: true });
   tmp = mkdtempSync(join(tmpdir(), 'aglp-'));
   cpSync(join(REPO, '.claude'), join(tmp, '.claude'), { recursive: true, filter: (s) => !s.includes(join('.claude', 'state')) && !s.endsWith('settings.local.json') });
+  cpSync(join(REPO, 'locales'), join(tmp, 'locales'), { recursive: true });
   for (const f of ['master_rules.md', 'rules_security.md', 'rules_code_quality.md', 'rules_workflow.md', 'rules_ui.md', 'decisions_log.md']) {
     if (!missing.includes(f)) writeFileSync(join(tmp, f), `# ${f}\n`);
   }

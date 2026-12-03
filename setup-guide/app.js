@@ -1,4 +1,4 @@
-/* منطق معالج الإقلاع: التنقل بين الخطوات، التحقق، الحفظ التلقائي، المراجعة، التوليد، والوضع الفاتح/الداكن. */
+/* منطق معالج الإقلاع متعدد اللغات: التبديل الفوري للغة والاتجاه، التنقل، التحقق، الحفظ، والمراجعة. */
 (function () {
   'use strict';
 
@@ -6,27 +6,16 @@
   const form = $('wizardForm');
   const DRAFT_KEY = 'ag-launchpad-ar.draft';
   const FIELDS = ['env', 'name', 'type', 'idea', 'audience', 'style', 'colorMode', 'color', 'level', 'mode', 'callSign'];
-
+  const { bundle: BUNDLE, storage, getLang, setLang, t } = window.AGLI18n;
+  const ENV_LABELS = { claude: 'Claude Code', antigravity: 'Google Antigravity', cursor: 'Cursor', opencode: 'OpenCode' };
   const STEPS = [
-    { id: 'env', title: 'بيئة العمل', required: ['env'] },
-    { id: 'project', title: 'المشروع', required: ['name', 'type', 'idea'] },
-    { id: 'design', title: 'التصميم', required: [], when: (d) => d.type !== 'backend' },
-    { id: 'work', title: 'طريقة العمل', required: ['level', 'mode', 'callSign'] },
-    { id: 'review', title: 'المراجعة', required: [] },
+    { id: 'env', required: ['env'] },
+    { id: 'project', required: ['name', 'type', 'idea'] },
+    { id: 'design', required: [], when: (d) => d.type !== 'backend' },
+    { id: 'work', required: ['level', 'mode', 'callSign'] },
+    { id: 'review', required: [] },
   ];
-  const LABELS = {
-    env: { claude: 'Claude Code', antigravity: 'Google Antigravity', cursor: 'Cursor', opencode: 'OpenCode' },
-    type: { web: '🌐 تطبيق ويب', flutter: '📱 جوال — Flutter', rn: '📱 جوال — React Native', backend: '⚙️ باك إند فقط' },
-    mode: { prototype: '🧪 تجربة سريعة (prototype)', production: '🏭 منتج حقيقي (production)' },
-  };
-
   let current = 0;
-
-  const storage = {
-    get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } },
-    set(key, value) { try { localStorage.setItem(key, value); } catch (e) { /* التخزين غير متاح — الصفحة تعمل بدونه */ } },
-    remove(key) { try { localStorage.removeItem(key); } catch (e) { /* تجاهل */ } },
-  };
 
   function data() {
     const values = {};
@@ -38,16 +27,38 @@
   }
 
   const activeSteps = () => { const d = data(); return STEPS.filter((s) => !s.when || s.when(d)); };
+  const stepTitle = (id) => t(`wizard.steps.${id}`);
+  const labelFor = (map, key, fallback = '—') => (key && map[key] ? map[key] : fallback);
+
+  function applyTranslations() {
+    const lang = getLang();
+    const meta = (BUNDLE.locales[lang] || {}).meta || { code: lang, dir: 'ltr' };
+    document.documentElement.lang = meta.code || lang;
+    document.documentElement.dir = meta.dir === 'rtl' ? 'rtl' : 'ltr';
+    if (meta.fontFamily) document.documentElement.style.setProperty('--font-family', meta.fontFamily);
+    document.title = t('wizard.pageTitle');
+
+    document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => { el.placeholder = t(el.dataset.i18nPlaceholder); });
+    document.querySelectorAll('[data-i18n-aria]').forEach((el) => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
+    document.querySelectorAll('[data-i18n-fill]').forEach((el) => { el.dataset.value = t(el.dataset.i18nFill); });
+
+    const steps = activeSteps();
+    if (current >= steps.length) current = steps.length - 1;
+    renderProgress(steps);
+    const step = steps[current];
+    if (step) $('btnNext').textContent = step.id === 'review' ? t('wizard.nav.generate') : t('wizard.nav.next');
+    if (step && step.id === 'review') renderReview();
+    if (!$('result').hidden) generate({ focus: false });
+  }
 
   function renderProgress(steps) {
-    $('stepNow').textContent = String(current + 1);
-    $('stepTotal').textContent = String(steps.length);
-    $('stepName').textContent = steps[current].title;
+    $('progressLabelText').textContent = t('wizard.progressStepOf', { now: current + 1, total: steps.length });
+    $('stepName').textContent = stepTitle(steps[current].id);
     $('progressFill').style.inlineSize = `${((current + 1) / steps.length) * 100}%`;
-    const list = $('progressSteps');
-    list.replaceChildren(...steps.map((s, i) => {
+    $('progressSteps').replaceChildren(...steps.map((s, i) => {
       const li = document.createElement('li');
-      li.textContent = s.title;
+      li.textContent = stepTitle(s.id);
       if (i < current) li.className = 'done';
       if (i === current) li.setAttribute('aria-current', 'step');
       return li;
@@ -60,7 +71,7 @@
     const step = steps[current];
     document.querySelectorAll('.step').forEach((el) => { el.hidden = el.dataset.step !== step.id; });
     $('btnBack').hidden = current === 0;
-    $('btnNext').textContent = step.id === 'review' ? '⚡ توليد نص البداية' : 'التالي ←';
+    $('btnNext').textContent = step.id === 'review' ? t('wizard.nav.generate') : t('wizard.nav.next');
     if (step.id === 'review') renderReview();
     renderProgress(steps);
     saveDraft();
@@ -87,58 +98,58 @@
 
   function renderReview() {
     const d = data();
+    const L = t('wizard.labels');
+    const R = t('wizard.review');
     const goTo = (stepId) => () => showStep(activeSteps().findIndex((s) => s.id === stepId));
-    const reviewGroup = (title, stepId, rows) => window.AGLUI.reviewGroup(title, rows, goTo(stepId));
-    const auto = 'سيختاره الوكيل';
+    const group = (stepId, rows) => window.AGLUI.reviewGroup(stepTitle(stepId), rows, goTo(stepId));
+    const types = { web: L.typeWeb, flutter: L.typeFlutter, rn: L.typeRn, backend: L.typeBackend };
+    const styles = { pro: L.stylePro, commerce: L.styleCommerce, creative: L.styleCreative, formal: L.styleFormal };
+    const modes = { prototype: L.modeProto, production: L.modeProd };
+    const levels = { beginner: L.levelBeginner, basics: L.levelBasics, developer: L.levelDev };
+    const colors = { light: L.colorLight, dark: L.colorDark };
     const groups = [
-      reviewGroup('بيئة العمل', 'env', [['الأداة', LABELS.env[d.env] || '—']]),
-      reviewGroup('المشروع', 'project', [['الاسم', d.name], ['النوع', LABELS.type[d.type] || '—'], ['الفكرة', d.idea]]),
+      group('env', [[R.tool, labelFor(ENV_LABELS, d.env)]]),
+      group('project', [[R.name, d.name], [R.type, labelFor(types, d.type)], [R.idea, d.idea]]),
     ];
     if (d.type !== 'backend') {
-      groups.push(reviewGroup('التصميم', 'design', [
-        ['المستخدم', d.audience || auto], ['الطابع', d.style ? d.style.split(' — ')[0] : auto],
-        ['الوضع البصري', d.colorMode || auto], ['اللون', d.color || auto],
+      groups.push(group('design', [
+        [R.audience, d.audience || R.auto], [R.style, labelFor(styles, d.style, R.auto)],
+        [R.colorMode, labelFor(colors, d.colorMode, R.auto)], [R.color, d.color || R.auto],
       ]));
     }
-    groups.push(reviewGroup('طريقة العمل', 'work', [['الخبرة', d.level], ['الهدف', LABELS.mode[d.mode] || '—'], ['اسم النداء', d.callSign]]));
+    groups.push(group('work', [[R.level, labelFor(levels, d.level)], [R.mode, labelFor(modes, d.mode)], [R.callSign, d.callSign]]));
     $('reviewList').replaceChildren(...groups);
   }
 
-  function generate() {
+  function generate({ focus = true } = {}) {
     const d = data();
-    const env = window.AGL.NEXT_STEPS[d.env] ? d.env : 'antigravity';
+    const env = window.AGL[d.env] ? d.env : 'antigravity';
     $('output').textContent = window.AGL[env](d);
-    $('resultLead').textContent = window.AGL.RESULT_LEADS[env];
-    $('nextSteps').innerHTML = window.AGL.NEXT_STEPS[env].map((s) => `<li>${s}</li>`).join('');
+    $('resultLead').textContent = window.AGL.resultLead(env);
+    $('nextSteps').replaceChildren(...window.AGL.nextSteps(env).map((s) => window.AGLUI.el('li', '', s)));
     form.hidden = true;
     document.querySelector('.progress').hidden = true;
     $('result').hidden = false;
-    $('h-result').focus();
+    if (focus) $('h-result').focus();
   }
 
-  function saveDraft() {
-    storage.set(DRAFT_KEY, JSON.stringify({ values: data(), step: activeSteps()[current].id }));
-  }
+  const saveDraft = () => storage.set(DRAFT_KEY, JSON.stringify({ values: data(), step: activeSteps()[current].id }));
 
   function restoreDraft() {
     let draft = null;
-    try { draft = JSON.parse(storage.get(DRAFT_KEY) || 'null'); } catch (e) { draft = null; }
+    try { draft = JSON.parse(storage.get(DRAFT_KEY) || 'null'); } catch { draft = null; }
     if (!draft || !draft.values) return 0;
     for (const [name, value] of Object.entries(draft.values)) {
       const el = form.elements[name];
       if (!el || !value) continue;
-      if (el instanceof RadioNodeList) {
-        const radio = [...el].find((r) => r.value === value);
-        if (radio) radio.checked = true;
-      } else {
-        el.value = value;
-      }
+      if (el instanceof RadioNodeList) { const r = [...el].find((x) => x.value === value); if (r) r.checked = true; }
+      else el.value = value;
     }
     return Math.max(0, activeSteps().findIndex((s) => s.id === draft.step));
   }
 
   function resetAll() {
-    if (!window.confirm('هل تريد مسح كل الإجابات والبدء من جديد؟')) return;
+    if (!window.confirm(t('wizard.result.resetConfirm'))) return;
     storage.remove(DRAFT_KEY);
     form.reset();
     FIELDS.forEach((name) => setInvalid(name, false));
@@ -148,18 +159,30 @@
     showStep(0);
   }
 
-  // ── الأحداث ──
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
+  function initLanguagePicker() {
+    const select = $('langSelect');
+    if (!select) return;
+    select.replaceChildren(...BUNDLE.order.map((code) => {
+      const opt = document.createElement('option');
+      opt.value = code;
+      opt.textContent = ((BUNDLE.locales[code] || {}).meta || {}).nativeName || code;
+      return opt;
+    }));
+    select.value = getLang();
+    select.addEventListener('change', () => { if (setLang(select.value)) applyTranslations(); });
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
     const step = activeSteps()[current];
-    if (step.id === 'review') { generate(); return; }
-    if (validate(step)) showStep(current + 1);
+    if (step.id === 'review') generate();
+    else if (validate(step)) showStep(current + 1);
   });
   $('btnBack').addEventListener('click', () => showStep(current - 1));
-  form.addEventListener('input', (event) => { if (event.target.name) setInvalid(event.target.name, false); saveDraft(); });
-  form.addEventListener('change', (event) => {
-    if (event.target.name) setInvalid(event.target.name, false);
-    if (event.target.name === 'type') renderProgress(activeSteps());
+  form.addEventListener('input', (e) => { if (e.target.name) setInvalid(e.target.name, false); saveDraft(); });
+  form.addEventListener('change', (e) => {
+    if (e.target.name) setInvalid(e.target.name, false);
+    if (e.target.name === 'type') renderProgress(activeSteps());
     saveDraft();
   });
   document.querySelectorAll('.chip[data-fill]').forEach((chip) => chip.addEventListener('click', () => {
@@ -176,5 +199,7 @@
   });
   $('btnReset').addEventListener('click', resetAll);
 
+  initLanguagePicker();
+  applyTranslations();
   showStep(restoreDraft(), { focus: false });
 })();

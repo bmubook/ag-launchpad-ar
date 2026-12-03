@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="__LANG__" dir="__DIR__">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>خارطة الطريق</title>
+<title>__TITLE__</title>
 <!-- يولّدها القالب تلقائياً من project_map.md (node .claude/scripts/roadmap.mjs) — لا تعدّلها يدوياً -->
 <style>
   :root {
@@ -12,7 +12,7 @@
     --bg: #f6f7f9; --surface: #ffffff; --ink: #111827; --muted: #4b5563; --line: #e5e7eb;
     --done: #15803d; --doing: #b45309; --broken: #b91c1c; --todo: #6b7280;
     --done-text: #166534; --doing-text: #92400e; --broken-text: #991b1b;
-    --font: "IBM Plex Sans Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
+    --font: __FONT__;
     --font-body: 1rem; --font-small: 0.875rem; --font-heading: 1.375rem; --line-height: 1.8;
     --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem; --space-5: 1.5rem; --space-6: 2rem; --space-8: 3rem;
     --radius-md: 10px; --radius-lg: 16px; --radius-full: 9999px;
@@ -117,48 +117,49 @@
   <div class="wrap">
     <div>
       <h1 id="project"></h1>
-      <p>خارطة الطريق: أين وصلنا في بناء مشروعك، وما الخطوة التالية.</p>
+      <p id="header-sub"></p>
     </div>
     <div class="overall">
       <div class="ring" id="ring" role="img"><span id="ring-num"></span></div>
-      <div><b>التقدم الكلي</b><span id="overall-sub"></span></div>
+      <div><b id="overall-label"></b><span id="overall-sub"></span></div>
     </div>
   </div>
 </header>
 
 <main class="wrap">
   <section aria-labelledby="h-journey">
-    <h2 id="h-journey">رحلة مشروعك</h2>
-    <p class="lead">ست محطات من الفكرة إلى الإطلاق. المحطة المحددة بـ 📍 هي التي تعمل عليها الآن.</p>
+    <h2 id="h-journey"></h2>
+    <p class="lead" id="journey-lead"></p>
     <ol class="journey" id="journey"></ol>
   </section>
 
   <section class="next" aria-labelledby="h-next">
-    <h2 id="h-next">الخطوة التالية</h2>
+    <h2 id="h-next"></h2>
     <p id="next-text"></p>
     <code id="next-command"></code>
-    <p class="hint">اكتب هذا الأمر للوكيل، أو اطلب الخطوة بكلماتك (مثل: «ما الخطوة التالية؟»).</p>
+    <p class="hint" id="next-hint"></p>
   </section>
 
   <section aria-labelledby="h-phases">
-    <h2 id="h-phases">مراحل التنفيذ</h2>
-    <p class="note" id="tentative" hidden>هذه مراحل مبدئية من القالب. تتحدد مراحل مشروعك وميزاته بعد العصف الذهني.</p>
+    <h2 id="h-phases"></h2>
+    <p class="note" id="tentative" hidden></p>
     <ol class="timeline" id="timeline"></ol>
-    <p class="empty" id="no-phases" hidden>لا توجد مراحل بعد. تظهر هنا بعد العصف الذهني.</p>
+    <p class="empty" id="no-phases" hidden></p>
   </section>
 </main>
 
-<footer class="wrap">تُحدَّث هذه الصفحة تلقائياً من ملف <code>project_map.md</code> كلما سجّل الوكيل تقدماً. لا تعدّلها يدوياً.</footer>
+<footer class="wrap"><span id="footer-prefix"></span><code>project_map.md</code><span id="footer-suffix"></span></footer>
 
 <script id="roadmap-data" type="application/json">__ROADMAP_DATA__</script>
 <script>
 (function () {
   'use strict';
   var data = JSON.parse(document.getElementById('roadmap-data').textContent);
-  var PHASE = { done: 'مكتملة', doing: 'قيد العمل', upcoming: 'لم تبدأ' };
-  var FLOW = { done: 'جاهزة 🔒', doing: 'قيد البناء', broken: 'تحتاج إصلاحاً', upcoming: 'لم تبدأ' };
-  var STATION = { done: 'مكتملة', current: 'أنت هنا', upcoming: 'لاحقاً' };
-
+  var ui = data.ui || {};
+  var PHASE = ui.statusPhase || { done: 'Done', doing: 'In Progress', upcoming: 'Upcoming' };
+  var FLOW = ui.statusFlow || { done: 'Ready', doing: 'Building', broken: 'Broken', upcoming: 'Upcoming' };
+  var STATION = ui.statusStation || { done: 'Done', current: 'Here', upcoming: 'Upcoming' };
+  function fmt(s, vars) { return String(s || '').replace(/\{(\w+)\}/g, function (_, k) { return k in vars ? vars[k] : ''; }); }
   function el(tag, cls, text) {
     var node = document.createElement(tag);
     if (cls) node.className = cls;
@@ -167,32 +168,42 @@
   }
   function pill(status, label, percent) {
     var node = el('span', 'pill ' + status, label);
-    // النسبة معزولة الاتجاه حتى لا تنقلب إلى «%85» داخل النص العربي
     if (percent != null) { node.appendChild(document.createTextNode(' · ')); node.appendChild(el('bdi', null, percent + '%')); }
     return node;
   }
   function byId(id) { return document.getElementById(id); }
   function formatDate(iso) {
     try {
-      return new Intl.DateTimeFormat('ar-u-ca-gregory-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(iso + 'T12:00:00'));
+      return new Intl.DateTimeFormat(data.dateLocale || 'en-US', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(iso + 'T12:00:00'));
     } catch (error) {
       return iso;
     }
   }
-
+  function renderStatic() {
+    byId('header-sub').textContent = ui.headerSubtitle || '';
+    byId('overall-label').textContent = ui.overallLabel || '';
+    byId('h-journey').textContent = ui.journeyHeading || '';
+    byId('journey-lead').textContent = ui.journeyLead || '';
+    byId('h-next').textContent = ui.nextHeading || '';
+    byId('next-hint').textContent = ui.nextHint || '';
+    byId('h-phases').textContent = ui.phasesHeading || '';
+    byId('tentative').textContent = ui.tentativeNote || '';
+    byId('no-phases').textContent = ui.noPhases || '';
+    byId('footer-prefix').textContent = ui.footerPrefix || '';
+    byId('footer-suffix').textContent = ui.footerSuffix || '';
+  }
   function renderHeader() {
-    document.title = 'خارطة الطريق — ' + data.project;
+    document.title = (ui.titlePrefix || '') + data.project;
     byId('project').textContent = data.project;
     var ring = byId('ring');
     ring.style.setProperty('--p', data.overall);
-    ring.setAttribute('aria-label', 'التقدم الكلي ' + data.overall + ' بالمئة');
+    ring.setAttribute('aria-label', fmt(ui.overallAria, { percent: data.overall }));
     byId('ring-num').textContent = data.overall + '%';
     var ready = data.flows.filter(function (f) { return f.status === 'done'; }).length;
-    var parts = [data.flows.length ? 'جاهز ' + ready + ' من ' + data.flows.length + ' ميزات' : 'الميزات تتحدد بعد العصف الذهني'];
-    if (data.updatedAt) parts.push('آخر تحديث ' + formatDate(data.updatedAt));
+    var parts = [data.flows.length ? fmt(ui.featuresReady, { ready: ready, total: data.flows.length }) : (ui.featuresPending || '')];
+    if (data.updatedAt) parts.push(fmt(ui.lastUpdated, { date: formatDate(data.updatedAt) }));
     byId('overall-sub').textContent = parts.join(' · ');
   }
-
   function renderJourney() {
     var list = byId('journey');
     data.stations.forEach(function (station, index) {
@@ -202,7 +213,7 @@
       mark.setAttribute('aria-label', STATION[station.status]);
       var body = el('div');
       var title = el('h3', null, station.name);
-      if (station.status === 'current') title.appendChild(el('span', 'here', 'أنت هنا'));
+      if (station.status === 'current') title.appendChild(el('span', 'here', ui.hereBadge || 'Here'));
       body.appendChild(title);
       body.appendChild(el('p', null, station.desc));
       item.appendChild(mark);
@@ -212,7 +223,6 @@
     byId('next-text').textContent = data.next.text;
     byId('next-command').textContent = data.next.command;
   }
-
   function phaseSummary(phase, container) {
     var head = el('div', 'head');
     head.appendChild(el('h3', null, phase.name));
@@ -220,14 +230,12 @@
     container.appendChild(head);
     var bar = el('div', 'bar');
     bar.setAttribute('role', 'img');
-    bar.setAttribute('aria-label', 'نسبة الإنجاز ' + phase.percent + ' بالمئة');
+    bar.setAttribute('aria-label', fmt(ui.progressAria, { percent: phase.percent }));
     var fill = el('i');
     fill.style.inlineSize = phase.percent + '%';
     bar.appendChild(fill);
     container.appendChild(bar);
   }
-
-  /** مرحلة لها ميزات: بطاقة تُفتح لعرضها. مرحلة بلا ميزات: بطاقة ثابتة تقول ذلك مباشرة. */
   function renderPhase(phase) {
     var item = el('li', 'phase ' + phase.status + (phase.number === data.activePhase ? ' active' : ''));
     item.appendChild(el('span', 'mark', phase.status === 'done' ? '✓' : String(phase.number)));
@@ -235,7 +243,7 @@
     if (!own.length) {
       var card = el('div', 'card');
       phaseSummary(phase, card);
-      card.appendChild(el('p', 'empty', data.tentative ? 'تتحدد ميزات هذه المرحلة بعد العصف الذهني.' : 'مرحلة تمهيدية أو تقنية، بلا ميزات يراها المستخدم.'));
+      card.appendChild(el('p', 'empty', data.tentative ? (ui.phaseEmptyTentative || '') : (ui.phaseEmptyTech || '')));
       item.appendChild(card);
       return item;
     }
@@ -244,7 +252,7 @@
     if (phase.number === data.activePhase || phase.status === 'doing' || working) details.open = true;
     var summary = el('summary');
     phaseSummary(phase, summary);
-    summary.appendChild(el('span', 'more', 'اضغط لعرض ميزاتها (' + own.length + ')'));
+    summary.appendChild(el('span', 'more', fmt(ui.expandFeatures, { count: own.length })));
     details.appendChild(summary);
     var panel = el('div', 'panel');
     var flows = el('ul', 'flows');
@@ -259,14 +267,13 @@
     item.appendChild(details);
     return item;
   }
-
   function renderPhases() {
     byId('tentative').hidden = !data.tentative;
     byId('no-phases').hidden = data.phases.length > 0;
     var list = byId('timeline');
     data.phases.forEach(function (phase) { list.appendChild(renderPhase(phase)); });
   }
-
+  renderStatic();
   renderHeader();
   renderJourney();
   renderPhases();

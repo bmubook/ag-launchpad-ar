@@ -311,6 +311,7 @@ await import('./roadmap.test.mjs');
 await import('./stacks.test.mjs');
 await import('./kit.test.mjs');
 await import('./kit-hosts.test.mjs');
+await import('./i18n.test.mjs');
 await import('./redos.test.mjs');
 
 report();

@@ -9,6 +9,7 @@ import { homedir } from 'node:os';
 import { dirname, isAbsolute, join, parse, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { detectChecks } from '../../hooks/lib/checks.mjs';
+import { hasLocale, listLocales } from '../../hooks/lib/i18n.mjs';
 import {
   KitError, addBlock, isObject, list, readConfigJson, readJsonFile, removeBlock, removeIfEmpty, writeJson,
 } from './common.mjs';
@@ -32,10 +33,11 @@ const PAYLOAD = [
   ['.claude/hooks', `${KIT_DIR}/hooks`],
   ['.claude/scripts/verify.mjs', `${KIT_DIR}/scripts/verify.mjs`],
   ['.claude/statusline.mjs', `${KIT_DIR}/statusline.mjs`],
+  ['locales', `${KIT_DIR}/locales`],
 ];
 // كل ما يُكتب أو يُحذف: لا يُتبع رابط رمزي في أي منها حتى لا تمتد الكتابة خارج المشروع
 const WRITTEN_PATHS = [
-  '.claude', KIT_DIR, `${KIT_DIR}/hooks`, `${KIT_DIR}/scripts`, `${KIT_DIR}/statusline.mjs`, MANIFEST_FILE,
+  '.claude', KIT_DIR, `${KIT_DIR}/hooks`, `${KIT_DIR}/scripts`, `${KIT_DIR}/locales`, `${KIT_DIR}/statusline.mjs`, MANIFEST_FILE,
   '.claude/rules', RULES_FILE, SETTINGS_FILE, CONFIG_FILE, STATE_DIR, '.gitignore', ...HOST_PATHS,
 ];
 
@@ -113,11 +115,14 @@ function removeState(target) {
   removeIfEmpty(dir);
 }
 
-const sameConfig = (a, b) => isObject(a) && ['mode', 'ceilings', 'checks'].every((key) => JSON.stringify(a[key]) === JSON.stringify(b[key]));
+const sameConfig = (a, b) => isObject(a) && ['mode', 'ceilings', 'checks', 'lang'].every((key) => JSON.stringify(a[key]) === JSON.stringify(b[key]));
 
 /** يركّب الحقيبة أو يحدّثها. يعيد ما يلزم لملخص المستخدم، ومنه أوامر الفحص التي اكتُشفت. */
-export function install(target) {
+export function install(target, { lang = null } = {}) {
   checkTarget(target);
+  if (lang && !hasLocale(lang)) {
+    throw new KitError(`Unsupported language: ${lang}. Available: ${listLocales().join(', ')}`);
+  }
   const previous = readJsonFile(join(target, MANIFEST_FILE)) || {};
   // مجلد بالاسم نفسه لم تركّبه الحقيبة: لا يُحذف منه شيء ولا يُكتب فوقه
   if (!previous.version && list(join(target, KIT_DIR)).length) {
@@ -138,7 +143,7 @@ export function install(target) {
   const hostPlan = prepareHosts(target, TEMPLATE, previous.hosts);
 
   // التحديث يستبدل الحواجز كلها، فلا يبقى ملف حذفه القالب في إصدار أحدث
-  for (const dir of ['hooks', 'scripts']) rmSync(join(target, KIT_DIR, dir), { recursive: true, force: true });
+  for (const dir of ['hooks', 'scripts', 'locales']) rmSync(join(target, KIT_DIR, dir), { recursive: true, force: true });
   for (const [from, to] of PAYLOAD) {
     mkdirSync(dirname(join(target, to)), { recursive: true });
     cpSync(join(TEMPLATE, from), join(target, to), { recursive: true });
@@ -147,14 +152,16 @@ export function install(target) {
   mkdirSync(join(target, '.claude', 'rules'), { recursive: true });
   writeFileSync(join(target, RULES_FILE), rulesText);
   const configCreated = !existsSync(join(target, CONFIG_FILE));
-  if (configCreated) writeJson(join(target, CONFIG_FILE), DEFAULT_CONFIG);
+  if (configCreated) writeJson(join(target, CONFIG_FILE), lang ? { ...DEFAULT_CONFIG, lang } : DEFAULT_CONFIG);
   writeJson(settingsPath, existing ? settings : { $schema: SCHEMA, ...settings });
   const hosts = applyHosts(hostPlan, rulesText);
   const gitignoreAdded = addGitignoreBlock(target);
   const version = templateVersion();
   const now = new Date().toISOString();
   writeJson(join(target, MANIFEST_FILE), {
-    version, installedAt: previous.installedAt || now, updatedAt: now, created, added, gitignore: gitignoreAdded || Boolean(previous.gitignore), hosts,
+    version, installedAt: previous.installedAt || now, updatedAt: now, created, added,
+    gitignore: gitignoreAdded || Boolean(previous.gitignore), hosts,
+    installedLang: configCreated ? (lang || null) : (previous.installedLang || null),
   });
   return {
     version, previousVersion: previous.version || null, configCreated, gitignoreAdded, opencodeJsonc: hosts.opencodeJsonc,
@@ -180,7 +187,8 @@ export function remove(target) {
   removeState(target);
   if (manifest.gitignore) removeBlock(join(target, '.gitignore'), GITIGNORE_BLOCK, manifest.created?.gitignore);
   const configPath = join(target, CONFIG_FILE);
-  if (manifest.created?.config && sameConfig(readJsonFile(configPath), DEFAULT_CONFIG)) rmSync(configPath, { force: true });
+  const expectedDefault = manifest.installedLang ? { ...DEFAULT_CONFIG, lang: manifest.installedLang } : DEFAULT_CONFIG;
+  if (manifest.created?.config && sameConfig(readJsonFile(configPath), expectedDefault)) rmSync(configPath, { force: true });
   if (manifest.created?.rulesDir) removeIfEmpty(join(target, '.claude', 'rules'));
   if (manifest.created?.claudeDir) removeIfEmpty(join(target, '.claude'));
   return { configKept: existsSync(configPath) };

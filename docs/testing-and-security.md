@@ -1,6 +1,6 @@
 <div dir="rtl">
 
-> [← العودة إلى README](../README.md)
+> [← العودة إلى README](../README.ar.md)
 
 ## 🧪 مُختبر فعلياً — لا وعود على الورق
 
