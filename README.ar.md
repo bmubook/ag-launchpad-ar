@@ -15,7 +15,7 @@
   <img src="https://img.shields.io/badge/العربية-أولاً-2dd4a8?style=for-the-badge" alt="Arabic First">
   <img src="https://img.shields.io/badge/Firebase-Standard-FFCA28?style=for-the-badge&logo=firebase&logoColor=black" alt="Firebase">
   <img src="https://img.shields.io/badge/Supabase-Supported-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white" alt="Supabase">
-  <img src="https://img.shields.io/badge/Version-4.22-f59e0b?style=for-the-badge" alt="Version 4.22">
+  <img src="https://img.shields.io/badge/Version-4.26-f59e0b?style=for-the-badge" alt="Version 4.26">
   <img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="MIT License">
 </p>
 
@@ -51,14 +51,14 @@
 
 | التطبيق | ما هو | ما تحصل عليه فيه | ما تحتاجه | ابدأ |
 |:--------|:------|:-----------------|:----------|:-----|
-| 🟠 **Claude Code** | وكيل البرمجة من Anthropic، في تطبيق Claude لسطح المكتب (تبويب Code) أو في الطرفية | 🟢 **الدعم الكامل:** القواعد تُفرض آلياً، 16 أمراً جاهزاً، 3 وكلاء مراجعة مستقلون، وضع التعلّم، اقتراحات بعد كل مهمة | خطة Claude مدفوعة، و Node.js 18+ | [كيف تبدأ](#how-to-start) |
-| 🧩 **OpenCode** | وكيل برمجة مفتوح المصدر، في تطبيق سطح المكتب أو الطرفية، يعمل مع نماذج كثيرة منها مجانية | 🟡 **دعم تجريبي:** القواعد تُفرض آلياً مع نافذة موافقة، و16 أمراً في قائمة `/`، و3 وكلاء مراجعة مستقلون؛ دون سطر حالة | OpenCode 2 أو أحدث، ونموذج من قائمته، و Node.js 18+ | [مسار OpenCode](#opencode-start) |
+| 🟠 **Claude Code** | وكيل البرمجة من Anthropic، في تطبيق Claude لسطح المكتب (تبويب Code) أو في الطرفية | 🟢 **الدعم الكامل:** القواعد تُفرض آلياً، 17 أمراً جاهزاً، 4 وكلاء مراجعة مستقلون، وضع التعلّم، اقتراحات بعد كل مهمة | خطة Claude مدفوعة، و Node.js 18+ | [كيف تبدأ](#how-to-start) |
+| 🧩 **OpenCode** | وكيل برمجة مفتوح المصدر، في تطبيق سطح المكتب أو الطرفية، يعمل مع نماذج كثيرة منها مجانية | 🟡 **دعم تجريبي:** القواعد تُفرض آلياً مع نافذة موافقة، و17 أمراً في قائمة `/`، و4 وكلاء مراجعة مستقلون؛ دون سطر حالة | OpenCode 2 أو أحدث، ونموذج من قائمته، و Node.js 18+ | [مسار OpenCode](#opencode-start) |
 | 🖱️ **Cursor** | محرر برمجة يعمل بالذكاء الاصطناعي | 🟡 **دعم تجريبي:** القواعد تُفرض آلياً كذلك، والأوامر تُطلب بالاسم («نفّذ next»)، دون نافذة موافقة ولا سطر حالة ولا وكلاء مراجعة مستقلين | اشتراك Cursor يتيح وضع Agent، و Node.js 18+ | [مسار Cursor](#cursor-start) |
-| 🟣 **Google Antigravity 2.0** | محرر البرمجة بالوكلاء من Google | ⚪ **بالقواعد المكتوبة:** يلتزم الوكيل بما يقرؤه دون فرض آلي، مع المخططات التقنية وقاموس المصطلحات | حساب Google Antigravity | [مسار Antigravity](#antigravity-start) |
+| 🟣 **Google Antigravity 2.0** | محرر البرمجة بالوكلاء من Google | ⚪ **بالقواعد المكتوبة:** يلتزم الوكيل بما يقرؤه دون فرض آلي، مع المخططات التقنية وقاموس المصطلحات، ووكلاء فرعيين مستقلين في App/CLI | حساب Google Antigravity | [مسار Antigravity](#antigravity-start) |
 
 > 💡 **«تُفرض آلياً»** تعني أن سكربتات صغيرة في القالب تمنع المخالفة قبل وقوعها، مثل قراءة ملف الأسرار أو إنهاء العمل بلا فحص، فلا يُترك الالتزام لذاكرة الوكيل.
 >
-> ℹ️ **تطبيقات أخرى** مثل GitHub Copilot و Windsurf غير مدعومة حالياً. للمقارنة التفصيلية: [ما الذي يعمل في كل بيئة؟](docs/beginner-success.md#what-works) و[أي بيئة أختار؟](docs/beginner-success.md#which-env)
+> ℹ️ **تطبيقات أخرى** مثل GitHub Copilot و Windsurf غير مدعومة حالياً. للمقارنة التفصيلية: [ما الذي يعمل في كل بيئة؟](docs/beginner-success.md#what-works) و[أي بيئة أختار؟](#which-env)
 
 > 🌍 **لماذا متعدد اللغات الآن؟** نشأ القالب موجّهاً لمجتمع الـ Vibe Coders العرب، واليوم يدعم العمل بثلاث لغات جاهزة عبر ملف ترجمة واحد:
 > - **العربية (`ar`)** — الخيار الأول في معالج الإقلاع (`RTL`)
@@ -110,6 +110,8 @@
 
 التفاصيل الكاملة في [docs/beginner-success.md](docs/beginner-success.md).
 
+<a id="which-env"></a>
+
 ## 🧭 أي بيئة أختار؟
 
 | المعيار | Claude Code | Google Antigravity 2.0 |
@@ -117,10 +119,10 @@
 | **الاشتراك** | خطة Claude مدفوعة (Pro / Max / Team / Enterprise) | حساب Google Antigravity |
 | **الواجهة للمبتدئ** | تطبيق Claude لسطح المكتب (تبويب Code) أو الطرفية | محرر Antigravity |
 | **فرض القواعد** | آلي: Hooks تمنع وتنبّه قبل وقوع المخالفة | التزام الوكيل بما قرأه |
-| **شبكة الإجماع** | 3 وكلاء فرعيون مستقلون يعملون بالتوازي | الوكيل يتقمّص 3 شخصيات |
+| **شبكة الإجماع** | 3 وكلاء فرعيون مستقلون يعملون بالتوازي | وكلاء فرعيون مستقلون في App/CLI، أو تقمّص 3 شخصيات إن لم تتوفر أداة الوكلاء |
 | **عرض العربية في المحادثة** | بلا دعم RTL أصلي (انظر [حدود معروفة](#known-limits)) | تُغلَّف الردود بـ `<div dir="rtl">` |
 | **العزل (Sandbox)** | فرع Git مؤقت (+ `/sandbox` على macOS/Linux/WSL فقط) | Sandbox مدمج |
-| **رحلة المبتدئ الموجّهة** | كاملة: 16 أمراً، وضع التعلّم، اقتراحات بعد كل مهمة | المخططات التقنية والقواعد، والخطوات بطلبها من الوكيل |
+| **رحلة المبتدئ الموجّهة** | كاملة: 17 أمراً، وضع التعلّم، اقتراحات بعد كل مهمة | المخططات التقنية والقواعد، والخطوات بطلبها من الوكيل |
 
 > 💡 **الخلاصة:** إذا كنت تستخدم Antigravity أصلاً فاستمر عليه. إذا أردت إنفاذاً آلياً للقواعد ومراجعة مستقلة حقيقية ورحلة مبتدئ موجّهة بالكامل فاختر Claude Code.
 >
@@ -162,7 +164,7 @@ cd <your-project-name>
 4. وافق على نافذة **الثقة بالمجلد (Trust)**. مجلد `.claude/hooks/` يحوي سكربتات Node صغيرة مقروءة تفرض القواعد، ويمكنك فتحها وقراءتها قبل الموافقة.
 5. افتح ملف **`SETUP_GUIDE.html`** بالنقر المزدوج (أو اكتب لـ Claude: «افتح لي مولّد الإقلاع»)، واختر **Claude Code**، ثم أجب عن أسئلة المعالج خطوة بخطوة واضغط **«توليد نص البداية»** ⚡
 6. انسخ الناتج (يبدأ بـ `/kickoff`) والصقه في محادثة Claude Code 🎉
-7. بعد الإقلاع اتبع [رحلة المبتدئ](docs/guard-kit.md#beginner-journey)، واكتب `/next` كلما احترت في الخطوة التالية.
+7. بعد الإقلاع اتبع [رحلة المبتدئ](docs/beginner-success.md)، واكتب `/next` كلما احترت في الخطوة التالية.
 
 **البديل عبر الطرفية (CLI):** على ويندوز، شغّل في PowerShell:
 ```powershell
@@ -299,11 +301,11 @@ claude
 | **⚡ معايير حديثة** | قواعد أمان مغلقة افتراضياً، httpOnly Cookies،&rlm; CSS Logical Properties،&rlm; WebP، وأكثر |
 | **🧙 مولّد إقلاع بصري** | معالج من 5 خطوات (فاتح/داكن، مراجعة قبل التوليد، حفظ تلقائي، وصولية WCAG AA) — أو أسئلة داخل المحادثة مباشرة |
 | **🧱 متانة مفروضة آلياً** | في Claude Code: بوابة إثبات تشغّل فحص المشروع فعلاً قبل إنهاء أي رد عُدّل فيه كود، وكاشف اختصارات، وحد للخطوة، ودليل قبول لكل مهمة، وفحص صحة عند نهاية كل مرحلة |
-| **🧪 مُختبر فعلياً** | 930 اختباراً آلياً لطبقة الإنفاذ، وقواعد الأمان جُرّبت على محاكي Firebase الحقيقي — [التفاصيل](#tested) |
+| **🧪 مُختبر فعلياً** | 1077 اختباراً آلياً لطبقة الإنفاذ واتساق التوثيق والوكلاء، وقواعد الأمان جُرّبت على محاكي Firebase الحقيقي — [التفاصيل](#tested) |
 | **🛡️ الحارس لمشروعك القائم** | حواجز القالب وحدها لمشروع بدأته من قبل بأي لغة، في Claude Code و OpenCode و Cursor: لا يقول لك الوكيل «تم» قبل أن يُفحص عمله فعلاً. يُركَّب بأمر واحد ويُزال بالأمر نفسه — [ما هو الحارس؟](#guard-kit) |
 | **🌍 i18n جاهز** | دعم عربي/إنجليزي من البداية + قابل للتوسع لأي لغة |
 | **⚙️ وضعا تشغيل** | `prototype` للتجريب السريع، `production` للصرامة الكاملة |
-| **🤝 شبكة إجماع حقيقية** | في Claude Code: 3 وكلاء مراجعة فرعيون مستقلون (الأمن، الأداء، تجربة المستخدم) يعمل كل منهم بسياق نظيف وبالتوازي عبر `/consensus-gate` |
+| **🤝 شبكة إجماع حقيقية** | في Claude Code و OpenCode و Antigravity App/CLI: 3 وكلاء مراجعة فرعيون مستقلون (الأمن، الأداء، تجربة المستخدم) يعمل كل منهم بسياق نظيف وبالتوازي عبر `/consensus-gate` (وبالإضافة لقارئ العقد `contract-reviewer` يكون العدد 4 وكلاء مستقلين) |
 | **🛡️ إنفاذ آلي للقواعد** | في Claude Code: Hooks بلغة Node تمنع قراءة `.env` وكتابة المفاتيح السرية، وتفرض نقاط التفتيش والفحص والتوثيق — القاعدة تُنفَّذ ولا تُترك لذاكرة الوكيل |
 | **🗺️ مخططات تقنية جاهزة** | 4 مخططات (ويب، Flutter،&rlm; React Native، باك إند) بحزمة تقنية وخط أساس أمني وخط أساس للجودة وخطة نشر، مع روابط التوثيق الرسمي، ولكل منها أساس بيانات: Firebase افتراضياً أو Supabase بديلاً — في البيئتين |
 | **🎓 وضع التعلّم** | في Claude Code: شرح مبسّط لكل قرار مهم ولكل مصطلح عند أول ظهور، وقاموس `docs/glossary.md` يكبر مع مشروعك |
@@ -344,6 +346,10 @@ claude
 
 التفاصيل الكاملة في [docs/known-limits.md](docs/known-limits.md).
 
+## 🤝 التكامل مع Elephant-Goldfish Model (EGM)
+
+للمشاريع والميزات الكبيرة في وضع `production`، يمكنك الجمع بين EGM (التصميم ومراجعة المواصفات قبل الكود) و AG Launchpad (الحماية والتنفيذ والفحص): [docs/egm-integration.md](docs/egm-integration.md).
+
 ## 🤝 المساهمة
 
 نرحب بمساهماتكم! إذا عندك فكرة تحسين:
@@ -359,7 +365,7 @@ claude
 
 ## 🌐 In English
 
-**AG Launchpad** is an Arabic-first, multi-language starter template (**العربية `ar`** as Option 1, **English `en`**, and **简体中文 `zh-CN`**) that turns an AI coding agent (**Claude Code**, **Google Antigravity**, and in beta **Cursor** and **OpenCode 2**) into a disciplined software engineer for beginners ("vibe coders"). It ships 37 governance rules, automatic enforcement hooks (secrets protection, file-size ceilings, mandatory documentation, context checkpoints), three independent review subagents, and a guided journey: `/kickoff` → `/grill-me` → `/blueprint` → `/quality-setup` → `/next` → `/fix` → `/launch-check`. It includes an auto-updating visual roadmap page (docs/roadmap.html) showing where the project stands, a learning mode with a glossary and ready-made **Firebase** blueprints for web (Next.js), Flutter, React Native (Expo) and backend, with security rules verified on the Firebase emulator, plus a **Supabase** data foundation (RLS, SQL migrations, pgTAP tests on a separate local database) as an alternative. Security lessons from eight real projects are enforced: the guard fails closed when it breaks, blocks secrets in shell commands and logs, flags fake fallbacks and hidden Unicode characters, stops the agent from calling a feature done while its file is imported by nothing, and `/launch-check` scans the built bundle for keys and confirms the deploy actually reached the live site. Switch languages in `SETUP_GUIDE.html` or via `node .claude/scripts/set-lang.mjs <lang>` — and see [TRANSLATING.md](TRANSLATING.md) to add your own language from a single JSON file.
+**AG Launchpad** is an Arabic-first, multi-language starter template (**العربية `ar`** as Option 1, **English `en`**, and **简体中文 `zh-CN`**) that turns an AI coding agent (**Claude Code**, **Google Antigravity**, and in beta **Cursor** and **OpenCode 2**) into a disciplined software engineer for beginners ("vibe coders"). It ships 37 governance rules, automatic enforcement hooks (secrets protection, file-size ceilings, mandatory documentation, context checkpoints), four independent review subagents, and a guided journey: `/kickoff` → `/grill-me` → `/blueprint` → `/quality-setup` → `/next` → `/fix` → `/launch-check`. It includes an auto-updating visual roadmap page (docs/roadmap.html) showing where the project stands, a learning mode with a glossary and ready-made **Firebase** blueprints for web (Next.js), Flutter, React Native (Expo) and backend, with security rules verified on the Firebase emulator, plus a **Supabase** data foundation (RLS, SQL migrations, pgTAP tests on a separate local database) as an alternative. Security lessons from eight real projects are enforced: the guard fails closed when it breaks, blocks secrets in shell commands and logs, flags fake fallbacks and hidden Unicode characters, stops the agent from calling a feature done while its file is imported by nothing, and `/launch-check` scans the built bundle for keys and confirms the deploy actually reached the live site. Switch languages in `SETUP_GUIDE.html` or via `node .claude/scripts/set-lang.mjs <lang>` — and see [TRANSLATING.md](TRANSLATING.md) to add your own language from a single JSON file.
 
 **Quick start:** open `SETUP_GUIDE.html` (choose **العربية**, **English**, or **简体中文**) or download the repo → open the folder in the Claude desktop app (Code tab) → say hello. MIT licensed.
 

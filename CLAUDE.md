@@ -47,7 +47,7 @@
 | بيئة العزل (Sandbox) | الـ Sandbox المدمج | فرع Git مؤقت + تشغيل الاختبارات عبر أداة Bash (+ `/sandbox` اختيارياً على macOS/Linux/WSL) |
 | الطرفية عبر MCP | خادم MCP للطرفية | أداة Bash المدمجة |
 | مجلد المهارات | `skills/` | `.claude/skills/<الاسم>/SKILL.md` |
-| شبكة الإجماع | تقمّص 3 شخصيات | 3 وكلاء فرعيين مستقلين (`security-critic`, `performance-critic`, `ux-critic`) عبر `/consensus-gate` |
+| شبكة الإجماع | وكلاء فرعيون مستقلون (App/CLI) أو تقمّص 3 شخصيات | 3 وكلاء فرعيين مستقلين (`security-critic`, `performance-critic`, `ux-critic`) عبر `/consensus-gate` |
 | العصف الذهني `/grill-me` | أمر Antigravity | مهارة `/grill-me` بأداة AskUserQuestion (أسئلة اختيار من متعدد) |
 | نقطة التفتيش كل 15 رداً | التزام ذاتي | Hook تلقائي كل 15 رسالة وبعد ضغط السياق + `/checkpoint` |
 | الترجيع | Git | Git + نقاط الاسترجاع المدمجة `/rewind` |

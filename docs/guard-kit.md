@@ -114,7 +114,4 @@
 
 ---
 
-<a id="beginner-journey"></a>
-
-
 </div>

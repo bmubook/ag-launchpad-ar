@@ -20,7 +20,7 @@ import { findPatchText, parsePatch } from './patch.mjs';
 /** جذر المشروع من موضع هذا الملف (.claude/hooks/lib أو .claude/launchpad/hooks/lib)، لا من مجلد الجلسة الذي قد يكون مجلداً فرعياً. */
 const ROOT = fileURLToPath(new URL(GUARD_KIT ? '../../../../' : '../../../', import.meta.url));
 const NODE = findNode();
-// ملفات البيئة تبقى محمية بصلاحيات opencode.json حتى دون Node؛ ما يتعطل هو بقية الحماية الآلية
+// صلاحيات opencode.json تحمي read/edit على ملفات البيئة عند غياب Node؛ بينما فحص grep وبقية الحماية الآلية تحتاج Node.js
 const NODE_MISSING = '⚠️ إضافة AG Launchpad لم تجد Node.js على هذا الجهاز، فالحماية الآلية معطلة الآن: '
   + 'فحص الأوامر الخطرة، وتنبيهات الملفات، وبوابة الفحص قبل إعلان الانتهاء. أخبر المستخدم في ردك الأول بجملة واحدة: '
   + '«ثبّت Node.js 18 أو أحدث من nodejs.org ثم أعد تشغيل OpenCode»، والتزم بالقواعد ذاتياً حتى ذلك الحين.';

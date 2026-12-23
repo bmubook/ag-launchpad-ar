@@ -37,7 +37,7 @@
 - 🔒 **安全优先** —— 自动保护 `.env` 与服务账号密钥、拦截终端命令泄露、检测提示词注入、内置基于 96 个真实漏洞总结的 Firebase 安全规则与 Supabase RLS 防护。
 - 📐 **代码质量与验证门禁** —— 按文件类型设定行数上限、扫描偷懒捷径（`TODO`、跳过测试、空 `catch`、假数据兜底）、检测孤立未引用文件，并在未通过实际构建/测试前阻止 Agent 宣布“已完成”。
 - 🔥 **成熟技术蓝图** —— 内置 Web（Next.js）、Flutter、React Native（Expo）和后端 4 套蓝图（[`blueprints/`](blueprints/README.md)），默认采用 Firebase，关系型场景支持切换为 Supabase + 本地 pgTAP 测试。
-- 🔄 **结构化协作流** —— 每次只推进一个业务流程并先确立 4 句契约，配备 3 个独立只读审查子代理（安全、性能、用户体验）与自动环境审计。
+- 🔄 **结构化协作流** —— 每次只推进一个业务流程并先确立 4 句契约，配备 4 个独立只读审查子代理（契约审查、安全、性能、用户体验）与自动环境审计。
 - 🗺️ **可视化路线图与学习模式** —— 自动更新的离线网页 [`docs/roadmap.html`](.claude/scripts/roadmap/template.html)、通俗解释模式，以及交互式启动向导（`SETUP_GUIDE.html`）。
 - 🌍 **原生多语言（阿拉伯语 / 英语 / 简体中文 + 单文件扩展）** —— 在 `SETUP_GUIDE.html` 或命令行一键切换语言；任何人只需翻译 1 个 JSON 文件即可贡献新语言（详见 [`TRANSLATING.md`](TRANSLATING.md)）。
 
@@ -46,9 +46,9 @@
 | 工具 | 强制执行级别 | 核心能力 | 运行要求 |
 |:-----|:-------------|:---------|:---------|
 | 🟠 **Claude Code** | 🟢 **完整自动强制执行** | 全部 Hook（`SessionStart`、`UserPromptSubmit`、`PreToolUse`、`PostToolUse`、`Stop`）、17 个斜杠命令、4 个独立子代理、状态栏、学习模式 | Claude 付费计划 + Node.js 18+（Windows 需 Git Bash） |
-| 🧩 **OpenCode** | 🟡 **测试版自动执行** | 通过 `.opencode/plugins/ag-launchpad.js` 调用同一套守卫 Hook、权限审批、17 个 `/` 命令与子代理（无状态栏） | OpenCode 2+ + Node.js 18+ |
+| 🧩 **OpenCode** | 🟡 **测试版自动执行** | 通过 `.opencode/plugins/ag-launchpad.js` 调用同一套守卫 Hook、权限审批、17 个 `/` 命令与 4 个子代理（无状态栏） | OpenCode 2+ + Node.js 18+ |
 | 🖱️ **Cursor** | 🟡 **测试版自动执行** | 原生 `.cursor/hooks.json` 调用同一套守卫；通过名称触发命令（如 `"run next"`），无审批弹窗与状态栏 | Cursor（Agent 模式）+ Node.js 18+ |
-| 🟣 **Google Antigravity 2.0** | ⚪ **规则引导** | 通过 `.agents/AGENTS.md` 遵循 37 条规则，使用蓝图、启动向导与路线图生成器（工具本身无 Hook） | Google Antigravity 账号 |
+| 🟣 **Google Antigravity 2.0** | ⚪ **规则引导** | 通过 `.agents/AGENTS.md` 遵循 37 条规则，使用蓝图、启动向导与路线图生成器（工具本身无 Hook；App/CLI 可通过 `invoke_subagent` 启动独立子代理） | Google Antigravity 账号 |
 
 ---
 
@@ -109,5 +109,6 @@ node .claude/scripts/guard-install.mjs /path/to/your-project --remove
 
 - **Node.js 18+**（所有 Hook 与脚本依赖）。
 - **Git**（Windows 下配合 Claude Code 需安装 **Git for Windows** 以提供 Git Bash）。
-- 完整自动化测试套件（`node .claude/tests/hooks.test.mjs`）包含 15 个测试文件、1,055 项断言。
+- 完整自动化测试套件（`node .claude/tests/hooks.test.mjs`）包含 16 个测试文件、1,077 项断言（无外部依赖）。
+- 大型功能可配合 **Elephant-Goldfish Model (EGM)**（设计前评审）使用，详见阿拉伯语指南：[`docs/egm-integration.md`](docs/egm-integration.md)。
 - 欢迎通过 [`CONTRIBUTING.md`](CONTRIBUTING.md) 与 [`TRANSLATING.md`](TRANSLATING.md) 参与贡献。本项目基于 [MIT 协议](LICENSE) 开源。

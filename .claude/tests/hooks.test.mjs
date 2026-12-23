@@ -64,22 +64,6 @@ freshProject({ kicked: true, flows: ['| 1 | اللقطات | المصمم | لق
 flowsLine = flowsOf();
 check('SS: an open flow with a 🔒 note inside its status is still open, not locked', flowsLine.includes('🔒 0') && flowsLine.includes('أكمل «اللقطات»'), flowsLine);
 
-// القالب المشحون: جمل العقد الأربع في فهرس التدفقات، وعقد التدفق في /next يراعي مستويات الخبرة الثلاثة
-const shippedHeader = readFileSync(join(REPO, 'project_map.md'), 'utf8').split(/\r?\n/).find((line) => line.startsWith('| # | التدفق |')) || '';
-check('TPL: shipped flow index = flow name second, four contract sentences, then phase, test and status', shippedHeader.trim() === FLOW_HEADER, shippedHeader);
-const nextSkill = readFileSync(join(REPO, '.claude/skills/next/SKILL.md'), 'utf8');
-const contractStep = nextSkill.slice(nextSkill.indexOf('## الخطوة 2.ب'), nextSkill.indexOf('## الخطوة 3'));
-check('SKILL next: flow contract step names its four sentences', ['من يبدأ', 'النتيجة المحفوظة', 'من يحق له التغيير', 'ما يرفضه الاختبار'].every((name) => contractStep.includes(name)), contractStep.slice(0, 200));
-check('SKILL next: the contract is worded for each of the three experience levels', ['مبتدئ تماماً', 'لدي أساسيات', 'مطوّر'].every((level) => contractStep.includes(`\`${level}\``)), contractStep.slice(0, 200));
-// العين الجديدة: قارئ العقد يعمل في production فقط، دون رأي الكاتب، وجولة واحدة؛ والمراجعون الثلاثة يعيدون الصياغة قبل الفحص
-check('SKILL next: production contracts get one fresh-eyes read by contract-reviewer, skipped in prototype', contractStep.includes('`contract-reviewer`') && contractStep.includes('`production`') && contractStep.includes('`prototype`') && contractStep.includes('دون رأيك') && contractStep.includes('جولة واحدة'), contractStep.slice(0, 200));
-const contractReviewer = readFileSync(join(REPO, '.claude/agents/contract-reviewer.md'), 'utf8');
-check('AGENT contract-reviewer: read-only, paraphrases first, at most three questions', /^tools: Read, Grep, Glob\r?$/m.test(contractReviewer) && contractReviewer.indexOf('أعد الصياغة أولاً') < contractReviewer.indexOf('الأسئلة الخمسة') && contractReviewer.includes('**ما فهمته:**') && contractReviewer.includes('ثلاث ملاحظات كحد أقصى'));
-for (const critic of ['security-critic', 'performance-critic', 'ux-critic']) {
-  const text = readFileSync(join(REPO, `.claude/agents/${critic}.md`), 'utf8');
-  check(`AGENT ${critic}: paraphrases the change before the checklist and reports it`, text.indexOf('أعد الصياغة أولاً') > 0 && text.indexOf('أعد الصياغة أولاً') < text.indexOf('طبّق قائمة الفحص') && text.includes('**ما فهمته من التعديل:**'));
-}
-
 // دروس المشروع (القسم 14): تُعرض كلها في كل جلسة حتى لا يتكرر خطأ أُصلح، ولها حد يُنبَّه عند تجاوزه
 check('SS: no lessons recorded → no lessons line', !c.includes('دروس المشروع'), c);
 const lessonRow = (i, text = `درس رقم ${i}`) => `| ${i} | ${text} | تصحيح المستخدم | 2026-11-0${(i % 9) + 1} |`;
@@ -92,15 +76,6 @@ check('SS: before kickoff → lessons hidden', !ctx(runNode('.claude/hooks/sessi
 freshProject({ kicked: true, lessons: Array.from({ length: 16 }, (_, i) => lessonRow(i + 1)) });
 lessonsCtx = ctx(runNode('.claude/hooks/session-start.mjs', { source: 'startup' }));
 check('SS: more than 15 lessons → all shown + merge or prune warning', lessonsCtx.includes('درس رقم 16') && lessonsCtx.includes('تجاوزت حدها (15)'), lessonsCtx);
-const shippedLessons = readFileSync(join(REPO, 'project_map.md'), 'utf8');
-check('TPL: shipped project_map has an empty lessons section 14', shippedLessons.includes('## 14. دروس المشروع') && shippedLessons.includes('| - | لا توجد دروس بعد | - | - |'));
-// فحص الصحة: يقارن الخريطة بالكود (التدفقات المقفلة، الصلاحيات، نموذج البيانات، التقنيات) ويراجع الدروس دون أن يحذف بنفسه
-const healthSkill = readFileSync(join(REPO, '.claude/skills/health-check/SKILL.md'), 'utf8');
-check('SKILL health-check: drift check covers locked flows, who may change, data model and stack', healthSkill.includes('### 2.ب كشف الابتعاد') && ['🔒 مقفل', 'من يحق له التغيير', 'القسم 8', 'القسم 5', 'لا ابتعاد'].every((part) => healthSkill.includes(part)));
-check('SKILL health-check: lessons review proposes add, delete, merge and the 15 limit, never acting alone', healthSkill.includes('### 2.ج مراجعة دروس المشروع') && healthSkill.includes('أكثر من 15 درساً') && healthSkill.includes('لا تحذف درساً ولا تضيفه بنفسك'));
-for (const skill of ['fix', 'document']) {
-  check(`SKILL ${skill}: records a lesson in project_map §14`, readFileSync(join(REPO, `.claude/skills/${skill}/SKILL.md`), 'utf8').includes('دروس المشروع'));
-}
 
 freshProject({ missing: ['rules_ui.md', 'bugs_log.md'] });
 r = runNode('.claude/hooks/session-start.mjs', { source: 'startup' });
@@ -313,5 +288,6 @@ await import('./kit.test.mjs');
 await import('./kit-hosts.test.mjs');
 await import('./i18n.test.mjs');
 await import('./redos.test.mjs');
+await import('./template.test.mjs');
 
 report();

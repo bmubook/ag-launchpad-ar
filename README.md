@@ -37,7 +37,7 @@
 - 🔒 **Security First** — `.env` and service-account protection, shell secret scanning, prompt-injection detection, Firebase Security Rules, and Supabase RLS policies hardened from 96 real-world vulnerabilities.
 - 📐 **Code Quality & Proof Gate** — Graduated file-size ceilings, shortcut/placeholder detection (`TODO`, skipped tests, swallowed errors, fake fallbacks), orphan-module detection, and a Stop Gate that blocks declaring "done" until real checks pass.
 - 🔥 **Proven Tech Blueprints** — Ready-to-use blueprints for Web (Next.js), Flutter, React Native (Expo), and Backend ([`blueprints/`](blueprints/README.md)), using Firebase by default or Supabase when relational data/SQL/pgTAP fits better.
-- 🔄 **Structured Workflow** — One-flow-at-a-time contract design, 3 independent review subagents (`security-critic`, `performance-critic`, `ux-critic`), and automatic environment auditing.
+- 🔄 **Structured Workflow** — One-flow-at-a-time contract design, 4 independent read-only subagents (`contract-reviewer`, `security-critic`, `performance-critic`, `ux-critic`), and automatic environment auditing.
 - 🗺️ **Visual Roadmap & Learning Mode** — Auto-updating offline [`docs/roadmap.html`](.claude/scripts/roadmap/template.html), plain-language explanations, and an adaptive setup wizard (`SETUP_GUIDE.html`).
 - 🌍 **Multi-Language Ready (`ar`, `en`, `zh-CN` + 1-File Translation)** — Switch languages instantly in `SETUP_GUIDE.html` or via CLI, or add your own language by translating a single JSON file ([`TRANSLATING.md`](TRANSLATING.md)).
 
@@ -48,9 +48,9 @@
 | Tool | Enforcement Level | What You Get | Requirements | Quick Start |
 |:-----|:------------------|:-------------|:-------------|:------------|
 | 🟠 **Claude Code** | 🟢 **Full Automated Enforcement** | All hooks (`SessionStart`, `UserPromptSubmit`, `PreToolUse`, `PostToolUse`, `Stop`), 17 slash commands, 4 independent subagents, status line, Learning Mode | Paid Claude plan + Node.js 18+ (+ Git Bash on Windows) | [`#how-to-start`](#how-to-start) |
-| 🧩 **OpenCode** | 🟡 **Beta Automated Enforcement** | Same `.claude/hooks/` via `.opencode/plugins/ag-launchpad.js`, approval permissions, 17 `/` commands, subagents (no status line) | OpenCode 2+ + Node.js 18+ | [`#opencode-start`](#opencode-start) |
+| 🧩 **OpenCode** | 🟡 **Beta Automated Enforcement** | Same `.claude/hooks/` via `.opencode/plugins/ag-launchpad.js`, approval permissions, 17 `/` commands, 4 subagents (no status line) | OpenCode 2+ + Node.js 18+ | [`#opencode-start`](#opencode-start) |
 | 🖱️ **Cursor** | 🟡 **Beta Automated Enforcement** | Native `.cursor/hooks.json` running the same guards; commands triggered by name (`"run next"`), no approval dialog or status line | Cursor (Agent mode) + Node.js 18+ | [`#cursor-start`](#cursor-start) |
-| 🟣 **Google Antigravity 2.0** | ⚪ **Rule-Guided** | All 37 governance rules via `.agents/AGENTS.md`, blueprints, setup wizard, and visual roadmap generator (no host hooks) | Google Antigravity account | [`#antigravity-start`](#antigravity-start) |
+| 🟣 **Google Antigravity 2.0** | ⚪ **Rule-Guided** | All 37 governance rules via `.agents/AGENTS.md`, blueprints, setup wizard, visual roadmap generator (no host hooks), and independent subagents in App/CLI via `invoke_subagent` | Google Antigravity account | [`#antigravity-start`](#antigravity-start) |
 
 <a id="choose"></a>
 
@@ -176,7 +176,7 @@ Want to add French, Spanish, Turkish, Japanese, Urdu, or any other language? **C
 
 ## 🧪 Automated Enforcement & Real Tests
 
-Everything in the enforcement layer is tested in Node's built-in test runner (`node .claude/tests/hooks.test.mjs` — **1,055 assertions across 15 test suites**, covering hooks, host bridges, attack vectors, prompt injection, ReDoS protection, roadmap generation, Guard Kit, and i18n).
+Everything in the enforcement layer is tested with a zero-dependency Node.js test suite (`node .claude/tests/hooks.test.mjs` — **1,077 assertions across 16 test suites**, covering hooks, host bridges, attack vectors, prompt injection, ReDoS protection, roadmap generation, Guard Kit, template drift guard, and i18n).
 
 <a id="requirements"></a>
 
@@ -194,6 +194,7 @@ Everything in the enforcement layer is tested in Node's built-in test runner (`n
 - **Antigravity 2.0** has no hook mechanism, so rules are honored by the agent reading `.agents/AGENTS.md` rather than enforced by Node hooks.
 - **Cursor** lacks interactive approval prompts in hooks; commands requiring approval in Claude Code are denied cleanly in Cursor.
 - Detailed limits & security test tables (Arabic docs): [`docs/known-limits.md`](docs/known-limits.md), [`docs/testing-and-security.md`](docs/testing-and-security.md), [`README.ar.md`](README.ar.md).
+- Pairing with **Elephant-Goldfish Model (EGM)** for large features (Arabic guide): [`docs/egm-integration.md`](docs/egm-integration.md).
 
 ---
 
