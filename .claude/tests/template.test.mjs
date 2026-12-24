@@ -104,4 +104,16 @@ check('DOCS: egm-integration.md is RTL-wrapped, links EGM repo, uses CLAUDE.loca
   egmDoc.includes('<div dir="rtl">') && egmDoc.includes('https://github.com/google/elephant-goldfish-model')
   && egmDoc.includes('CLAUDE.local.md') && egmDoc.includes('docs/designs/<feature>.md') && egmDoc.includes('target_filename="EGM.md"'));
 
+// ---------- إرشاد chrome-devtools-mcp الاختياري وضوابط العزل والخصوصية
+const webBlueprint = read('blueprints/web.md');
+check('BLUEPRINT web: chrome-devtools-mcp is optional, isolated, privacy-safe, and forbids personal browser flags',
+  webBlueprint.includes('chrome-devtools-mcp') && webBlueprint.includes('--isolated')
+  && webBlueprint.includes('--no-usage-statistics') && webBlueprint.includes('--no-performance-crux')
+  && webBlueprint.includes('--autoConnect') && webBlueprint.includes('يُمنع منعاً باتاً'));
+
+const launchCheckSkill = read('.claude/skills/launch-check/SKILL.md');
+check('SKILL launch-check: optional live browser check requires --isolated and never asks to install',
+  launchCheckSkill.includes('chrome-devtools-mcp') && launchCheckSkill.includes('--isolated')
+  && launchCheckSkill.includes('دون طلب تثبيته'));
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) report();

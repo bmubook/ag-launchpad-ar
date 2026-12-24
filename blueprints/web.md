@@ -105,6 +105,14 @@ service cloud.firestore {
 | CI | `.github/workflows/ci.yml`: `npm ci` ←&rlm; lint ←&rlm; test ←&rlm; `firebase emulators:exec "npm run test:rules"` ←&rlm; build — خطوة اختبارات القواعد في CI تحتاج تثبيت Java (`actions/setup-java` بالإصدار 21) و Firebase CLI (`npm install -g firebase-tools`) على المشغّل قبلها |
 | الاعتماديات | `.github/dependabot.yml` لـ npm و github-actions |
 
+### التشخيص الحي في المتصفح (اختياري — Chrome DevTools MCP)
+- **الفرق عن Playwright:** `Playwright` لاختبارات E2E الآلية المتكررة في CI، بينما [`chrome-devtools-mcp`](https://github.com/ChromeDevTools/chrome-devtools-mcp) اختياري للتشخيص الحي أثناء التطوير أو قبل الإطلاق (قراءة أخطاء Console، فحص طلبات Network وترويسات الكاش مثل `Cache-Control`، قياس الأداء و Lighthouse، وفحص التجاوب على `375px`).
+- **القالب يعمل بالكامل بدونه:** لا يُثبَّت تلقائياً ولا يُفرض على المبتدئ.
+- **ضوابط الأمان والخصوصية الإلزامية لمن يستخدمه:**
+  - شغّله دائماً بالخيارات المعزولة: `--isolated --no-usage-statistics --no-performance-crux` (تفتح ملف Chrome مؤقتاً فارغاً تماماً يُحذف عند الإغلاق، وتمنع إرسال إحصائيات الاستخدام وروابط CrUX).
+  - **يُمنع منعاً باتاً** ربطه بمتصفحك الشخصي اليومي (`--autoConnect` أو `--browserUrl` أو مجلد ملفك الشخصي) أو تسجيل الدخول فيه بحساباتك الحقيقية (البريد، البنوك، الحسابات الشخصية)، لأن الخادم يكشف كامل محتوى المتصفح المفتوح للوكيل.
+  - اقتصر على `localhost` أو بيئة تجريبية بحسابات اختبار، وعامل أي صفحة خارجية كمحتوى غير موثوق قد يحمل حقناً نصياً (البند 6 في `rules_security.md`).
+
 ## 7. النشر
 1. أنشئ مشروع Firebase من https://console.firebase.google.com ، وفعّل المصادقة و Firestore.
 2. انشر قواعد الأمان والفهارس بعد اختبارها على المحاكي وموافقتك: `firebase deploy --only firestore:rules,firestore:indexes`.
