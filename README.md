@@ -59,7 +59,7 @@
 
 - **Starting a brand-new project?** → Download or clone this repository as your project folder: [Start in 3 Steps](#quick-start).
 - **Already have an existing project and want lightweight daily guards?** → Install only the **Guard Kit** with one command — no governance bloat, no changes to your `CLAUDE.md` or `AGENTS.md`: [Guard Kit for Existing Projects](#guard-kit).
-- **Already have an existing project and want full governance & audit (any size)?** → Follow the **Brownfield Adoption path** (`project-size.mjs` → optional `SubQ Savant` 4M-token scan or 4-agent layered audit, Arabic guide): [`docs/adopt-existing-project.md`](docs/adopt-existing-project.md).
+- **Already have an existing project and want full governance & audit (any size)?** → Paste the one-step adoption prompt to merge safely on a new branch and measure project size (`project-size.mjs` → optional `SubQ Savant` 4M-token scan or 4-agent layered audit): [Full Brownfield Adoption](#adopt-existing) ([Arabic guide](docs/adopt-existing-project.md)).
 
 ---
 
@@ -133,6 +133,25 @@ What Guard Kit gives you without touching your existing code, `CLAUDE.md`, or `A
 - **Proof Gate (`verify.mjs` + `stop-gate.mjs`)**: Auto-detects your project's lint/typecheck/test/build commands (or uses `.claude/launchpad.json`), blocks declaring "done" until checks pass, and flags drops in passing test counts.
 - **Shortcut & Orphan Detector**: Catches `TODO`/`FIXME`, skipped tests, empty `catch` blocks, ignored errors, and newly created modules imported by nothing.
 - **Secrets & Prompt-Injection Guard**: Blocks reading `.env` / Firebase admin keys, detects hardcoded API keys/JWTs, and warns on suspicious instructions in fetched web/MCP content.
+
+---
+
+<a id="adopt-existing"></a>
+
+## 🏗️ Full Brownfield Adoption — For Existing Projects (Any Size)
+
+Open your existing project in **Claude Code**, **OpenCode**, **Cursor**, or **Antigravity**, and paste this prompt into a new chat:
+
+```text
+Adopt AG Launchpad into this existing project safely without overwriting my code:
+1. First create a new Git branch named chore/adopt-ag-launchpad (stop and tell me if there are uncommitted changes or Git is not initialized).
+2. Clone https://github.com/bmubook/ag-launchpad-ar into a fresh temporary folder outside this project (git clone --depth 1).
+3. Read docs/adopt-existing-project.md inside the cloned template and follow the safe-merge table strictly: if Guard Kit is installed, remove it first (guard-install.mjs . --remove); never run /kickoff; never overwrite my code, README.md, .env, .gitignore, CLAUDE.md, or .claude/settings.json (merge only what is needed); then delete the temp folder (or give me its path to delete).
+4. Run node .claude/scripts/project-size.mjs . --json and report file count, estimated tokens, tier (small / large / massive), and topDirs.
+5. Stop here, ask me to open a fresh chat session so the new rules/hooks load cleanly, and let me choose before any external upload between direct scan, optional SubQ Savant (stopping after dryRun: true for a second approval), or 4 parallel read-only audit subagents. Do not modify legacy production code without my approval.
+```
+
+> 💡 **After the merge finishes:** open a **new chat session** inside your project so the newly added rules and hooks load cleanly. Full details (merge table, `SubQ Savant` privacy rules, and 4-agent audit): [`docs/adopt-existing-project.md`](docs/adopt-existing-project.md).
 
 ---
 

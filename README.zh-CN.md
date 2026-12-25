@@ -85,6 +85,25 @@ node .claude/scripts/guard-install.mjs /path/to/your-project --remove
 
 ---
 
+<a id="adopt-existing"></a>
+
+## 🏗️ 完整接入已有项目（任意体量）
+
+如果你想在已有项目中启用完整治理规则与四代理审查（不覆盖现有代码），在 **Claude Code**、**OpenCode**、**Cursor** 或 **Antigravity** 中打开已有项目根目录，将下面这段提示词直接粘贴到新对话中：
+
+```text
+请以安全方式将 AG Launchpad 完整接入这个已有项目，切勿覆盖我的现有代码：
+1. 先创建新的 Git 分支 chore/adopt-ag-launchpad（如有未提交改动或尚未初始化 Git，请先停止并告知我）。
+2. 将 https://github.com/bmubook/ag-launchpad-ar 克隆到本项目之外的新建临时目录（git clone --depth 1）。
+3. 阅读模板中的 docs/adopt-existing-project.md 并严格按安全合并表执行：若已安装 Guard Kit 先运行 guard-install.mjs . --remove 卸载；绝不运行 /kickoff；绝不覆盖我的代码、README.md、.env、.gitignore、CLAUDE.md 或 .claude/settings.json（仅按需合并），完成后删除临时目录（或告诉我路径以便我手动删除）。
+4. 运行 node .claude/scripts/project-size.mjs . --json，向我汇报文件数、估算 Token 数、体量分级（small / large / massive）及 topDirs。
+5. 到此暂停，提示我开启一个新对话以干净加载新规则和 Hook，并在任何外部发送前让我选择：直接扫描、可选的 SubQ Savant（须在 dryRun: true 后暂停等待第二次确认）或 4 个只读子代理分层审计；未经我同意不要修改既有业务代码。
+```
+
+> 💡 **合并完成后：** 请在项目中开启一个**新对话**，确保新加入的规则与 Hook 生效。完整指南（阿拉伯语）：[`docs/adopt-existing-project.md`](docs/adopt-existing-project.md)。
+
+---
+
 ## 🌍 多语言与翻译贡献
 
 所有面向用户的 Hook 提示、CLI 脚本、启动向导、可视化路线图以及初始模板文件均由 [`locales/`](locales/) 中的单个 JSON 文件驱动：

@@ -359,6 +359,12 @@ check('DOCS adopt-existing-project: RTL-wrapped, covers guard removal, section 1
 check('SETTINGS & DOCS v4.31 references: settings.json scopes project-size.mjs to current project and all guides link adopt-existing-project.md',
   !settingsJson.includes('project-size.mjs:*') && settingsJson.includes('"Bash(node .claude/scripts/project-size.mjs . --json)"')
   && ['README.ar.md', 'README.md', 'README.zh-CN.md', 'SETUP_GUIDE.md', 'docs/guard-kit.md', 'docs/how-rules-work.md']
-    .every((rel) => read(rel).includes('adopt-existing-project.md')));
+    .every((rel) => read(rel).includes('adopt-existing-project.md'))
+  && ['README.ar.md', 'README.md', 'README.zh-CN.md'].every((rel) =>
+    ['id="adopt-existing"', 'chore/adopt-ag-launchpad', 'git clone --depth 1', 'https://github.com/bmubook/ag-launchpad-ar', 'project-size.mjs . --json']
+      .every((t) => read(rel).includes(t)))
+  && ['id="adopt-paste"', 'chore/adopt-ag-launchpad', 'git clone --depth 1', 'https://github.com/bmubook/ag-launchpad-ar']
+    .every((t) => adoptDoc.includes(t))
+  && read('SETUP_GUIDE.md').includes('adopt-existing-project.md#adopt-paste'));
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) report();
