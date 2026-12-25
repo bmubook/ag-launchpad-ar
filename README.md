@@ -64,11 +64,14 @@ Open your existing project in **Claude Code**, **OpenCode**, **Cursor**, or **An
 
 ```text
 Adopt AG Launchpad into this existing project safely without overwriting my code:
-1. First create a new Git branch named chore/adopt-ag-launchpad (stop and tell me if there are uncommitted changes or Git is not initialized).
-2. Clone https://github.com/bmubook/ag-launchpad-ar into a fresh temporary folder outside this project (git clone --depth 1).
-3. Read docs/adopt-existing-project.md inside the cloned template and follow the safe-merge table strictly: if Guard Kit is installed, remove it first (guard-install.mjs . --remove); never run /kickoff; never overwrite my code, README.md, .env, .gitignore, CLAUDE.md, or .claude/settings.json (merge only what is needed); then delete the temp folder (or give me its path to delete).
-4. Run node .claude/scripts/project-size.mjs . --json and report file count, estimated tokens, tier (small / large / massive), and topDirs.
-5. Stop here, ask me to open a fresh chat session so the new rules/hooks load cleanly, and let me choose before any external upload between direct scan, optional SubQ Savant (stopping after dryRun: true for a second approval), or 4 parallel read-only audit subagents. Do not modify legacy production code without my approval.
+1. Create a new Git branch chore/adopt-ag-launchpad (stop if uncommitted changes exist or Git is missing).
+2. Clone https://github.com/bmubook/ag-launchpad-ar into a fresh temp folder outside this project (git clone --depth 1) and read docs/adopt-existing-project.md inside it.
+3. Before merging, run 3 safety checks and stop to ask if any conflict appears:
+   - If .claude/launchpad/ (Guard Kit) exists, remove it via guard-install.mjs from the temp folder with this project's path and --remove.
+   - Check git check-ignore -q .claude: if ignored, back up .claude/settings.json first and warn me that switching branches won't undo .claude/ changes.
+   - Check case-insensitively for existing governance (e.g. MASTER_RULES.md, PROJECT_MAP.md, or an existing Stop hook): stop and ask before stacking two competing rule systems or Stop hooks.
+4. If clean, follow the safe-merge table strictly (no /kickoff; never overwrite my code, README.md, .env, .gitignore, CLAUDE.md, or .claude/settings.json), delete the temp folder, and run node .claude/scripts/project-size.mjs . --json.
+5. Give a short, beginner-friendly summary (<= 12 lines, no dead options for this repo size) and ask me to open a fresh chat. Separate code folders from docs/vendor folders: if code > 500K tokens, recommend SubQ Savant first (4M tokens, batches <= 8MB, stopping after dryRun: true for a second approval) — if subq_audit_files is missing, show 3 steps to sign up at https://console.subq.ai and connect it — with 4 local read-only agents as the local/NDA fallback. Do not edit legacy code without my approval.
 ```
 
 > 💡 **After the merge finishes:** open a **new chat session** inside your project so the newly added rules and hooks load cleanly. Full details (Arabic guide): [`docs/adopt-existing-project.md`](docs/adopt-existing-project.md).

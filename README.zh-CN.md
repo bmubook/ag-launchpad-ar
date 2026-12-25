@@ -59,11 +59,14 @@
 
 ```text
 请以安全方式将 AG Launchpad 完整接入这个已有项目，切勿覆盖我的现有代码：
-1. 先创建新的 Git 分支 chore/adopt-ag-launchpad（如有未提交改动或尚未初始化 Git，请先停止并告知我）。
-2. 将 https://github.com/bmubook/ag-launchpad-ar 克隆到本项目之外的新建临时目录（git clone --depth 1）。
-3. 阅读模板中的 docs/adopt-existing-project.md 并严格按安全合并表执行：若已安装 Guard Kit 先运行 guard-install.mjs . --remove 卸载；绝不运行 /kickoff；绝不覆盖我的代码、README.md、.env、.gitignore、CLAUDE.md 或 .claude/settings.json（仅按需合并），完成后删除临时目录（或告诉我路径以便我手动删除）。
-4. 运行 node .claude/scripts/project-size.mjs . --json，向我汇报文件数、估算 Token 数、体量分级（small / large / massive）及 topDirs。
-5. 到此暂停，提示我开启一个新对话以干净加载新规则和 Hook，并在任何外部发送前让我选择：直接扫描、可选的 SubQ Savant（须在 dryRun: true 后暂停等待第二次确认）或 4 个只读子代理分层审计；未经我同意不要修改既有业务代码。
+1. 先创建新的 Git 分支 chore/adopt-ag-launchpad（如有未提交改动或尚未初始化 Git，请停止并告知我）。
+2. 将 https://github.com/bmubook/ag-launchpad-ar 克隆到项目外的临时目录（git clone --depth 1）并阅读其中的 docs/adopt-existing-project.md。
+3. 合并前先做 3 项安全检查，有冲突立刻暂停询问我：
+   - 若存在 .claude/launchpad/（旧版 Guard Kit），请从临时目录运行 guard-install.mjs 并传入本项目路径和 --remove 卸载。
+   - 检查 git check-ignore -q .claude：若 .claude/ 被忽略，先备份 .claude/settings.json 并提醒我切换分支不会回滚它。
+   - 忽略大小写检查是否已有治理体系（如 MASTER_RULES.md、PROJECT_MAP.md 或已有 Stop Hook）：若存在，先暂停问我，勿叠加两套冲突规则或双 Stop Hook。
+4. 无冲突则按安全合并表仅做增量合并（绝不运行 /kickoff，不覆盖业务代码、README.md、.env、.gitignore、CLAUDE.md、.claude/settings.json），删除临时目录后运行 node .claude/scripts/project-size.mjs . --json。
+5. 用通俗简短的语言汇报（≤ 12 行，不列出不适合当前体量的选项）并提示我开启新对话。请区分实际代码目录与文档/参考目录：若代码 > 500K Token，优先推荐 SubQ Savant（4M 上下文，单批 ≤ 8MB，须在 dryRun: true 后等待第二次确认）— 若未接入 subq_audit_files 则用 3 步说明如何在 https://console.subq.ai 注册接入 — 并将 4 个只读子代理作为本地/保密备选；未经同意勿改业务代码。
 ```
 
 > 💡 **合并完成后：** 请开启一个**新对话**以确保新规则与 Hook 生效。完整指南（阿拉伯语）：[`docs/adopt-existing-project.md`](docs/adopt-existing-project.md)。

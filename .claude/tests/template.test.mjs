@@ -352,7 +352,8 @@ const adoptDoc = read('docs/adopt-existing-project.md');
 const settingsJson = read('.claude/settings.json');
 check('DOCS adopt-existing-project: RTL-wrapped, covers guard removal, section 1/10, SubQ two-step dryRun, Prompt Injection, and 4 agents',
   adoptDoc.includes('<div dir="rtl">') && adoptDoc.trimEnd().endsWith('</div>')
-  && ['project-size.mjs', 'guard-install.mjs . --remove', 'SubQ Savant', 'SUBQ_API_KEY', 'dryRun: true', 'Zero Data Retention',
+  && ['project-size.mjs', '.claude/launchpad/', 'guard-install.mjs', '--remove', 'git check-ignore', 'MASTER_RULES.md',
+      'maxTotalBytes', '8MB', '12 سطراً', 'SubQ Savant', 'SUBQ_API_KEY', 'dryRun: true', 'Zero Data Retention',
       'https://console.subq.ai', 'security-critic', 'performance-critic', 'ux-critic', 'bugs_log.md', 'لا تشغّل `/kickoff`', 'القسمين 1 و10', 'بيانات صامتة']
     .every((t) => adoptDoc.includes(t)));
 
@@ -363,7 +364,7 @@ check('SETTINGS & DOCS v4.31 references: settings.json scopes project-size.mjs t
   && ['README.ar.md', 'README.md', 'README.zh-CN.md'].every((rel) => {
     const content = read(rel);
     return !/img\.shields\.io\/[^\s"')]*[\u0600-\u06FF]/.test(content)
-      && ['id="new-project"', 'id="adopt-existing"', 'id="guard-kit"', 'chore/adopt-ag-launchpad', 'git clone --depth 1', 'https://github.com/bmubook/ag-launchpad-ar', 'project-size.mjs . --json']
+      && ['id="new-project"', 'id="adopt-existing"', 'id="guard-kit"', '.claude/launchpad/', 'chore/adopt-ag-launchpad', 'git clone --depth 1', 'https://github.com/bmubook/ag-launchpad-ar', 'project-size.mjs . --json']
         .every((t) => content.includes(t));
   })
   && ['id="tested"', 'id="known-limits"'].every((t) => read('README.ar.md').includes(t))
