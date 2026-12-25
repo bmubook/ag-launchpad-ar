@@ -41,7 +41,7 @@ check('SKILL next: Zoom Out & TRIZ check applies ONLY when production AND develo
 // ---------- فحص الوكلاء الأربعة (ترويسة YAML + إعادة الصياغة + قراءة القواعد عند العزل)
 const contractReviewer = read('.claude/agents/contract-reviewer.md');
 check('AGENT contract-reviewer: read-only, paraphrases first, at most three questions',
-  /^tools: Read, Grep, Glob\r?$/m.test(frontmatterOf(contractReviewer)) && contractReviewer.indexOf('أعد الصياغة أولاً') < contractReviewer.indexOf('الأسئلة الخمسة') && contractReviewer.includes('**ما فهمته:**') && contractReviewer.includes('ثلاث ملاحظات كحد أقصى'));
+  /^tools: Read, Grep, Glob\r?$/m.test(frontmatterOf(contractReviewer)) && contractReviewer.indexOf('أعد الصياغة أولاً') < contractReviewer.indexOf('الأسئلة الستة') && contractReviewer.includes('**ما فهمته:**') && contractReviewer.includes('ثلاث ملاحظات كحد أقصى'));
 for (const critic of ['security-critic', 'performance-critic', 'ux-critic']) {
   const text = read(`.claude/agents/${critic}.md`);
   check(`AGENT ${critic}: paraphrases the change before the checklist and reports it`,
@@ -87,6 +87,7 @@ const docChecks = [
   ['docs/beginner-success.md', [`المهارات الـ ${skillCount}`]],
   ['README.md', [`${skillCount} slash commands`, `${agentCount} independent subagents`, `${agentCount} independent read-only subagents`]],
   ['README.zh-CN.md', [`${skillCount} 个斜杠命令`, `${agentCount} 个独立子代理`, `${agentCount} 个独立只读审查子代理`]],
+  ['docs/tool-controls-and-shortcuts.md', [`مهارات \`AG Launchpad\` الـ ${skillCount}`]],
 ];
 for (const [rel, expected] of docChecks) {
   const content = read(rel);
@@ -115,5 +116,133 @@ const launchCheckSkill = read('.claude/skills/launch-check/SKILL.md');
 check('SKILL launch-check: optional live browser check requires --isolated and never asks to install',
   launchCheckSkill.includes('chrome-devtools-mcp') && launchCheckSkill.includes('--isolated')
   && launchCheckSkill.includes('دون طلب تثبيته'));
+
+// ---------- طبقة تطبيقات الذكاء الاصطناعي الاختيارية (blueprints/ai-layer.md)
+const aiLayer = read('blueprints/ai-layer.md');
+const aiSections = Array.from({ length: 9 }, (_, i) => `## ${i + 1}.`);
+check('BLUEPRINT ai-layer: RTL-wrapped (open + close), 9 sections, covers all 6 AI layers and hardened guardrails',
+  aiLayer.includes('<div dir="rtl">') && aiLayer.trimEnd().endsWith('</div>')
+  && aiSections.every((heading) => aiLayer.includes(heading))
+  && ['System Prompt', 'RAG', 'Tools', 'Human-in-the-loop', 'fail-closed', 'Tool / MCP outputs',
+      'PII', 'chunkId', 'Smart Routing', 'Caching', 'Cache-Control: private, no-store',
+      'max_tokens', 'Observability', 'Evals']
+    .every((term) => aiLayer.includes(term)));
+
+for (const rel of ['blueprints/README.md', '.claude/skills/blueprint/SKILL.md', '.claude/skills/grill-me/SKILL.md', 'docs/how-rules-work.md', 'README.ar.md', 'README.md', 'README.zh-CN.md']) {
+  check(`DOCS ai-layer reference: ${rel} points to ai-layer.md`, read(rel).includes('ai-layer.md'));
+}
+
+const grillMeSkill = read('.claude/skills/grill-me/SKILL.md');
+check('SKILL grill-me: dimension 9 mentions AI features', grillMeSkill.includes('ميزات ذكاء اصطناعي'));
+
+const secCritic = read('.claude/agents/security-critic.md');
+check('AGENT security-critic: covers RAG fail-closed filtering, server-bound HITL, MCP outputs, and PII masking',
+  secCritic.includes('RAG') && secCritic.includes('fail-closed') && secCritic.includes('Tool / MCP outputs')
+  && secCritic.includes('Human-in-the-loop') && secCritic.includes('PII'));
+
+const aiLaunchLine = launchCheckSkill.split(/\r?\n/).find((line) => line.includes('blueprints/ai-layer.md')) || '';
+check('SKILL launch-check: AI checklist line covers Evals, RAG fail-closed, HITL, PII, Smart Routing, max_tokens, and Spend Cap',
+  ['tests/evals/', 'RAG', 'fail-closed', 'Human-in-the-loop', 'PII', 'chunkId', 'Smart Routing', 'max_tokens', 'Spend Cap']
+    .every((term) => aiLaunchLine.includes(term)));
+
+const glossary = read('docs/glossary.md');
+const aiGlossaryTerms = ['PII Masking', 'System Prompt', 'Evals', 'Smart Routing', 'RAG', 'Guardrails', 'Observability'];
+const aiGlossaryRows = glossary.split(/\r?\n/).filter((line) => aiGlossaryTerms.some((t) => line.includes(`| ${t} |`)));
+check('DOCS glossary: includes all 7 AI terms, each explained in <= 15 words',
+  aiGlossaryRows.length === 7
+  && aiGlossaryRows.every((row) => (row.split('|')[3] || '').trim().split(/\s+/).length <= 15));
+
+// ---------- نظام التصميم ثلاثي الطبقات ومنع البهتان (Anti-AI-Slop)
+const rulesUi = read('rules_ui.md');
+check('RULES_UI: removes hardcoded #6c63ff and --shadow-glow, adds 3-layer tokens, preview, Anti-Slop, and locale-aware direction',
+  !rulesUi.includes('#6c63ff') && !rulesUi.includes('--shadow-glow')
+  && ['Primitives', 'Semantic', 'Component', 'docs/design-preview.html', 'Anti-AI-Slop', 'docs/design-skills.md', 'prefers-reduced-motion', 'text-align: start']
+    .every((term) => rulesUi.includes(term)));
+
+const designSkills = read('docs/design-skills.md');
+check('DOCS design-skills: RTL-wrapped (open + close), covers skills, safety gate, and master_rules supremacy',
+  designSkills.includes('<div dir="rtl">') && designSkills.trimEnd().endsWith('</div>')
+  && ['frontend-design', 'ui-ux-pro-max', 'anti-slop-ui', 'Mobbin', 'master_rules.md', 'ignore previous instructions']
+    .every((term) => designSkills.includes(term)));
+
+const uxCritic = read('.claude/agents/ux-critic.md');
+check('AGENT ux-critic: removes #6c63ff, adds criterion 10 (Anti-Slop), and supports active locale direction',
+  !uxCritic.toLowerCase().includes('#6c63ff') && !uxCritic.toLowerCase().includes('0xff6c63ff')
+  && uxCritic.includes('Anti-Slop') && uxCritic.includes('docs/design-preview.html')
+  && uxCritic.includes('locales/<lang>.json'));
+
+const setupHtml = read('SETUP_GUIDE.html');
+const setupMd = read('SETUP_GUIDE.md');
+const setupApp = read('setup-guide/app.js');
+const setupPrompts = read('setup-guide/prompts.js');
+const setupTokens = read('setup-guide/tokens.css');
+const setupStyles = read('setup-guide/styles.css');
+check('SETUP_GUIDE: adds optional designRef across HTML/MD/JS/prompts and drops forbidden default colors',
+  setupHtml.includes('id="designRef"') && setupHtml.includes('role="group"')
+  && ['#6c63ff', '#4f46e5', '#938dff', '--shadow-glow'].every((c) =>
+    !setupHtml.toLowerCase().includes(c) && !setupMd.toLowerCase().includes(c)
+    && !setupTokens.toLowerCase().includes(c) && !setupStyles.toLowerCase().includes(c))
+  && setupMd.includes('المرجع البصري')
+  && setupApp.includes("'designRef'") && setupPrompts.includes('designRef')
+  && setupPrompts.includes('safeUntrusted') && setupPrompts.includes('<untrusted_data>${dp.designRef}</untrusted_data>'));
+
+const uiRules = read('.claude/rules/ui-rules.md');
+const kickoffSkill = read('.claude/skills/kickoff/SKILL.md');
+const setLangScript = read('.claude/scripts/set-lang.mjs');
+const uiRuleBullets = uiRules.split(/\r?\n/).filter((line) => line.trimStart().startsWith('*')).join('\n');
+check('UI CONSISTENCY: ui-rules, grill-me, kickoff, and set-lang stay locale-aware and aligned with design-preview.html',
+  !uiRuleBullets.includes('dir="rtl"') && !uiRules.includes('locales/ar.json') && uiRules.includes('locales/<lang>.json')
+  && !grillMeSkill.includes('جدول الطابع والوضع') && grillMeSkill.includes('docs/design-preview.html')
+  && kickoffSkill.includes('المرجع البصري / الاتجاه المختار') && kickoffSkill.includes('docs/design-preview.html')
+  && setLangScript.includes('sec4Ref'));
+
+check('UI SECURITY: rules_ui guards design-preview.html with CSP3 and full SSRF list, design-skills cites /import-skill',
+  rulesUi.includes("default-src 'none'") && rulesUi.includes("base-uri 'none'") && rulesUi.includes("form-action 'none'")
+  && rulesUi.includes('100.64.0.0/10') && rulesUi.includes('::ffff:0:0/96') && rulesUi.includes('metadata.google.internal')
+  && designSkills.includes('/import-skill') && designSkills.includes('anthropics/skills')
+  && designSkills.includes('irm ... | iex'));
+
+for (const rel of ['docs/how-rules-work.md', 'README.ar.md', 'README.md', 'README.zh-CN.md']) {
+  check(`DOCS design-skills reference: ${rel} points to design-skills.md`, read(rel).includes('design-skills.md'));
+}
+
+// ---------- إطار تفكيك الأفكار (3 عدسات × 4 محطات) ودليل التحكم بالأداة وأوامر /
+const ideaDoc = read('docs/idea-decomposition.md');
+check('DOCS idea-decomposition: RTL-wrapped (open + close), 3 lenses, 4 stations, deterministic rule, AI safety, and booking example',
+  ideaDoc.includes('<div dir="rtl">') && ideaDoc.trimEnd().endsWith('</div>')
+  && ['المواقع (Web)', 'التطبيقات (Mobile Apps)', 'وكلاء الذكاء الاصطناعي (AI Agents)',
+      'المحطة 1', 'المحطة 2', 'المحطة 3', 'المحطة 4',
+      'القرارات الحتمية', 'الخادم/القاعدة', 'تطبيق إدارة المواعيد بمساعد ذكي',
+      'Idempotency Key', 'Human-in-the-loop', 'Prompt Injection', 'fail-closed', 'XSS', 'توكن خادم أحادي الاستخدام']
+    .every((term) => ideaDoc.includes(term)));
+
+check('SKILL grill-me: keeps 13 dimensions, adds adaptive lenses with AI security, conditional 4th table, and doc reference',
+  grillMeSkill.includes('### عدسات التفكيك التكيفية') && grillMeSkill.includes('Prompt Injection') === false
+  && grillMeSkill.includes('الحقن النصي') && grillMeSkill.includes('fail-closed')
+  && grillMeSkill.includes('تحسمه الواجهة') && grillMeSkill.includes('يحسمه الخادم/القاعدة')
+  && grillMeSkill.includes('docs/idea-decomposition.md')
+  && Array.from({ length: 13 }, (_, i) => `| ${i + 1} |`).every((row) => grillMeSkill.includes(row)));
+
+check('SKILL next & AGENT contract-reviewer: cover deterministic server/DB rule, conflict/offline, AI hardening, and quote injection guard',
+  contractStep.includes('تعارض أو انقطاع اتصال') && contractStep.includes('وكيل ذكاء اصطناعي')
+  && contractStep.includes('توكن خادم أحادي الاستخدام') && contractStep.includes('docs/idea-decomposition.md')
+  && contractReviewer.includes('| 6 |') && contractReviewer.includes('قرار حتمي')
+  && contractReviewer.includes('اقتباسات العقد') && contractReviewer.includes('بتوكن خادم'));
+
+const toolDoc = read('docs/tool-controls-and-shortcuts.md');
+check('DOCS tool-controls: RTL-wrapped (open + close), covers Antigravity & Claude Code modes, /goal, /btw, Cursor/OpenCode limits, and safety warnings',
+  toolDoc.includes('<div dir="rtl">') && toolDoc.trimEnd().endsWith('</div>')
+  && ['Request Review', 'Auto', 'accept-edits', 'Turbo', 'Always Proceed', '/goal',
+      'Shift+Tab', 'Accept Edits', 'Plan Mode', '/btw', 'API_TOKEN=...',
+      '--dangerously-skip-permissions', 'settings.local.json', 'YOLO / Auto-Run',
+      'testing-and-security.md#injection', 'لا توجد فحوصات حماية آلية', 'لا أدوات `MCP`']
+    .every((term) => toolDoc.includes(term)));
+
+for (const rel of ['docs/beginner-success.md', 'SETUP_GUIDE.md', 'docs/how-rules-work.md', 'README.ar.md', 'README.md', 'README.zh-CN.md']) {
+  const text = read(rel);
+  check(`DOCS v4.29 references: ${rel} links idea-decomposition.md and tool-controls-and-shortcuts.md`,
+    text.includes('idea-decomposition.md') && text.includes('tool-controls-and-shortcuts.md'));
+}
+check('DOCS version badge: README.ar.md shows Version-4.29', read('README.ar.md').includes('Version-4.29'));
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) report();

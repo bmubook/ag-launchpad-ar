@@ -7,15 +7,15 @@
   --color-border: #d9deec;
   --color-text: #1b1f3b;
   --color-text-muted: #545a76;
-  --color-primary: #4f46e5;
-  --color-primary-hover: #4338ca;
+  --color-primary: #1d4ed8;
+  --color-primary-hover: #1e40af;
   --color-on-primary: #ffffff;
-  --color-primary-soft: #eceafe;
+  --color-primary-soft: #eff6ff;
   --color-success: #0f7b5f;
   --color-success-soft: #e3f5ee;
   --color-error: #b3261e;
   --color-error-soft: #fdecea;
-  --color-focus: #4f46e5;
+  --color-focus: #1d4ed8;
   --shadow-card: 0 1px 2px rgba(27, 31, 59, 0.06), 0 8px 24px rgba(27, 31, 59, 0.06);
 
   --font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, system-ui, sans-serif;
@@ -49,15 +49,15 @@
   --color-border: #2f3450;
   --color-text: #eceef6;
   --color-text-muted: #aab0cc;
-  --color-primary: #938dff;
-  --color-primary-hover: #aaa5ff;
-  --color-on-primary: #11131c;
-  --color-primary-soft: #262447;
+  --color-primary: #60a5fa;
+  --color-primary-hover: #93c5fd;
+  --color-on-primary: #0f172a;
+  --color-primary-soft: #172554;
   --color-success: #4fd1a5;
   --color-success-soft: #173229;
   --color-error: #ff8a80;
   --color-error-soft: #3a1c1c;
-  --color-focus: #aaa5ff;
+  --color-focus: #93c5fd;
   --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
 }
 
@@ -69,15 +69,15 @@
     --color-border: #2f3450;
     --color-text: #eceef6;
     --color-text-muted: #aab0cc;
-    --color-primary: #938dff;
-    --color-primary-hover: #aaa5ff;
-    --color-on-primary: #11131c;
-    --color-primary-soft: #262447;
+    --color-primary: #60a5fa;
+    --color-primary-hover: #93c5fd;
+    --color-on-primary: #0f172a;
+    --color-primary-soft: #172554;
     --color-success: #4fd1a5;
     --color-success-soft: #173229;
     --color-error: #ff8a80;
     --color-error-soft: #3a1c1c;
-    --color-focus: #aaa5ff;
+    --color-focus: #93c5fd;
     --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
   }
 }

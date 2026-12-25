@@ -16,9 +16,9 @@ paths:
 
 <div dir="rtl">
 
-* مصدر القيم الوحيد: ملف المتغيرات المركزي (البند 32 — `tokens.css` للويب، `lib/core/theme/app_tokens.dart` لـ Flutter، `src/theme/tokens.ts` لـ React Native). لا ألوان ولا خطوط ولا تباعد مكتوبة يدوياً.
-* &rlm;RTL إلزامي: `dir="rtl"` و CSS Logical Properties (`margin-inline-start` لا `margin-left`)، و `line-height` ≥ 1.7.
-* لا نصوص مكتوبة داخل المكونات — كل النصوص في `locales/ar.json` (البند 30).
-* قبل اعتماد أي تعديل كبير على الواجهات: `/consensus-gate` (يُفعّل `ux-critic` تلقائياً).
+* مصدر القيم الوحيد: ملف المتغيرات ثلاثي الطبقات (البند 32 — `tokens.css` للويب، `lib/core/theme/app_tokens.dart` لـ Flutter، `src/theme/tokens.ts` لـ React Native) مشتقاً من الاتجاه المختار في `docs/design-preview.html`. لا ألوان ولا خطوط ولا تباعد مكتوبة يدوياً.
+* الاتجاه واللغة: `<html dir="..." lang="...">` مطابق للغة المشروع النشطة، و CSS Logical Properties (`margin-inline-start` لا `margin-left`، و`text-align: start`)، و `line-height` مناسب للغة (≥ 1.7 للعربية، ≥ 1.6 للصينية، ≥ 1.5 للاتينية).
+* لا نصوص مكتوبة داخل المكونات — كل النصوص في `locales/<lang>.json` (البند 30).
+* التزم بالحرفة البصرية ومنع البهتان (البند 32.هـ — `rules_ui.md`)، وقبل اعتماد أي تعديل كبير على الواجهات: `/consensus-gate` (يُفعّل `ux-critic` تلقائياً).
 
 </div>

@@ -58,7 +58,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .optional { font-weight: 400; color: var(--color-text-muted); }
 .hint { font-size: var(--font-caption); color: var(--color-text-muted); margin-block-start: var(--space-2); }
 .text-input { display: block; inline-size: 100%; min-block-size: var(--touch-min); padding: var(--space-3) var(--space-4); background: var(--color-surface); border: 1.5px solid var(--color-border); border-radius: var(--radius-md); transition: border-color var(--transition); }
-.text-input::placeholder { color: var(--color-text-muted); opacity: 0.8; }
+.text-input::placeholder { color: var(--color-text-muted); opacity: 1; }
 .text-input:hover { border-color: var(--color-text-muted); }
 .text-input:focus { border-color: var(--color-primary); outline: none; box-shadow: 0 0 0 3px var(--color-primary-soft); }
 textarea.text-input { min-block-size: 120px; resize: vertical; }
@@ -82,7 +82,7 @@ textarea.text-input { min-block-size: 120px; resize: vertical; }
 .chips { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-block-start: var(--space-3); }
 .chip { display: inline-flex; align-items: center; gap: var(--space-2); min-block-size: var(--touch-min); padding: 0 var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-full); background: var(--color-surface-2); cursor: pointer; font-size: var(--font-caption); transition: border-color var(--transition); }
 .chip:hover { border-color: var(--color-primary); }
-.dot { inline-size: 14px; block-size: 14px; border-radius: var(--radius-full); flex-shrink: 0; }
+.dot { inline-size: 14px; block-size: 14px; border-radius: var(--radius-full); flex-shrink: 0; border: 1px solid color-mix(in srgb, var(--color-text) 45%, transparent); }
 
 /* ── الأزرار ── */
 .nav-buttons { display: flex; gap: var(--space-3); margin-block-start: var(--space-5); }

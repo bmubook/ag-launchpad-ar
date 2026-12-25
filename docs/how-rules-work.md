@@ -55,10 +55,18 @@ ag-launchpad-ar/
 │   ├── 📱 flutter.md          ← تطبيق جوال Flutter و Dart
 │   ├── 📱 react-native.md     ← تطبيق جوال React Native
 │   ├── 🗄️ backend.md          ← باك إند وقاعدة بيانات فقط
-│   └── 🐘 supabase.md         ← أساس بيانات بديل لأي مخطط: Supabase بدل Firebase
+│   ├── 🐘 supabase.md         ← أساس بيانات بديل لأي مخطط: Supabase بدل Firebase
+│   └── 🤖 ai-layer.md         ← طبقة اختيارية لأي مخطط فيه ميزات ذكاء اصطناعي
 ├── 📁 docs/
 │   ├── 📖 glossary.md         ← قاموس المصطلحات (يكبر مع مشروعك)
+│   ├── 🎨 design-skills.md    ← دليل مهارات التصميم القابلة للتركيب بأمان
+│   ├── 🧩 idea-decomposition.md ← دليل تفكيك الأفكار (3 عدسات × 4 محطات) قبل الكود
+│   ├── 🎛️ tool-controls-and-shortcuts.md ← دليل أوضاع الموافقة (Auto/Accept Edits/Turbo) وأوامر زر /
 │   ├── 🤝 egm-integration.md  ← دليل التكامل مع Elephant-Goldfish Model (EGM)
+│   ├── 🎯 beginner-success.md ← رحلة المبتدئ وماذا تفعل عندما...؟
+│   ├── 🛡️ guard-kit.md        ← دليل حقيبة الحارس للمشاريع القائمة
+│   ├── 🧪 testing-and-security.md ← الاختبارات الفعلية وجدول حقن الأوامر
+│   ├── 🚧 known-limits.md     ← الحدود المعروفة لكل بيئة
 │   ├── 🗺️ roadmap.html        ← خارطة الطريق المرئية (تُنشأ بعد الإقلاع وتتحدث تلقائياً)
 │   ├── 🕘 template-changelog.md ← سجل تطوير القالب نفسه (سجل مشروعك يبقى نظيفاً)
 │   └── 🖼️ images/             ← صور الصفحة

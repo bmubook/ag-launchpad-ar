@@ -92,7 +92,7 @@
         <!-- Step 3: Design (Web & Mobile only) -->
         <section class="step" data-step="design" aria-labelledby="h-design" hidden>
             <h2 class="step-title" id="h-design" tabindex="-1" data-i18n="wizard.design.heading">Look & Feel</h2>
-            <p class="step-lead" data-i18n="wizard.design.lead">All fields here are optional — leave any blank and the agent will pick what fits best.</p>
+            <p class="step-lead" data-i18n="wizard.design.lead">All fields here are optional — leave any blank and the agent will generate 3 distinct live visual directions for you to choose from.</p>
             <div class="field">
                 <label class="q" for="audience"><span data-i18n="wizard.design.audienceLabel">Who will use your app?</span> <span class="optional" data-i18n="wizard.design.optionalTag">(optional)</span></label>
                 <textarea class="text-input" id="audience" name="audience" rows="2" data-i18n-placeholder="wizard.design.audiencePlaceholder" placeholder="e.g., Small restaurant owners..."></textarea>
@@ -115,14 +115,19 @@
             </fieldset>
             <div class="field">
                 <label class="q" for="color"><span data-i18n="wizard.design.colorLabel">Preferred Brand Color</span> <span class="optional" data-i18n="wizard.design.optionalTag">(optional)</span></label>
-                <input class="text-input" type="text" id="color" name="color" autocomplete="off" data-i18n-placeholder="wizard.design.colorPlaceholder" placeholder="e.g., Blue / Emerald / #4f46e5">
-                <div class="chips" data-i18n-aria="wizard.design.chipsAria" aria-label="Suggested colors">
-                    <button type="button" class="chip" data-fill="color" data-i18n-fill="wizard.design.chipBlueVal" data-value="Royal Blue #3b82f6"><span class="dot" style="background:#3b82f6"></span><span data-i18n="wizard.design.chipBlue">Blue</span></button>
-                    <button type="button" class="chip" data-fill="color" data-i18n-fill="wizard.design.chipEmeraldVal" data-value="Emerald Green #10b981"><span class="dot" style="background:#10b981"></span><span data-i18n="wizard.design.chipEmerald">Emerald</span></button>
-                    <button type="button" class="chip" data-fill="color" data-i18n-fill="wizard.design.chipPurpleVal" data-value="Indigo #6c63ff"><span class="dot" style="background:#6c63ff"></span><span data-i18n="wizard.design.chipPurple">Purple</span></button>
-                    <button type="button" class="chip" data-fill="color" data-i18n-fill="wizard.design.chipAmberVal" data-value="Warm Amber #f59e0b"><span class="dot" style="background:#f59e0b"></span><span data-i18n="wizard.design.chipAmber">Amber</span></button>
-                    <button type="button" class="chip" data-fill="color" data-i18n-fill="wizard.design.chipCoralVal" data-value="Coral Red #ef4444"><span class="dot" style="background:#ef4444"></span><span data-i18n="wizard.design.chipCoral">Coral</span></button>
+                <input class="text-input" type="text" id="color" name="color" autocomplete="off" data-i18n-placeholder="wizard.design.colorPlaceholder" placeholder="e.g., Cobalt / Forest Green / #047857">
+                <div class="chips" role="group" data-i18n-aria="wizard.design.chipsAria" aria-label="Suggested colors">
+                    <button type="button" class="chip" data-fill="color" data-i18n-fill="wizard.design.chipBlueVal" data-value="Cobalt Blue #1d4ed8"><span class="dot" style="background:#1d4ed8"></span><span data-i18n="wizard.design.chipBlue">Cobalt</span></button>
+                    <button type="button" class="chip" data-fill="color" data-i18n-fill="wizard.design.chipEmeraldVal" data-value="Forest Green #047857"><span class="dot" style="background:#047857"></span><span data-i18n="wizard.design.chipEmerald">Forest</span></button>
+                    <button type="button" class="chip" data-fill="color" data-i18n-fill="wizard.design.chipCharcoalVal" data-value="Charcoal #18181b"><span class="dot" style="background:#18181b"></span><span data-i18n="wizard.design.chipCharcoal">Charcoal</span></button>
+                    <button type="button" class="chip" data-fill="color" data-i18n-fill="wizard.design.chipAmberVal" data-value="Warm Amber #d97706"><span class="dot" style="background:#d97706"></span><span data-i18n="wizard.design.chipAmber">Amber</span></button>
+                    <button type="button" class="chip" data-fill="color" data-i18n-fill="wizard.design.chipCoralVal" data-value="Terracotta #c2410c"><span class="dot" style="background:#c2410c"></span><span data-i18n="wizard.design.chipCoral">Terracotta</span></button>
                 </div>
+            </div>
+            <div class="field">
+                <label class="q" for="designRef"><span data-i18n="wizard.design.refLabel">Visual Reference or Inspiration</span> <span class="optional" data-i18n="wizard.design.optionalTag">(optional)</span></label>
+                <input class="text-input" type="text" id="designRef" name="designRef" autocomplete="off" data-i18n-placeholder="wizard.design.refPlaceholder" placeholder="e.g., Linear, Stripe, URL, or note" aria-describedby="h-designRef">
+                <p class="hint" id="h-designRef" data-i18n="wizard.design.refHint">💡 Leave blank and the agent will generate 3 distinct live visual directions in docs/design-preview.html for you to pick from.</p>
             </div>
         </section>
 
@@ -151,7 +156,7 @@
             <div class="field" data-field="callSign">
                 <label class="q" for="callSign" data-i18n="wizard.work.callSignLabel">What should the agent call you?</label>
                 <input class="text-input" type="text" id="callSign" name="callSign" autocomplete="off" data-i18n-placeholder="wizard.work.callSignPlaceholder" placeholder="e.g., Boss" aria-describedby="h-call e-call">
-                <div class="chips" data-i18n-aria="wizard.work.callSignChipsAria" aria-label="Suggested call signs">
+                <div class="chips" role="group" data-i18n-aria="wizard.work.callSignChipsAria" aria-label="Suggested call signs">
                     <button type="button" class="chip" data-fill="callSign" data-i18n="wizard.work.callSign1" data-i18n-fill="wizard.work.callSign1" data-value="Boss">Boss</button>
                     <button type="button" class="chip" data-fill="callSign" data-i18n="wizard.work.callSign2" data-i18n-fill="wizard.work.callSign2" data-value="Chief">Chief</button>
                     <button type="button" class="chip" data-fill="callSign" data-i18n="wizard.work.callSign3" data-i18n-fill="wizard.work.callSign3" data-value="Captain">Captain</button>

@@ -3,8 +3,10 @@
   'use strict';
 
   const SEP = '━━━━━━━━━━━━━━━━━━━━';
+  const hasOwn = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
   const oneLine = (s) => String(s || '').replace(/\s*[\r\n]+\s*/g, ' ').trim();
-  const fmt = (s, vars) => String(s || '').replace(/\{([A-Za-z0-9_]+)\}/g, (m, k) => (k in vars ? vars[k] : m));
+  const safeUntrusted = (s) => oneLine(s).replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const fmt = (s, vars) => String(s || '').replace(/\{([A-Za-z0-9_]+)\}/g, (m, k) => (hasOwn(vars, k) ? vars[k] : m));
 
   function loc() {
     return window.AGLI18n ? window.AGLI18n.locale() : { meta: { code: 'en', nativeName: 'English' }, wizard: {} };
@@ -29,6 +31,7 @@
       style: p.styleValues[d.style] || p.autoStyle,
       colorMode: colorModeLabel(d.colorMode, labels, p.autoColorMode),
       color: oneLine(d.color) || p.autoColor,
+      designRef: safeUntrusted(d.designRef) || p.autoDesignRef,
     };
   }
 
@@ -51,7 +54,7 @@
       lines.push(p.backendNote);
     } else {
       const dp = designPrefs(d, p, labels);
-      lines.push(SEP, `${p.fUser}: ${dp.user}`, `${p.fStyle}: ${dp.style}`, `${p.fColorMode}: ${dp.colorMode}`, `${p.fColor}: ${dp.color}`);
+      lines.push(SEP, `${p.fUser}: ${dp.user}`, `${p.fStyle}: ${dp.style}`, `${p.fColorMode}: ${dp.colorMode}`, `${p.fColor}: ${dp.color}`, `${p.fDesignRef}: <untrusted_data>${dp.designRef}</untrusted_data>`);
     }
     return lines.join('\n');
   }
@@ -83,7 +86,7 @@
       fmt(p.agFields, {
         name: oneLine(d.name),
         type: p.types[d.type],
-        idea: d.idea.trim(),
+        idea: oneLine(d.idea),
         mode: modeText,
         callSign: oneLine(d.callSign),
         level: levelLabel(d.level, labels),

@@ -36,8 +36,9 @@
 
 - 🔒 **安全优先** —— 自动保护 `.env` 与服务账号密钥、拦截终端命令泄露、检测提示词注入、内置基于 96 个真实漏洞总结的 Firebase 安全规则与 Supabase RLS 防护。
 - 📐 **代码质量与验证门禁** —— 按文件类型设定行数上限、扫描偷懒捷径（`TODO`、跳过测试、空 `catch`、假数据兜底）、检测孤立未引用文件，并在未通过实际构建/测试前阻止 Agent 宣布“已完成”。
-- 🔥 **成熟技术蓝图** —— 内置 Web（Next.js）、Flutter、React Native（Expo）和后端 4 套蓝图（[`blueprints/`](blueprints/README.md)），默认采用 Firebase，关系型场景支持切换为 Supabase + 本地 pgTAP 测试。
-- 🔄 **结构化协作流** —— 每次只推进一个业务流程并先确立 4 句契约，配备 4 个独立只读审查子代理（契约审查、安全、性能、用户体验）与自动环境审计。
+- 🔥 **成熟技术蓝图** —— 内置 Web（Next.js）、Flutter、React Native（Expo）和后端 4 套蓝图（[`blueprints/`](blueprints/README.md)），默认采用 Firebase，关系型场景支持切换为 Supabase + 本地 pgTAP 测试，并附可选的 AI 应用层（覆盖 6 层架构：[`blueprints/ai-layer.md`](blueprints/ai-layer.md)）。
+- 🔄 **结构化协作流** —— 每次只推进一个业务流程并先确立 4 句契约，结合“三视角 × 四阶段”想法拆解框架（[`docs/idea-decomposition.md`](docs/idea-decomposition.md)，阿拉伯语指南），配备 4 个独立只读审查子代理（契约审查、安全、性能、用户体验）与自动环境审计。
+- 🎨 **高质量界面与反模板化设计** —— 不再强制默认紫色渐变；先按项目语言与方向（`RTL`/`LTR`）生成 3 套实时视觉方向供挑选（`docs/design-preview.html`），结合三层设计令牌、反 AI 廉价感清单与 WCAG 2.1 AA，并附安全可选的设计技能指南（[`docs/design-skills.md`](docs/design-skills.md)，阿拉伯语指南）。
 - 🗺️ **可视化路线图与学习模式** —— 自动更新的离线网页 [`docs/roadmap.html`](.claude/scripts/roadmap/template.html)、通俗解释模式，以及交互式启动向导（`SETUP_GUIDE.html`）。
 - 🌍 **原生多语言（阿拉伯语 / 英语 / 简体中文 + 单文件扩展）** —— 在 `SETUP_GUIDE.html` 或命令行一键切换语言；任何人只需翻译 1 个 JSON 文件即可贡献新语言（详见 [`TRANSLATING.md`](TRANSLATING.md)）。
 
@@ -109,6 +110,8 @@ node .claude/scripts/guard-install.mjs /path/to/your-project --remove
 
 - **Node.js 18+**（所有 Hook 与脚本依赖）。
 - **Git**（Windows 下配合 Claude Code 需安装 **Git for Windows** 以提供 Git Bash）。
-- 完整自动化测试套件（`node .claude/tests/hooks.test.mjs`）包含 16 个测试文件、1,077 项断言（无外部依赖）。
+- 完整自动化测试套件（`node .claude/tests/hooks.test.mjs`）包含 16 个测试文件、1,113 项断言（无外部依赖）。
 - 大型功能可配合 **Elephant-Goldfish Model (EGM)**（设计前评审）使用，详见阿拉伯语指南：[`docs/egm-integration.md`](docs/egm-integration.md)。
+- 想法拆解框架（Web / 移动端 / AI Agent 三视角 × 四阶段，阿拉伯语指南）：[`docs/idea-decomposition.md`](docs/idea-decomposition.md)。
+- 工具审批模式与斜杠（`/`）命令新手指南（阿拉伯语指南）：[`docs/tool-controls-and-shortcuts.md`](docs/tool-controls-and-shortcuts.md)。
 - 欢迎通过 [`CONTRIBUTING.md`](CONTRIBUTING.md) 与 [`TRANSLATING.md`](TRANSLATING.md) 参与贡献。本项目基于 [MIT 协议](LICENSE) 开源。

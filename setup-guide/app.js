@@ -5,7 +5,7 @@
   const $ = (id) => document.getElementById(id);
   const form = $('wizardForm');
   const DRAFT_KEY = 'ag-launchpad-ar.draft';
-  const FIELDS = ['env', 'name', 'type', 'idea', 'audience', 'style', 'colorMode', 'color', 'level', 'mode', 'callSign'];
+  const FIELDS = ['env', 'name', 'type', 'idea', 'audience', 'style', 'colorMode', 'color', 'designRef', 'level', 'mode', 'callSign'];
   const { bundle: BUNDLE, storage, getLang, setLang, t } = window.AGLI18n;
   const ENV_LABELS = { claude: 'Claude Code', antigravity: 'Google Antigravity', cursor: 'Cursor', opencode: 'OpenCode' };
   const STEPS = [
@@ -115,6 +115,7 @@
       groups.push(group('design', [
         [R.audience, d.audience || R.auto], [R.style, labelFor(styles, d.style, R.auto)],
         [R.colorMode, labelFor(colors, d.colorMode, R.auto)], [R.color, d.color || R.auto],
+        [R.designRef, d.designRef || R.auto],
       ]));
     }
     groups.push(group('work', [[R.level, labelFor(levels, d.level)], [R.mode, labelFor(modes, d.mode)], [R.callSign, d.callSign]]));

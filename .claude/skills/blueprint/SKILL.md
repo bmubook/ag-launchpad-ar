@@ -1,7 +1,7 @@
 ---
 name: blueprint
 description: "المخطط التقني الجاهز — يعرض الحزمة التقنية الموصى بها لطبيعة المشروع من مجلد blueprints/ ويقارنها باحتياجاته ويعتمدها بعد الموافقة (tech stack, blueprint, architecture)."
-argument-hint: "[web | flutter | react-native | backend] [supabase]"
+argument-hint: "[web | flutter | react-native | backend] [supabase] [ai]"
 ---
 <div dir="rtl">
 
@@ -22,6 +22,7 @@ argument-hint: "[web | flutter | react-native | backend] [supabase]"
    | `باك إند` | `blueprints/backend.md` |
 3. إذا تعذّر التحديد فاسأل بأداة AskUserQuestion (header: `المخطط`) بالخيارات الأربعة.
 4. **أساس البيانات:** Firebase افتراضياً. اقرأ معه `blueprints/supabase.md` واقترح Supabase بدلاً منه إذا طلبه المستخدم (`$ARGUMENTS` فيه `supabase`)، أو وُجد مجلد `supabase/` في المشروع، أو أظهر العصف الذهني علاقات كثيرة أو تقارير أو مالاً ونقاطاً، أو ذكر المستخدم مشروع Supabase قائماً. للمبتدئ تماماً بلا سبب من هذه: Firebase. عند Supabase تحل أقسامه 2 و4–8 محل ما يخص البيانات في المخطط الأصلي، ويُسجَّل السبب في ADR.
+5. **طبقة الذكاء الاصطناعي (اختيارية):** اقرأ `blueprints/ai-layer.md` مع المخطط المختار **فقط** إذا احتوى `$ARGUMENTS` على `ai` أو أظهر العصف الذهني ميزات ذكاء اصطناعي (مساعد محادثة، بحث في ملفات `RAG`، أو أدوات `Tools / MCP`). المشاريع العادية تتخطاها تماماً دون تعقيد.
 
 ## 2. اقرأ وقارن
 1. اقرأ ملف المخطط كاملاً، والقسمين 2 و3 (الفكرة والمستخدم) والقسم 6 (البيئة المحلية) من `project_map.md`.
@@ -40,8 +41,8 @@ argument-hint: "[web | flutter | react-native | backend] [supabase]"
 | الملف | التحديث |
 |:---|:---|
 | `project_map.md` القسم 5 | جدول الـ Stack المعتمد مع السبب لكل طبقة |
-| `project_map.md` القسم 7 | شجرة المجلدات من القسم 4 في المخطط، مع إبقاء ملفات القالب في الجذر |
-| `project_map.md` القسم 10 | المراحل من القسم 9 في المخطط، مع مهمة "أساس الجودة (`/quality-setup`)" في المرحلة 1 |
+| `project_map.md` القسم 7 | شجرة المجلدات من القسم 4 في المخطط (ودمج مسارات `ai-layer.md` §4 عند تفعيلها)، مع إبقاء ملفات القالب في الجذر |
+| `project_map.md` القسم 10 | المراحل من القسم 9 في المخطط (ودمج مراحل `ai-layer.md` §9 عند تفعيلها)، مع مهمة "أساس الجودة (`/quality-setup`)" في المرحلة 1 |
 | `decisions_log.md` | ADR: "اعتماد مخطط <الاسم>" — البدائل المرفوضة وسببها، وأي تعديل على المخطط وسببه |
 | `changelog.md` | صف `docs(planning)` عبر `/document` |
 

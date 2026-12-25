@@ -36,8 +36,9 @@
 
 - 🔒 **Security First** — `.env` and service-account protection, shell secret scanning, prompt-injection detection, Firebase Security Rules, and Supabase RLS policies hardened from 96 real-world vulnerabilities.
 - 📐 **Code Quality & Proof Gate** — Graduated file-size ceilings, shortcut/placeholder detection (`TODO`, skipped tests, swallowed errors, fake fallbacks), orphan-module detection, and a Stop Gate that blocks declaring "done" until real checks pass.
-- 🔥 **Proven Tech Blueprints** — Ready-to-use blueprints for Web (Next.js), Flutter, React Native (Expo), and Backend ([`blueprints/`](blueprints/README.md)), using Firebase by default or Supabase when relational data/SQL/pgTAP fits better.
-- 🔄 **Structured Workflow** — One-flow-at-a-time contract design, 4 independent read-only subagents (`contract-reviewer`, `security-critic`, `performance-critic`, `ux-critic`), and automatic environment auditing.
+- 🔥 **Proven Tech Blueprints** — Ready-to-use blueprints for Web (Next.js), Flutter, React Native (Expo), and Backend ([`blueprints/`](blueprints/README.md)), using Firebase by default or Supabase when relational data/SQL/pgTAP fits better, plus an optional AI app layer ([`blueprints/ai-layer.md`](blueprints/ai-layer.md)).
+- 🔄 **Structured Workflow** — One-flow-at-a-time contract design, 3-lens × 4-station idea decomposition ([`docs/idea-decomposition.md`](docs/idea-decomposition.md), Arabic guide), 4 independent read-only subagents (`contract-reviewer`, `security-critic`, `performance-critic`, `ux-critic`), and automatic environment auditing.
+- 🎨 **Intentional UI & Anti-Slop Craft** — No forced default purple palette; generates 3 distinct live visual directions (`docs/design-preview.html`), enforces 3-layer design tokens, locale-aware typography and `RTL`/`LTR` direction, and WCAG 2.1 AA, plus a safe guide for pluggable design skills ([`docs/design-skills.md`](docs/design-skills.md), Arabic guide).
 - 🗺️ **Visual Roadmap & Learning Mode** — Auto-updating offline [`docs/roadmap.html`](.claude/scripts/roadmap/template.html), plain-language explanations, and an adaptive setup wizard (`SETUP_GUIDE.html`).
 - 🌍 **Multi-Language Ready (`ar`, `en`, `zh-CN` + 1-File Translation)** — Switch languages instantly in `SETUP_GUIDE.html` or via CLI, or add your own language by translating a single JSON file ([`TRANSLATING.md`](TRANSLATING.md)).
 
@@ -154,7 +155,7 @@ Want to add French, Spanish, Turkish, Japanese, Urdu, or any other language? **C
 |:--------|:------------|:-------------|
 | `/kickoff` | First session | Records project info, language, experience level, runs `/env-audit`, populates `project_map.md` |
 | `/grill-me` | New idea or feature | Multiple-choice brainstorming (max 2 questions at a time) → proposes `/blueprint` and `/quality-setup` |
-| `/blueprint` | Choosing tech stack | Recommends matching blueprint (`web`, `flutter`, `react-native`, `backend` + Firebase/Supabase) |
+| `/blueprint` | Choosing tech stack | Recommends matching blueprint (`web`, `flutter`, `react-native`, `backend` + Firebase/Supabase + optional `ai-layer.md`) |
 | `/quality-setup` | After stack approval | Configures formatter, linter, first real test, `lint`/`test`/`build` scripts, and GitHub CI |
 | `/next` | "What should I build next?" | Picks top-priority task, finalizes 4-sentence flow contract (reviewed by `contract-reviewer`), and builds it |
 | `/fix` | Bug or unexpected behavior | Reproduces bug, finds root cause, works on `fix/...` branch, writes regression test (3–5 retry cap) |
@@ -176,7 +177,7 @@ Want to add French, Spanish, Turkish, Japanese, Urdu, or any other language? **C
 
 ## 🧪 Automated Enforcement & Real Tests
 
-Everything in the enforcement layer is tested with a zero-dependency Node.js test suite (`node .claude/tests/hooks.test.mjs` — **1,077 assertions across 16 test suites**, covering hooks, host bridges, attack vectors, prompt injection, ReDoS protection, roadmap generation, Guard Kit, template drift guard, and i18n).
+Everything in the enforcement layer is tested with a zero-dependency Node.js test suite (`node .claude/tests/hooks.test.mjs` — **1,113 assertions across 16 test suites**, covering hooks, host bridges, attack vectors, prompt injection, ReDoS protection, roadmap generation, Guard Kit, template drift guard, and i18n).
 
 <a id="requirements"></a>
 
@@ -194,7 +195,12 @@ Everything in the enforcement layer is tested with a zero-dependency Node.js tes
 - **Antigravity 2.0** has no hook mechanism, so rules are honored by the agent reading `.agents/AGENTS.md` rather than enforced by Node hooks.
 - **Cursor** lacks interactive approval prompts in hooks; commands requiring approval in Claude Code are denied cleanly in Cursor.
 - Detailed limits & security test tables (Arabic docs): [`docs/known-limits.md`](docs/known-limits.md), [`docs/testing-and-security.md`](docs/testing-and-security.md), [`README.ar.md`](README.ar.md).
-- Pairing with **Elephant-Goldfish Model (EGM)** for large features (Arabic guide): [`docs/egm-integration.md`](docs/egm-integration.md).
+
+## 📚 Additional Guides (Arabic)
+
+- Pairing with **Elephant-Goldfish Model (EGM)** for large features: [`docs/egm-integration.md`](docs/egm-integration.md).
+- Idea decomposition framework (3 lenses × 4 stations): [`docs/idea-decomposition.md`](docs/idea-decomposition.md).
+- Tool controls, permission modes & slash (`/`) commands guide: [`docs/tool-controls-and-shortcuts.md`](docs/tool-controls-and-shortcuts.md).
 
 ---
 
