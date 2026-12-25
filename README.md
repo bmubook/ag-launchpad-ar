@@ -58,7 +58,8 @@
 ### 🧭 Where Should You Start?
 
 - **Starting a brand-new project?** → Download or clone this repository as your project folder: [Start in 3 Steps](#quick-start).
-- **Already have an existing project (any language)?** → Install only the **Guard Kit** with one command — no governance bloat, no changes to your `CLAUDE.md` or `AGENTS.md`: [Guard Kit for Existing Projects](#guard-kit).
+- **Already have an existing project and want lightweight daily guards?** → Install only the **Guard Kit** with one command — no governance bloat, no changes to your `CLAUDE.md` or `AGENTS.md`: [Guard Kit for Existing Projects](#guard-kit).
+- **Already have an existing project and want full governance & audit (any size)?** → Follow the **Brownfield Adoption path** (`project-size.mjs` → optional `SubQ Savant` 4M-token scan or 4-agent layered audit, Arabic guide): [`docs/adopt-existing-project.md`](docs/adopt-existing-project.md).
 
 ---
 
@@ -177,7 +178,7 @@ Want to add French, Spanish, Turkish, Japanese, Urdu, or any other language? **C
 
 ## 🧪 Automated Enforcement & Real Tests
 
-Everything in the enforcement layer is tested with a zero-dependency Node.js test suite (`node .claude/tests/hooks.test.mjs` — **1,113 assertions across 16 test suites**, covering hooks, host bridges, attack vectors, prompt injection, ReDoS protection, roadmap generation, Guard Kit, template drift guard, and i18n).
+Everything in the enforcement layer is tested with a zero-dependency Node.js test suite (`node .claude/tests/hooks.test.mjs` — **1,124 assertions across 16 test suites**, covering hooks, host bridges, attack vectors, prompt injection, ReDoS protection, roadmap generation, Guard Kit, template drift guard, and i18n).
 
 <a id="requirements"></a>
 
@@ -201,6 +202,7 @@ Everything in the enforcement layer is tested with a zero-dependency Node.js tes
 - Pairing with **Elephant-Goldfish Model (EGM)** for large features: [`docs/egm-integration.md`](docs/egm-integration.md).
 - Idea decomposition framework (3 lenses × 4 stations): [`docs/idea-decomposition.md`](docs/idea-decomposition.md).
 - Tool controls, permission modes & slash (`/`) commands guide: [`docs/tool-controls-and-shortcuts.md`](docs/tool-controls-and-shortcuts.md).
+- Brownfield adoption guide for large existing projects (`project-size.mjs`, optional `SubQ` 4M-token scan, or 4-agent layered audit): [`docs/adopt-existing-project.md`](docs/adopt-existing-project.md).
 
 ---
 

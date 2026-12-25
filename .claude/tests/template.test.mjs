@@ -1,9 +1,12 @@
 // اختبارات اتساق القالب والتوثيق والوكلاء والمهارات — حارس انحراف ديناميكي يحسب الأعداد من القرص مباشرةً.
 // تُشغَّل ضمن hooks.test.mjs، أو وحدها: node .claude/tests/template.test.mjs
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { FLOW_HEADER, REPO, check, report } from './helpers.mjs';
+import { classifyFile, recommendTier, scanProject } from '../scripts/project-size.mjs';
 
 const read = (rel) => readFileSync(join(REPO, rel), 'utf8');
 const frontmatterOf = (text) => (text.match(/^---\r?\n([\s\S]*?)\r?\n---/) || [])[1] || '';
@@ -243,6 +246,119 @@ for (const rel of ['docs/beginner-success.md', 'SETUP_GUIDE.md', 'docs/how-rules
   check(`DOCS v4.29 references: ${rel} links idea-decomposition.md and tool-controls-and-shortcuts.md`,
     text.includes('idea-decomposition.md') && text.includes('tool-controls-and-shortcuts.md'));
 }
-check('DOCS version badge: README.ar.md shows Version-4.29', read('README.ar.md').includes('Version-4.29'));
+check('DOCS version badge: README.ar.md shows Version-4.31', read('README.ar.md').includes('Version-4.31'));
+
+// ---------- سدّ الفجوات الهندسية الخمس (v4.30.0)
+const rulesQuality = read('rules_code_quality.md');
+const r20 = sectionOf(rulesQuality, '## 20.', '## 21.');
+const r23 = sectionOf(rulesQuality, '## 23.', '## 28.');
+check('RULES_CODE_QUALITY v4.30: covers Dependency Injection, Stateless, CPU/IO non-blocking, and Race/Deadlock',
+  r20.includes('Dependency Injection') && r20.includes('DI Container')
+  && ['Stateless', 'in-memory Map', 'Event Loop', 'UI Thread', 'CPU-bound', 'Race Condition', 'Deadlock', 'tx.create()']
+    .every((t) => r23.includes(t)));
+
+const rulesWorkflow = read('rules_workflow.md');
+const r18 = sectionOf(rulesWorkflow, '## 18.', '## 19.');
+const r27 = sectionOf(rulesWorkflow, '## 27.', '## 29.');
+check('RULES_WORKFLOW v4.30: covers Expand & Contract (with dual-write) and hardened Idempotency/Webhook/DLQ',
+  ['Backward Compatibility', 'Expand & Contract', 'كتابة مزدوجة', 'sunset'].every((t) => r18.includes(t))
+  && ['Idempotency', 'Idempotency Key', 'raw body', 'payload hash', 'Exponential Backoff', 'DLQ', 'PII'].every((t) => r27.includes(t)));
+
+const perfCritic = read('.claude/agents/performance-critic.md');
+check('AGENT performance-critic & security-critic v4.30: aligned rule reads, numbering, Stateless, Cache Invalidation, Race/Deadlock, DI, and Idempotency',
+  ['Stateless', 'in-memory Map', 'Cache Invalidation', 'Race Condition', 'Deadlock', 'Dependency Injection', 'Expand & Contract', 'Integration', 'E2E', 'البنود 18، 23، 29']
+    .every((t) => perfCritic.includes(t))
+  && perfCritic.includes('البنود 18، 19، 29')
+  && Array.from({ length: 13 }, (_, i) => `| ${i + 1} |`).every((r) => perfCritic.includes(r))
+  && Array.from({ length: 20 }, (_, i) => `| ${i + 1} |`).every((r) => secCritic.includes(r))
+  && secCritic.includes('البنود 18، 19، 27') && secCritic.includes('Idempotency Key')
+  && secCritic.includes('raw body') && secCritic.includes('Deadlock')
+  && read('rules_ui.md').includes('Cache Invalidation'));
+
+const backendBp = read('blueprints/backend.md');
+check('BLUEPRINT backend v4.30: distinguishes Firestore tx.create vs SQL Deadlock, Stateless scaling, and Webhook Idempotency',
+  ['Stateless', 'in-memory Map', 'runTransaction', 'tx.create()', 'Deadlock', 'Idempotency', 'idempotencyKey', 'eventId', 'raw body', 'pending/processing', 'out-of-order']
+    .every((t) => backendBp.includes(t)));
+
+const v430GlossaryTerms = [
+  'Integration Test', 'E2E Test', 'Backward Compatibility', 'Vertical / Horizontal Scaling',
+  'Dependency Injection', 'Technical Debt', 'Stateful / Stateless', 'Race Condition / Deadlock',
+  'Idempotency', 'Process / Thread / Concurrency', 'Message Queue', 'Database Transaction',
+];
+check('DOCS glossary v4.30: includes every core engineering term individually, each explained in <= 15 words',
+  v430GlossaryTerms.every((term) => {
+    const row = glossary.split(/\r?\n/).find((line) => line.includes(`| ${term} |`));
+    return Boolean(row) && (row.split('|')[3] || '').trim().split(/\s+/).length <= 15;
+  }));
+
+const glossaryArKeys = glossary.split(/\r?\n/).filter((l) => l.startsWith('| ') && !l.startsWith('| المصطلح') && !l.startsWith('| :---'))
+  .map((l) => l.split('|')[1].trim().replace(/^ال/, ''));
+check('DOCS glossary v4.30: preserves Arabic alphabetical ordering for added groups',
+  glossaryArKeys.indexOf('اختبار التكامل') < glossaryArKeys.indexOf('اختبار شامل')
+  && glossaryArKeys.indexOf('اختبار شامل') < glossaryArKeys.indexOf('اختبار الوحدة')
+  && glossaryArKeys.indexOf('تقييمات الذكاء الاصطناعي') < glossaryArKeys.indexOf('توافق مع السابق')
+  && glossaryArKeys.indexOf('توافق مع السابق') < glossaryArKeys.indexOf('توجيه ذكي للنماذج')
+  && glossaryArKeys.indexOf('توجيه ذكي للنماذج') < glossaryArKeys.indexOf('توسع العمودي والأفقي')
+  && glossaryArKeys.indexOf('قائمة رسائل') < glossaryArKeys.indexOf('قاعدة بيانات')
+  && glossaryArKeys.indexOf('مصادقة') < glossaryArKeys.indexOf('معاملة قاعدة البيانات')
+  && glossaryArKeys.indexOf('معاملة قاعدة البيانات') < glossaryArKeys.indexOf('مفتاح سري'));
+
+// ---------- مسار تبنّي المشاريع القائمة وقياس الحجم (v4.31.0)
+check('SCRIPT project-size: classifyFile and recommendTier handle sensitive/binary/minified/lock and thresholds',
+  classifyFile('.env') === 'sensitive' && classifyFile('.envrc') === 'sensitive'
+  && classifyFile('my-firebase-adminsdk-123.json') === 'sensitive' && classifyFile('certs/id_rsa') === 'sensitive'
+  && classifyFile('apps/web/.claude/settings.local.json') === 'sensitive' && classifyFile('.npmrc') === 'sensitive'
+  && classifyFile('data/app.sqlite-wal') === 'sensitive' && classifyFile('KEY.PROPERTIES') === 'sensitive'
+  && classifyFile('.env.example') === 'text' && classifyFile('package-lock.json') === 'binaryOrLock'
+  && classifyFile('dist/app.min.js') === 'binaryOrLock' && classifyFile('src/..notes.ts') === 'text'
+  && recommendTier(50_000) === 'small' && recommendTier(120_000) === 'large'
+  && recommendTier(1_400_000) === 'large' && recommendTier(4_500_000) === 'massive'
+  && recommendTier(50_000, true) === 'massive');
+
+const tmpBase = mkdtempSync(join(tmpdir(), 'aglp-size-'));
+const tmpOutside = mkdtempSync(join(tmpdir(), 'aglp-out-'));
+try {
+  mkdirSync(join(tmpBase, 'src'), { recursive: true });
+  mkdirSync(join(tmpBase, 'apps', 'web', '.claude'), { recursive: true });
+  writeFileSync(join(tmpBase, 'src', 'index.ts'), 'export const answer = 42;\n'.repeat(20), 'utf8');
+  writeFileSync(join(tmpBase, '.env'), 'SECRET=should_never_be_read\n', 'utf8');
+  writeFileSync(join(tmpBase, 'firebase-adminsdk-key.json'), '{}', 'utf8');
+  writeFileSync(join(tmpBase, 'id_rsa'), 'PRIVATE', 'utf8');
+  writeFileSync(join(tmpBase, 'app.sqlite'), 'SQLite format 3', 'utf8');
+  writeFileSync(join(tmpBase, 'apps', 'web', '.claude', 'settings.local.json'), '{}', 'utf8');
+  writeFileSync(join(tmpBase, 'package-lock.json'), '{}', 'utf8');
+  writeFileSync(join(tmpBase, 'blob.dat'), Buffer.from([65, 0, 66, 67]));
+  writeFileSync(join(tmpOutside, 'secret.txt'), 'outside', 'utf8');
+  let symlinks = 0;
+  try { symlinkSync(join(tmpOutside, 'secret.txt'), join(tmpBase, 'escape.txt')); symlinks += 1; } catch { /* بدون امتياز symlinks */ }
+  try { symlinkSync(join(tmpBase, '.env'), join(tmpBase, 'notes.txt')); symlinks += 1; } catch { /* بدون امتياز symlinks */ }
+
+  const scanned = scanProject(tmpBase);
+  check('SCRIPT project-size: scanProject excludes sensitive/binary/lock and never follows internal or external symlinks',
+    scanned.textFiles === 1 && scanned.excludedSensitive === 5 && scanned.excludedBinaryOrLock === 2
+    && scanned.tier === 'small' && scanned.excludedSymlinkOrOutside === symlinks);
+
+  const cli = spawnSync(process.execPath, [join(REPO, '.claude/scripts/project-size.mjs'), tmpBase, '--json'], { encoding: 'utf8' });
+  const parsed = cli.status === 0 ? JSON.parse(cli.stdout) : null;
+  const unc = spawnSync(process.execPath, [join(REPO, '.claude/scripts/project-size.mjs'), '\\\\evil\\share'], { encoding: 'utf8' });
+  check('SCRIPT project-size: CLI --json succeeds and rejects UNC paths',
+    cli.status === 0 && parsed?.textFiles === 1 && parsed?.excludedSensitive === 5 && unc.status === 1);
+} finally {
+  rmSync(tmpBase, { recursive: true, force: true });
+  rmSync(tmpOutside, { recursive: true, force: true });
+}
+
+const adoptDoc = read('docs/adopt-existing-project.md');
+const settingsJson = read('.claude/settings.json');
+check('DOCS adopt-existing-project: RTL-wrapped, covers guard removal, section 1/10, SubQ two-step dryRun, Prompt Injection, and 4 agents',
+  adoptDoc.includes('<div dir="rtl">') && adoptDoc.trimEnd().endsWith('</div>')
+  && ['project-size.mjs', 'guard-install.mjs . --remove', 'SubQ Savant', 'SUBQ_API_KEY', 'dryRun: true', 'Zero Data Retention',
+      'https://console.subq.ai', 'security-critic', 'performance-critic', 'ux-critic', 'bugs_log.md', 'لا تشغّل `/kickoff`', 'القسمين 1 و10', 'بيانات صامتة']
+    .every((t) => adoptDoc.includes(t)));
+
+check('SETTINGS & DOCS v4.31 references: settings.json scopes project-size.mjs to current project and all guides link adopt-existing-project.md',
+  !settingsJson.includes('project-size.mjs:*') && settingsJson.includes('"Bash(node .claude/scripts/project-size.mjs . --json)"')
+  && ['README.ar.md', 'README.md', 'README.zh-CN.md', 'SETUP_GUIDE.md', 'docs/guard-kit.md', 'docs/how-rules-work.md']
+    .every((rel) => read(rel).includes('adopt-existing-project.md')));
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) report();

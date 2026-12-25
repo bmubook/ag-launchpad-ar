@@ -73,6 +73,9 @@ service cloud.firestore {
 - **الأسرار** (مفاتيح خدمات الدفع والبريد) عبر Secret Manager في Cloud Functions، لا في الكود ولا في `.env` المرفوع.
 - حد للطلبات (Rate Limiting) و App Check على الدوال العامة والمكلفة.
 - المعرّفات: معرّفات Firestore التلقائية + حقل `createdAt` بقيمة `serverTimestamp()` (البند 28).
+- **تصميم عديم الحالة (`Stateless`) للتوسع الأفقي:** دوال `Cloud Functions` تتوسع أفقياً بنسخ متوازية؛ يُمنع حفظ الجلسات أو `Rate Limit` أو الطوابير أو الحالة المشتركة الدائمة في الذاكرة المحلية (`in-memory Map`) لأنها تختفي أو تصبح غير متسقة عبر النسخ (بينما يُسمح باستخدام `/tmp` لملفات عمل مؤقتة لطلب واحد مع التنظيف، وبإعادة استخدام عملاء `SDK`، وكاش قراءة عام قصير العمر غير حرج). تُحفظ الحالة المشتركة في `Firestore` — ومع `Rate Limit` عالي التردد يُراعى تجنّب تكلفة الكتابة و`Hot Document Contention` (فضّل `App Check` / `Cloud Armor`، ولا يُضاف مخزن خارجي مثل `Redis` إلا عند عنق زجاجة مُثبت).
+- **المعاملات ومنع سباق التنفيذ (`Transactions`):** أي عملية «قراءة ثم تعديل» على رصيد أو مخزون أو حجز تتم داخل `runTransaction` باستخدام **معرّف مستند حتمي و`tx.create()`** (لأن Firestore لا يدعم `UNIQUE constraint` تقليدياً ولا أقفال SQL اليدوية؛ وفي وضع التزامن التفاؤلي أو التشاؤمي قد تُعاد الدالة عند التنازع، لذا **لا تضع آثاراً جانبية خارجية** كإرسال بريد أو خصم دفع داخل جسم `runTransaction`، واستخدم `Sharded Counters` أو `FieldValue.increment` لتفادي المستند الساخن). *(وفي القواعد العلاقية مثل `supabase.md`: `UNIQUE` + `SELECT ... FOR UPDATE` بترتيب قفل موحّد لتفادي `Deadlock`.)*
+- **منع تكرار الأثر (`Idempotency`) في `Webhooks` و`Triggers`:** دوال `Triggers` و`Webhooks` تُسلَّم «مرة واحدة على الأقل» وقد تصل خارج الترتيب (`out-of-order`). الترتيب الإلزامي للـ `Webhook`: التحقق من التوقيع والتوقيت على `raw body` ← `Zod` ← حجز `idempotencyKey`/`eventId` ذرّياً (`create()` أو معاملة قصيرة) مرتبطاً بالنطاق (`scope:provider:key` مع تعقيم/hash لمنع `/` في معرّف Firestore) وبصمة الحمولة (`payload hash` ورفض الاختلاف بـ `409`/`422`) بنمط حالات (`pending/processing` مع `lease` ← تنفيذ الأثر الخارجي **خارج** `runTransaction` بمفتاح idempotency لدى المزوّد أيضاً ← `completed` أو `failed`/إعادة محاولة عند الخطأ العابر) و`TTL`. ومجموعات `idempotencyKeys`/`processedEvents` تُكتب بـ `Admin SDK` فقط وتُغلق تماماً في `firestore.rules` (`allow read, write: if false`).
 
 ## 6. خط أساس الجودة (ما ينفّذه `/quality-setup`)
 | الأداة | الاختيار |
@@ -97,6 +100,8 @@ service cloud.firestore {
 | دالة عامة بلا تحقق من الهوية يستغلها أي شخص | ترتيب: هوية ← صلاحية ← مدخلات في كل دالة |
 | فاتورة مفاجئة من حلقة كتابة لا تنتهي في Trigger | تنبيه الميزانية + اختبار الـ Triggers على المحاكي أولاً |
 | مفاتيح خدمات خارجية داخل الكود | Secret Manager + Hook الحارس الأمني |
+| حفظ الجلسة أو `Rate Limit` في `Map` داخل ذاكرة الخادم فتفقد اتساقها عبر النسخ المتوازية | خادم عديم الحالة (`Stateless`) وحفظ الحالة المشتركة في القاعدة (أو `App Check`/`Cloud Armor` للـ `Rate Limit`) |
+| معالجة `Webhook` دفع أو `Trigger` دون تحقق التوقيع ومفتاح `Idempotency` فيُخصم أو يُسمَّم الحدث | التحقق من التوقيع أولاً ← `eventId`/`idempotencyKey` مربوطاً بالنطاق وبنمط `pending → completed` (البند 27) |
 
 ## 9. المراحل المقترحة
 | # | المرحلة | أهم المهام |

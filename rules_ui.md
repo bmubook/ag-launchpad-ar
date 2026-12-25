@@ -328,7 +328,7 @@
 
 1. &rlm;**Lazy Loading** للمكونات والصور غير المرئية.
 2. &rlm;**Code Splitting** — يُحظر حزمة واحدة > 250KB.
-3. &rlm;**Caching** — HTTP Cache Headers للموارد الثابتة.
+3. &rlm;**Caching** — HTTP Cache Headers للموارد الثابتة، مع إبطال التخزين المؤقت (`Cache Invalidation`) و`TTL` واضح عند وجود كاش تطبيقي للبيانات العامة فقط (تُراعى في البيانات الخاصة مفاتيح معزولة أو `private, no-store` — راجع `security-critic` البند 20).
 4. &rlm;**Tree Shaking** — إزالة الاعتماديات غير المستخدمة.
 
 ---

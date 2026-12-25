@@ -110,8 +110,9 @@ node .claude/scripts/guard-install.mjs /path/to/your-project --remove
 
 - **Node.js 18+**（所有 Hook 与脚本依赖）。
 - **Git**（Windows 下配合 Claude Code 需安装 **Git for Windows** 以提供 Git Bash）。
-- 完整自动化测试套件（`node .claude/tests/hooks.test.mjs`）包含 16 个测试文件、1,113 项断言（无外部依赖）。
+- 完整自动化测试套件（`node .claude/tests/hooks.test.mjs`）包含 16 个测试文件、1,124 项断言（无外部依赖）。
 - 大型功能可配合 **Elephant-Goldfish Model (EGM)**（设计前评审）使用，详见阿拉伯语指南：[`docs/egm-integration.md`](docs/egm-integration.md)。
 - 想法拆解框架（Web / 移动端 / AI Agent 三视角 × 四阶段，阿拉伯语指南）：[`docs/idea-decomposition.md`](docs/idea-decomposition.md)。
 - 工具审批模式与斜杠（`/`）命令新手指南（阿拉伯语指南）：[`docs/tool-controls-and-shortcuts.md`](docs/tool-controls-and-shortcuts.md)。
+- 已有大型项目完整接入指南（`project-size.mjs` 体量评估 + 可选 `SubQ` 4M 上下文全量扫描或 4 代理分层审计，阿拉伯语指南）：[`docs/adopt-existing-project.md`](docs/adopt-existing-project.md)。
 - 欢迎通过 [`CONTRIBUTING.md`](CONTRIBUTING.md) 与 [`TRANSLATING.md`](TRANSLATING.md) 参与贡献。本项目基于 [MIT 协议](LICENSE) 开源。
