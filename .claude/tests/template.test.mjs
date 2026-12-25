@@ -360,9 +360,17 @@ check('SETTINGS & DOCS v4.31 references: settings.json scopes project-size.mjs t
   !settingsJson.includes('project-size.mjs:*') && settingsJson.includes('"Bash(node .claude/scripts/project-size.mjs . --json)"')
   && ['README.ar.md', 'README.md', 'README.zh-CN.md', 'SETUP_GUIDE.md', 'docs/guard-kit.md', 'docs/how-rules-work.md']
     .every((rel) => read(rel).includes('adopt-existing-project.md'))
-  && ['README.ar.md', 'README.md', 'README.zh-CN.md'].every((rel) =>
-    ['id="adopt-existing"', 'chore/adopt-ag-launchpad', 'git clone --depth 1', 'https://github.com/bmubook/ag-launchpad-ar', 'project-size.mjs . --json']
-      .every((t) => read(rel).includes(t)))
+  && ['README.ar.md', 'README.md', 'README.zh-CN.md'].every((rel) => {
+    const content = read(rel);
+    return !/img\.shields\.io\/[^\s"')]*[\u0600-\u06FF]/.test(content)
+      && ['id="new-project"', 'id="adopt-existing"', 'id="guard-kit"', 'chore/adopt-ag-launchpad', 'git clone --depth 1', 'https://github.com/bmubook/ag-launchpad-ar', 'project-size.mjs . --json']
+        .every((t) => content.includes(t));
+  })
+  && ['id="tested"', 'id="known-limits"'].every((t) => read('README.ar.md').includes(t))
+  && ['id="commands"', 'id="auto-hooks"'].every((t) => read('docs/how-rules-work.md').includes(t))
+  && read('README.ar.md').split(/\r?\n/).length <= 185
+  && read('README.md').split(/\r?\n/).length <= 175
+  && read('README.zh-CN.md').split(/\r?\n/).length <= 165
   && ['id="adopt-paste"', 'chore/adopt-ag-launchpad', 'git clone --depth 1', 'https://github.com/bmubook/ag-launchpad-ar']
     .every((t) => adoptDoc.includes(t))
   && read('SETUP_GUIDE.md').includes('adopt-existing-project.md#adopt-paste'));
