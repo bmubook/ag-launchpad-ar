@@ -381,4 +381,19 @@ check('SETTINGS & DOCS v4.31 references: settings.json scopes project-size.mjs t
     .every((t) => adoptDoc.includes(t))
   && read('SETUP_GUIDE.md').includes('adopt-existing-project.md#adopt-paste'));
 
+// ---------- منع السلوك الدخيل وتشريح مسار البطء وتعدد الأوضاع (v4.31.5)
+const fixSkill = read('.claude/skills/fix/SKILL.md');
+check('RULES & CRITIC v4.31.5: blocks unrequested mechanisms in rules_code_quality, performance-critic (#14), and consensus-gate small-edit review',
+  r23.includes('No Unrequested Mechanisms') && r23.includes('requeue')
+  && perfCritic.includes('| 14 |') && perfCritic.includes('Unrequested Mechanisms') && perfCritic.includes('آلية دخيلة')
+  && consensusSkill.includes('لا سلوك دخيل') && consensusSkill.includes('آلية دخيلة'));
+
+check('SKILL fix v4.31.5: enforces timing/profiling, plain-language behavior breakdown, and untouched invariants list for slowness/unexpected behavior',
+  ['قِس أين يضيع الوقت فعلياً', 'تشريح السلوك الفعلي بلغة يومية', 'أيها مقصود وأيها غير مرغوب فيه', 'ما لن ألمسه', 'requeue']
+    .every((t) => fixSkill.includes(t)));
+
+check('SKILL next & AGENT contract-reviewer v4.31.5: covers multi-mode behavior (Modes) and protected invariants (Invariants)',
+  contractStep.includes('Modes & Invariants') && contractStep.includes('أكثر من وضع تشغيل')
+  && contractReviewer.includes('Modes') && contractReviewer.includes('Invariants') && contractReviewer.includes('تعدد أوضاع تشغيل'));
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) report();
