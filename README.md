@@ -32,7 +32,7 @@
 
 | 🆕 Start a New Project | 🏗️ Existing Project (Full Adoption) | 🛡️ Existing Project (Guard Kit Only) |
 |:---|:---|:---|
-| Building from scratch and want the full guided workflow from idea to launch.<br>The template becomes your project folder.<br><br>**[👇 Start a new project](#new-project)** | Active repo (any age or size) needing full governance, size audit &amp; 4 independent review subagents without overwriting code.<br><br>**[👇 Adopt into existing project](#adopt-existing)** | Active repo wanting lightweight daily safety guards (3 KB) that block "done" without tests &amp; protect `.env`.<br><br>**[👇 Install Guard Kit only](#guard-kit)** |
+| Building from scratch and want the full guided workflow from idea to launch.<br>The template becomes your project folder.<br><br>**[👇 Start a new project](#new-project)** | Active repo (any age or size) needing full governance, **`SubQ Savant` (4M-token long context)** or 4 independent review subagents without overwriting code.<br><br>**[👇 Adopt into existing project](#adopt-existing)** | Active repo wanting lightweight daily safety guards (3 KB) that block "done" without tests &amp; protect `.env`.<br><br>**[👇 Install Guard Kit only](#guard-kit)** |
 
 ---
 
@@ -60,7 +60,7 @@
 
 ## 🏗️ Existing Project — Full Adoption (Any Size)
 
-Open your existing project in **Claude Code**, **OpenCode**, **Cursor**, or **Antigravity**, and paste this prompt into a **new chat**:
+Safely merge governance, size measurement, and **`SubQ Savant` (4M-token long-context audit)** or 4 local agents into your existing project — paste this prompt into a **new chat**:
 
 ```text
 Adopt AG Launchpad into this existing project safely without overwriting my code:
@@ -71,7 +71,7 @@ Adopt AG Launchpad into this existing project safely without overwriting my code
    - Check git check-ignore -q .claude: if ignored, back up .claude/settings.json first and warn me that switching branches won't undo .claude/ changes.
    - Check case-insensitively for existing governance (e.g. MASTER_RULES.md, PROJECT_MAP.md, or an existing Stop hook): stop and ask before stacking two competing rule systems or Stop hooks.
 4. If clean, follow the safe-merge table strictly (no /kickoff; never overwrite my code, README.md, .env, .gitignore, CLAUDE.md, or .claude/settings.json), delete the temp folder, and run node .claude/scripts/project-size.mjs . --json.
-5. Give a short, beginner-friendly summary (<= 12 lines, no dead options for this repo size) and ask me to open a fresh chat. Separate code folders from docs/vendor folders: if code > 500K tokens, recommend SubQ Savant first (4M tokens, batches <= 8MB, stopping after dryRun: true for a second approval) — if subq_audit_files is missing, show 3 steps to sign up at https://console.subq.ai and connect it — with 4 local read-only agents as the local/NDA fallback. Do not edit legacy code without my approval.
+5. Give a short, beginner-friendly summary (<= 12 lines, no dead options for this repo size) and ask me to open a fresh chat. Separate code folders from docs/vendor folders: if code > 500K tokens, recommend SubQ Savant first (4M tokens / up to 25 MiB API, excluding .temp/, stopping after dryRun: true to verify MCP wrapper caps, batch only if skipped, and show filenames only of redacted files before a second approval) — if subq_audit_files is missing, show 3 steps to sign up at https://console.subq.ai and connect it — with 4 local read-only agents as the local/NDA fallback. Do not edit legacy code without my approval.
 ```
 
 > 💡 **After the merge finishes:** open a **new chat session** inside your project so the newly added rules and hooks load cleanly. Full details (Arabic guide): [`docs/adopt-existing-project.md`](docs/adopt-existing-project.md).
@@ -122,5 +122,5 @@ node .claude/scripts/guard-install.mjs /path/to/your-project --remove
 | **Test Suite (`1,124` assertions / 16 suites) &amp; Security Guards** | [`docs/testing-and-security.md`](docs/testing-and-security.md) |
 | **Setup, 17 Commands, Auto-Hooks &amp; Architecture (Arabic)** | [`SETUP_GUIDE.md`](SETUP_GUIDE.md) · [`docs/how-rules-work.md`](docs/how-rules-work.md) |
 | **Idea Decomposition, UI Skills &amp; Tool Controls (Arabic)** | [`docs/idea-decomposition.md`](docs/idea-decomposition.md) · [`docs/design-skills.md`](docs/design-skills.md) · [`docs/tool-controls-and-shortcuts.md`](docs/tool-controls-and-shortcuts.md) |
-| **Brownfield Adoption, EGM Integration &amp; Known Limits (Arabic)** | [`docs/adopt-existing-project.md`](docs/adopt-existing-project.md) · [`docs/egm-integration.md`](docs/egm-integration.md) · [`docs/known-limits.md`](docs/known-limits.md) |
+| **Brownfield Adoption &amp; `SubQ Savant` (4M-token audit), EGM &amp; Known Limits (Arabic)** | [`docs/adopt-existing-project.md`](docs/adopt-existing-project.md) · [`docs/egm-integration.md`](docs/egm-integration.md) · [`docs/known-limits.md`](docs/known-limits.md) |
 | **Translations (`ar` / `en` / `zh-CN`), Contributing &amp; License (`MIT`)** | [`TRANSLATING.md`](TRANSLATING.md) · [`CONTRIBUTING.md`](CONTRIBUTING.md) · [`LICENSE`](LICENSE) |

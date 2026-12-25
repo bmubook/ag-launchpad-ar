@@ -32,7 +32,7 @@
 
 | 🆕 从零开始新项目 | 🏗️ 已有项目（完整接入） | 🛡️ 已有项目（仅安装守卫套件） |
 |:---|:---|:---|
-| 从想法到上线的完整协作流程。<br>模板目录本身就是你的项目目录。<br><br>**[👇 开始新项目](#new-project)** | 任意体量的现成项目，在不覆盖代码的前提下启用完整治理、体量评估与 4 代理审查。<br><br>**[👇 完整接入已有项目](#adopt-existing)** | 仅接入轻量化安全防线与验证门禁（3 KB），阻止未验证就说“已完成”并保护 `.env`。<br><br>**[👇 仅安装守卫套件](#guard-kit)** |
+| 从想法到上线的完整协作流程。<br>模板目录本身就是你的项目目录。<br><br>**[👇 开始新项目](#new-project)** | 任意体量的现成项目，在不覆盖代码的前提下启用完整治理、**`SubQ Savant`（4M 长上下文）**或 4 代理审查。<br><br>**[👇 完整接入已有项目](#adopt-existing)** | 仅接入轻量化安全防线与验证门禁（3 KB），阻止未验证就说“已完成”并保护 `.env`。<br><br>**[👇 仅安装守卫套件](#guard-kit)** |
 
 ---
 
@@ -55,7 +55,7 @@
 
 ## 🏗️ 已有项目 — 完整接入（任意体量）
 
-在 **Claude Code**、**OpenCode**、**Cursor** 或 **Antigravity** 中打开已有项目根目录，将下面这段提示词粘贴到**新对话**中：
+在已有项目中安全接入治理规则与 **`SubQ Savant`（4M Token 长上下文审查）**或 4 个本地只读代理，将以下提示词粘贴到**新对话**：
 
 ```text
 请以安全方式将 AG Launchpad 完整接入这个已有项目，切勿覆盖我的现有代码：
@@ -66,7 +66,7 @@
    - 检查 git check-ignore -q .claude：若 .claude/ 被忽略，先备份 .claude/settings.json 并提醒我切换分支不会回滚它。
    - 忽略大小写检查是否已有治理体系（如 MASTER_RULES.md、PROJECT_MAP.md 或已有 Stop Hook）：若存在，先暂停问我，勿叠加两套冲突规则或双 Stop Hook。
 4. 无冲突则按安全合并表仅做增量合并（绝不运行 /kickoff，不覆盖业务代码、README.md、.env、.gitignore、CLAUDE.md、.claude/settings.json），删除临时目录后运行 node .claude/scripts/project-size.mjs . --json。
-5. 用通俗简短的语言汇报（≤ 12 行，不列出不适合当前体量的选项）并提示我开启新对话。请区分实际代码目录与文档/参考目录：若代码 > 500K Token，优先推荐 SubQ Savant（4M 上下文，单批 ≤ 8MB，须在 dryRun: true 后等待第二次确认）— 若未接入 subq_audit_files 则用 3 步说明如何在 https://console.subq.ai 注册接入 — 并将 4 个只读子代理作为本地/保密备选；未经同意勿改业务代码。
+5. 用通俗简短的语言汇报（≤ 12 行，不列出不适合当前体量的选项）并提示我开启新对话。请区分实际代码目录与文档/参考目录：若代码 > 500K Token，优先推荐 SubQ Savant（API 支持 4M Token / 最高 25 MiB，排除 .temp/，须在 dryRun: true 后检查 MCP 封装上限、仅在超限时分批，且仅显示脱敏文件名等待第二次确认）— 若未接入 subq_audit_files 则用 3 步说明如何在 https://console.subq.ai 注册接入 — 并将 4 个只读子代理作为本地/保密备选；未经同意勿改业务代码。
 ```
 
 > 💡 **合并完成后：** 请开启一个**新对话**以确保新规则与 Hook 生效。完整指南（阿拉伯语）：[`docs/adopt-existing-project.md`](docs/adopt-existing-project.md)。
@@ -112,5 +112,5 @@ node .claude/scripts/guard-install.mjs /path/to/your-project --remove
 | **自动化测试（1,124 项断言 / 16 个测试套件）与安全防护** | [`docs/testing-and-security.md`](docs/testing-and-security.md) |
 | **入门指南、规则与 Hook 机制（阿拉伯语）** | [`SETUP_GUIDE.md`](SETUP_GUIDE.md) · [`docs/how-rules-work.md`](docs/how-rules-work.md) |
 | **想法拆解框架、设计技能与工具审批指南（阿拉伯语）** | [`docs/idea-decomposition.md`](docs/idea-decomposition.md) · [`docs/design-skills.md`](docs/design-skills.md) · [`docs/tool-controls-and-shortcuts.md`](docs/tool-controls-and-shortcuts.md) |
-| **已有项目完整接入、EGM 集成与已知限制（阿拉伯语）** | [`docs/adopt-existing-project.md`](docs/adopt-existing-project.md) · [`docs/egm-integration.md`](docs/egm-integration.md) · [`docs/known-limits.md`](docs/known-limits.md) |
+| **已有项目接入与 `SubQ Savant`（4M 长上下文）、EGM 与已知限制（阿拉伯语）** | [`docs/adopt-existing-project.md`](docs/adopt-existing-project.md) · [`docs/egm-integration.md`](docs/egm-integration.md) · [`docs/known-limits.md`](docs/known-limits.md) |
 | **多语言翻译、贡献指南与开源许可（MIT）** | [`TRANSLATING.md`](TRANSLATING.md) · [`CONTRIBUTING.md`](CONTRIBUTING.md) · [`LICENSE`](LICENSE) |

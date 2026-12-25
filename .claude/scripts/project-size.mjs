@@ -183,13 +183,13 @@ export function scanProject(rootDir) {
 function formatRecommendation(result) {
   if (result.tier === 'small') return 'مسح مباشر بالوكيل الحالي لتعبئة project_map.md ثم تشغيل وكلاء الفحص بالتوازي (< 100K توكن).';
   if (result.tier === 'large') {
-    if (result.estimatedTokens < 500_000) return 'الفئة المتوسطة-الكبيرة (100K–500K): يُفضّل البدء بالتقسيم الطبقي بـ 4 وكلاء قراءة فقط، أو SubQ Savant اختيارياً.';
-    return 'اختر مساراً: (أ) SubQ Savant (اختياري حتى 4M توكن بعد معاينة dryRun: true وموافقة ثانية)، أو (ب) التقسيم الطبقي بـ 4 وكلاء قراءة فقط بالتوازي.';
+    if (result.estimatedTokens < 500_000) return 'الفئة المتوسطة-الكبيرة (100K–500K): يُفضّل التقسيم الطبقي بـ 4 وكلاء قراءة فقط، أو SubQ Savant (4M توكن) اختيارياً.';
+    return 'أوصِ بـ SubQ Savant أولاً (سياق 4M توكن / 25 MiB في الـ API؛ افحص سقوف MCP عبر dryRun: true قبل موافقة ثانية)، والبديل المحلي: 4 وكلاء.';
   }
   if (result.truncated && result.estimatedTokens <= SUBQ_TOKEN_LIMIT) {
-    return 'المسح جزئي بسبب كثرة الملفات (الجزء الممسوح ≤ 4M توكن): استخدم التقسيم الطبقي بالوكلاء أو افحص كل مجلد رئيسي من topDirs منفرداً.';
+    return 'مسح جزئي بسبب كثرة الملفات (الجزء الممسوح ≤ 4M): افصل الكود عن المراجع و.temp/، ثم SubQ Savant (تحقق من سقوف MCP عبر dryRun: true) أو 4 وكلاء.';
   }
-  return 'مشروع ضخم جداً (> 4M توكن): استخدم التقسيم الطبقي بالوكلاء أو شغّل SubQ على أكبر الوحدات/المجلدات منفردة.';
+  return 'مشروع ضخم (> 4M توكن): افصل الكود عن المراجع و.temp/ أولاً، ثم أوصِ بـ SubQ Savant (4M توكن / 25 MiB، مع فحص سقوف MCP عبر dryRun: true) أو 4 وكلاء محلياً.';
 }
 
 function toMarkdown(result) {

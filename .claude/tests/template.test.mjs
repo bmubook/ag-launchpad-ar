@@ -353,7 +353,7 @@ const settingsJson = read('.claude/settings.json');
 check('DOCS adopt-existing-project: RTL-wrapped, covers guard removal, section 1/10, SubQ two-step dryRun, Prompt Injection, and 4 agents',
   adoptDoc.includes('<div dir="rtl">') && adoptDoc.trimEnd().endsWith('</div>')
   && ['project-size.mjs', '.claude/launchpad/', 'guard-install.mjs', '--remove', 'git check-ignore', 'MASTER_RULES.md',
-      'maxTotalBytes', '8MB', '12 سطراً', 'SubQ Savant', 'SUBQ_API_KEY', 'dryRun: true', 'Zero Data Retention',
+      'maxTotalBytes', '25 MiB', '.temp/', 'أسماء الملفات فقط', '12 سطراً', 'SubQ Savant', 'SUBQ_API_KEY', 'dryRun: true', 'Zero Data Retention',
       'https://console.subq.ai', 'security-critic', 'performance-critic', 'ux-critic', 'bugs_log.md', 'لا تشغّل `/kickoff`', 'القسمين 1 و10', 'بيانات صامتة']
     .every((t) => adoptDoc.includes(t)));
 
@@ -361,6 +361,11 @@ check('SETTINGS & DOCS v4.31 references: settings.json scopes project-size.mjs t
   !settingsJson.includes('project-size.mjs:*') && settingsJson.includes('"Bash(node .claude/scripts/project-size.mjs . --json)"')
   && ['README.ar.md', 'README.md', 'README.zh-CN.md', 'SETUP_GUIDE.md', 'docs/guard-kit.md', 'docs/how-rules-work.md']
     .every((rel) => read(rel).includes('adopt-existing-project.md'))
+  && read('.claude/scripts/project-size.mjs').split(/\r?\n/).length <= 250
+  && read('.claude/scripts/project-size.mjs').includes('25 MiB')
+  && read('.claude/scripts/project-size.mjs').includes('SubQ Savant')
+  && ['README.ar.md', 'README.md', 'README.zh-CN.md', '.claude/skills/health-check/SKILL.md', '.claude/skills/launch-check/SKILL.md']
+    .every((rel) => read(rel).includes('SubQ Savant') && read(rel).includes('4M'))
   && ['README.ar.md', 'README.md', 'README.zh-CN.md'].every((rel) => {
     const content = read(rel);
     return !/img\.shields\.io\/[^\s"')]*[\u0600-\u06FF]/.test(content)
