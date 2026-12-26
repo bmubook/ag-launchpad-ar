@@ -7,6 +7,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { FLOW_HEADER, REPO, check, ctx, decision, freshProject, reason, report, runNode, tmp } from './helpers.mjs';
 
+process.env.AG_NO_UPDATE_CHECK ??= '1';
+
 const FAKE = {
   anthropic: 'sk-' + 'ant-api03-' + 'AbCdEfGhIjKlMnOpQrStUvWx',
   aws: 'AK' + 'IAIOSFODNN7EXAMPLE',

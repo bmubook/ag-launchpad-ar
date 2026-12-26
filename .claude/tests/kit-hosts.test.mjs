@@ -8,6 +8,8 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { REPO, check, report } from './helpers.mjs';
 
+process.env.AG_NO_UPDATE_CHECK ??= '1';
+
 const KIT_HOOKS = '.claude/launchpad/hooks/';
 const made = [];
 const TEMPLATE_PERMISSIONS = JSON.parse(readFileSync(join(REPO, 'opencode.json'), 'utf8')).permissions;

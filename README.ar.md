@@ -34,7 +34,7 @@
 
 | 🆕 مشروع جديد | 🏗️ لديّ مشروع قائم (التبنّي الكامل) | 🛡️ لديّ مشروع قائم (الحارس فقط) |
 |:---|:---|:---|
-| تبدأ فكرة من الصفر وتريد رحلة كاملة من العصف الذهني حتى الإطلاق.<br>القالب نفسه يصير مجلد مشروعك.<br><br>**[👇 ابدأ مشروعاً جديداً](#new-project)** | مشروع شغّال (أياً كان عمره أو حجمه) وتريد حوكمة كاملة وفحصاً بالسياق الطويل عبر **`SubQ Savant` (حتى 4M توكن)** أو 4 وكلاء دون لمس كودك.<br><br>**[👇 تبنّي القالب في مشروع قائم](#adopt-existing)** | مشروع شغّال وتريد فرامل أمان يومية فقط (3 كيلوبايت) تمنع «تم» بلا اختبار وتحمي `.env`.<br><br>**[👇 ركّب الحارس فقط](#guard-kit)** |
+| تبدأ فكرة من الصفر وتريد رحلة كاملة من العصف الذهني حتى الإطلاق.<br>القالب نفسه يصير مجلد مشروعك.<br><br>**[👇 ابدأ مشروعاً جديداً](#new-project)** | مشروع شغّال (أياً كان عمره أو حجمه) وتريد حوكمة كاملة وفحصاً بالسياق الطويل عبر خدمة خارجية اختيارية **`SubQ Savant` (حتى 4M توكن — وحدة قياس نص النموذج)** أو 4 وكلاء محليين مجانيين دون لمس كودك.<br><br>**[👇 تبنّي القالب في مشروع قائم](#adopt-existing)** | مشروع شغّال وتريد فرامل أمان يومية فقط (3 كيلوبايت — حجم ملف قواعد الحارس في السياق) تمنع «تم» بلا اختبار وتحمي `.env`.<br><br>**[👇 ركّب الحارس فقط](#guard-kit)** |
 
 ---
 
@@ -46,8 +46,8 @@
 | # | الخطوة | كيف |
 |:-:|:-------|:----|
 | 1 | **حمّل القالب** | اضغط **Code ← Download ZIP** أعلى الصفحة وفك الضغط باسم مشروعك بالإنجليزية (أو `git clone https://github.com/bmubook/ag-launchpad-ar.git <your-project-name>`) — **القالب نفسه يصير مجلد مشروعك**. |
-| 2 | **شغّل معالج الإقلاع** | افتح **`SETUP_GUIDE.html`** بالنقر المزدوج (5 خطوات، يعمل دون إنترنت، يدعم العربية والإنجليزية والصينية)، أو اكتب «السلام عليكم» داخل **Claude Code**. |
-| 3 | **ابدأ البناء** | افتح المجلد الجذري في **Claude Code** أو **OpenCode** أو **Cursor** أو **Antigravity**، والصق النص المولَّد ليقودك خطوة بخطوة حتى الإطلاق. |
+| 2 | **شغّل معالج الإقلاع** | افتح **`SETUP_GUIDE.html`** بالنقر المزدوج (5 خطوات، يعمل دون إنترنت، يدعم العربية والإنجليزية والصينية)، أو تجاوز ذلك للخطوة 3 واكتب `/kickoff`. |
+| 3 | **ابدأ البناء** | افتح المجلد الجذري في **Claude Code** أو **OpenCode** أو **Cursor** أو **Antigravity**، والصق النص المولَّد (أو اكتب `/kickoff` أو «السلام عليكم») ليقودك خطوة بخطوة حتى الإطلاق. |
 
 <p align="center">
   <img src="docs/images/setup-wizard-light.png" alt="مولّد الإقلاع — الوضع الفاتح" width="49%">
@@ -69,7 +69,7 @@
 1. أنشئ أولاً فرع Git جديد باسم chore/adopt-ag-launchpad (وتوقّف وأخبرني لو كانت هناك تعديلات غير محفوظة أو لم يكن Git مهيأً).
 2. انسخ القالب https://github.com/bmubook/ag-launchpad-ar إلى مجلد مؤقت جديد خارج هذا المشروع (git clone --depth 1) واقرأ ملف docs/adopt-existing-project.md داخله.
 3. قبل أي دمج، افحص 3 شروط أمان وتوقّف لتسألني فوراً إن ظهر تعارض:
-   - إن وُجد مجلد .claude/launchpad/ (الحارس القديم) أزِله بتشغيل guard-install.mjs من المجلد المؤقت مع مسار مشروعي و --remove.
+   - إن وُجد مجلد .claude/launchpad/ (حقيبة الحارس) فاستأذنني أولاً، وبعد موافقتي أزِله بتشغيل guard-install.mjs من المجلد المؤقت مع مسار مشروعي و --remove.
    - افحص git check-ignore -q .claude: إن كان .claude/ مستثنى في .gitignore خذ نسخة احتياطية من .claude/settings.json أولاً ونبّهني لأن Git لن يتراجع عنه تلقائياً.
    - افحص (دون حساسية لحالة الأحرف على Windows) إن كان لمشروعي حوكمة مسبقة (مثل MASTER_RULES.md أو PROJECT_MAP.md أو Hook توقف قائم): توقّف واسألني قبل دمج نظامين متصادمين أو بوابتَي Stop معاً.
 4. إذا لم يوجد تعارض، ادمج اللازم فقط حسب جدول الدمج (لا تشغّل /kickoff، ولا تستبدل كودي أو README.md أو .env أو .gitignore أو CLAUDE.md أو .claude/settings.json)، ثم احذف المجلد المؤقت وشغّل node .claude/scripts/project-size.mjs . --json.
@@ -84,7 +84,7 @@
 
 ## 🛡️ لديّ مشروع قائم — الحارس فقط (Guard Kit)
 
-فرامل أمان خفيفة (**3 كيلوبايت**) لـ **Claude Code** و**OpenCode** و**Cursor** بأي لغة برمجة، دون تعديل كودك أو `CLAUDE.md` — تمنع إعلان «تم» قبل نجاح الاختبارات وتحمي ملفات `.env`. افتح مشروعك والصق هذه الجملة لوكيلك:
+فرامل أمان خفيفة (**3 كيلوبايت** — حجم ملف قواعد الحارس في السياق) لـ **Claude Code** و**OpenCode** و**Cursor** بأي لغة برمجة، دون تعديل كودك أو `CLAUDE.md` — تمنع إعلان «تم» قبل نجاح الاختبارات وتحمي ملفات `.env`. افتح مشروعك والصق هذه الجملة لوكيلك:
 
 ```text
 ركّب «حارس AG Launchpad» في هذا المشروع: انسخ القالب https://github.com/bmubook/ag-launchpad-ar إلى مجلد مؤقت جديد خارج هذا المشروع (git clone --depth 1)، ثم شغّل من مجلد القالب: node .claude/scripts/guard-install.mjs ومعه المسار الكامل لهذا المشروع. بعدها أخبرني بما طبعه الأمر بكلمات بسيطة.
@@ -121,11 +121,11 @@
 | **المخططات التقنية (Firebase / Supabase / طبقة AI)** | [`blueprints/README.md`](blueprints/README.md) · [`blueprints/ai-layer.md`](blueprints/ai-layer.md) |
 | **رحلة المبتدئ، خارطة الطريق، وحماية Supabase** | [`docs/beginner-success.md`](docs/beginner-success.md) |
 | **تفكيك الأفكار قبل الكود (3 عدسات × 4 محطات)** | [`docs/idea-decomposition.md`](docs/idea-decomposition.md) |
-| **تصميم الواجهات والمهارات الاختيارية (`Anti-AI-Slop`)** | [`docs/design-skills.md`](docs/design-skills.md) |
+| **تصميم الواجهات ومكافحة التصاميم المكرّرة (`Anti-AI-Slop`) والمهارات الاختيارية** | [`docs/design-skills.md`](docs/design-skills.md) |
 | **أوضاع الموافقة وأوامر زر `/` (`/goal` و`/btw`)** | [`docs/tool-controls-and-shortcuts.md`](docs/tool-controls-and-shortcuts.md) |
 | **التبنّي الكامل للمشاريع القائمة وفحص السياق الطويل عبر `SubQ Savant` (`4M` توكن)** | [`docs/adopt-existing-project.md`](docs/adopt-existing-project.md) |
 | **التكامل مع Elephant-Goldfish Model (EGM)** | [`docs/egm-integration.md`](docs/egm-integration.md) |
-| **الاختبارات الفعلية (`1,139` تحققاً في 16 مجموعة) وحقن الأوامر** | [`docs/testing-and-security.md`](docs/testing-and-security.md) |
+| **الاختبارات الفعلية (`1,141` تحققاً في 16 مجموعة) وحقن الأوامر** | [`docs/testing-and-security.md`](docs/testing-and-security.md) |
 | **الحدود المعروفة لكل بيئة** | [`docs/known-limits.md`](docs/known-limits.md) |
 | **الترجمة والمساهمة والرخصة (`MIT`)** | [`TRANSLATING.md`](TRANSLATING.md) · [`CONTRIBUTING.md`](CONTRIBUTING.md) · [`LICENSE`](LICENSE) |
 

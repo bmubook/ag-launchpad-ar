@@ -65,7 +65,7 @@
     "emptyDecisions": "暂无决策记录",
     "missingGovernance": "⚠️ 缺少核心规范文件：{files} —— 开始前请先提醒用户。",
     "footerReminder": "• 提醒：自动守卫已开启（.env 密钥保护、文件行数上限、捷径扫描、验证门禁、强制文档更新）。每次改完代码：先验证再通过 /document 归档。",
-    "updateAvailable": "• ⬆️ AG Launchpad 有新版本可用：v{current} → v{latest}（仅提示，不会自动修改文件；如需安全更新请说「更新模板」或查看 https://github.com/bmubook/ag-launchpad-ar）。",
+    "updateAvailable": "• ⬆️ AG Launchpad 有新版本可用：v{current} → v{latest}（仅提示，不会自动修改文件；如需安全更新请说「更新模板」或按 docs/adopt-existing-project.md#update-template 操作）。",
     "updateAvailableKit": "• ⬆️ AG Launchpad 守卫套件有新版本可用：v{current} → v{latest}（从最新模板重新运行 guard-install.mjs 即可安全更新；在 .claude/launchpad.json 中设置 updateCheck: false 可关闭提示）。"
   },
   "roadmap": {

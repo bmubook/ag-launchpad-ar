@@ -31,7 +31,7 @@
 1. أنشئ أولاً فرع Git جديد باسم chore/adopt-ag-launchpad (وتوقّف وأخبرني لو كانت هناك تعديلات غير محفوظة أو لم يكن Git مهيأً).
 2. انسخ القالب https://github.com/bmubook/ag-launchpad-ar إلى مجلد مؤقت جديد خارج هذا المشروع (git clone --depth 1) واقرأ ملف docs/adopt-existing-project.md داخله.
 3. قبل أي دمج، افحص 3 شروط أمان وتوقّف لتسألني فوراً إن ظهر تعارض:
-   - إن وُجد مجلد .claude/launchpad/ (الحارس القديم) أزِله بتشغيل guard-install.mjs من المجلد المؤقت مع مسار مشروعي و --remove.
+   - إن وُجد مجلد .claude/launchpad/ (حقيبة الحارس) فاستأذنني أولاً، وبعد موافقتي أزِله بتشغيل guard-install.mjs من المجلد المؤقت مع مسار مشروعي و --remove.
    - افحص git check-ignore -q .claude: إن كان .claude/ مستثنى في .gitignore خذ نسخة احتياطية من .claude/settings.json أولاً ونبّهني لأن Git لن يتراجع عنه تلقائياً.
    - افحص (دون حساسية لحالة الأحرف على Windows) إن كان لمشروعي حوكمة مسبقة (مثل MASTER_RULES.md أو PROJECT_MAP.md أو Hook توقف قائم): توقّف واسألني قبل دمج نظامين متصادمين أو بوابتَي Stop معاً.
 4. إذا لم يوجد تعارض، ادمج اللازم فقط حسب جدول الدمج (لا تشغّل /kickoff، ولا تستبدل كودي أو README.md أو .env أو .gitignore أو CLAUDE.md أو .claude/settings.json)، ثم احذف المجلد المؤقت وشغّل node .claude/scripts/project-size.mjs . --json.
@@ -78,7 +78,7 @@ node .claude/scripts/project-size.mjs "C:\projects\my-app"
 ## 3. الخطوة 2 — التركيب بالدمج الآمن (بلا استبدال)
 
 > **3 فحوص أمان إلزامية قبل الدمج:**
-> 1. **الحارس القديم (`Guard Kit`):** افحص وجود مجلد **`.claude/launchpad/`** (لا `.claude/scripts/guard-install.mjs`، لأن سكربت التركيب يعيش في مجلد القالب المؤقت فقط). إن وُجد، أزِله بتشغيل:
+> 1. **حقيبة الحارس (`Guard Kit`):** افحص وجود مجلد **`.claude/launchpad/`** (لا `.claude/scripts/guard-install.mjs`، لأن سكربت التركيب يعيش في مجلد القالب المؤقت فقط). إن وُجد، أزِله **بعد موافقة المستخدم** بتشغيل:
 >    `node "<مجلد_القالب_المؤقت>/.claude/scripts/guard-install.mjs" "<مسار_مشروعك>" --remove`
 > 2. **مجلد `.claude/` في `.gitignore`:** افحص `git check-ignore -q .claude`. إن كان مستثنى، خذ نسخة احتياطية من `.claude/settings.json` (مثل `.claude/settings.json.pre-adopt.bak`) ونبّه المستخدم صراحةً لأن الرجوع عن فرع Git لن يحذف ما أُضيف داخل `.claude/`.
 > 3. **تعارض حوكمة مسبقة (خصوصاً على Windows غير الحساس لحالة الأحرف):** إذا كان المشروع يحتوي أصلاً على `MASTER_RULES.md` أو `PROJECT_MAP.md` أو `Hook` توقف قائم (مثل `tools/stop-gate.js`)، **توقّف واسأل المستخدم** قبل الدمج: هل يريد (أ) فحص الكود فقط عبر `SubQ` دون تركيب Hooks مزدوجة، أم (ب) توحيد الحوكمة صراحةً؟ يُمنع إخفاء `master_rules.md` في مجلد آخر مع ترك `CLAUDE.md` يستورد `@master_rules.md` أو تشغيل بوابتَي `Stop` متصادمتين.
@@ -87,9 +87,9 @@ node .claude/scripts/project-size.mjs "C:\projects\my-app"
 
 | الفئة | الملفات | الإجراء الآمن |
 |:--|:--|:--|
-| **يُنسخ كما هو** *(فقط إن لم يوجد بنفس الاسم)* | `master_rules.md`، `rules_security.md`، `rules_code_quality.md`، `rules_workflow.md`، `rules_ui.md`، `.agents/`، `blueprints/`، `project_map.md`، `bugs_log.md`، `decisions_log.md` | انسخها إلى جذر مشروعك |
-| **محتويات `.claude/`** | `hooks/`، `scripts/`، `agents/`، `skills/`، `rules/`، `statusline.mjs` | انسخها داخل `.claude/` دون استبدال `settings.json` أو أي مهارات/ملفات خاصة بك |
-| **يُدمج يدوياً أو عبر الوكيل (لا يُستبدل)** | `CLAUDE.md` *(أبقِه ≤ 130 سطراً)*، `AGENTS.md`، `.gitignore`، `.claude/settings.json`، `docs/`، `changelog.md` *(أو `CHANGELOG.md`)* | انسخ أسطر الاستيراد `@` وقسمَي التواصل والإرشاد (القسم 3: الخيارات المرقّمة وسطر «⭐ توصيتي» + القسم 8: بروتوكول الاقتراحات) إلى `CLAUDE.md`، وأضف استثناءات `.env`/`.claude/state/` إلى `.gitignore`، وادمج صلاحيات/Hooks من `.claude/settings.json` *(مستخدمو Cursor يدمجونه يدوياً لأن الحارس يمنع الوكيل من تعديله)*؛ وانسخ ملفات القالب الجديدة **داخل** `docs/` دون حذف وثائقك؛ وإن وُجد `changelog.md` فأضف قسم `## جدول التغييرات` بأعمدته الثمانية في نهايته لتقرأه تقارير القالب |
+| **يُنسخ كما هو** *(فقط إن لم يوجد بنفس الاسم)* | `master_rules.md`، `rules_security.md`، `rules_code_quality.md`، `rules_workflow.md`، `rules_ui.md`، `.agents/`، `blueprints/`، `locales/`، `project_map.md`، `bugs_log.md`، `decisions_log.md` | انسخها إلى جذر مشروعك |
+| **محتويات `.claude/`** | `hooks/`، `scripts/`، `agents/`، `skills/`، `rules/`، `statusline.mjs`، `version.json` | انسخها داخل `.claude/` دون استبدال `settings.json` أو أي مهارات/ملفات خاصة بك |
+| **يُدمج يدوياً أو عبر الوكيل (لا يُستبدل)** | `CLAUDE.md` *(أبقِه ≤ 130 سطراً)*، `AGENTS.md`، `.gitignore`، `.claude/settings.json`، `docs/`، `changelog.md` *(أو `CHANGELOG.md`)* | انسخ أسطر الاستيراد `@` وقسمَي التواصل والإرشاد (القسم 3: الخيارات المرقّمة وسطر «⭐ توصيتي» + القسم 8: بروتوكول الاقتراحات) إلى `CLAUDE.md`، وأضف استثناءات `.env`/`.claude/state/` إلى `.gitignore`، وادمج صلاحيات/Hooks من `.claude/settings.json` *(في Cursor يمنع الحارس الوكيل من تعديل `settings.json` مباشرةً، فيكتب الوكيل النسخة المدمجة في `.claude/settings.merged.json` لتراجعها وتستبدل بها `settings.json`)*؛ وانسخ ملفات القالب الجديدة **داخل** `docs/` دون حذف وثائقك؛ وإن وُجد `changelog.md` فأضف قسم `## جدول التغييرات` بأعمدته الثمانية في نهايته لتقرأه تقارير القالب |
 | **بيئات OpenCode / Cursor** *(إن استخدمتها)* | `.cursor/hooks.json`، `.cursorignore`، `.opencode/`، `opencode.json` | انسخ الجديد وادمج `hooks.json` و`opencode.json` دون حذف إعداداتك القائمة |
 | **اختياري** | `.claude/launchpad.json` | يُنشأ **فقط** إن لم يكتشف الحارس أوامر فحص مشروعك تلقائياً (الصيغة في [`docs/guard-kit.md`](guard-kit.md)) |
 | **لا يُمسّ إطلاقاً** | كودك القائم، `README.md`، `.env`، `.env.example`، ملفات الإعداد والاختبارات | تبقى كما هي دون تعديل |
@@ -168,5 +168,24 @@ node .claude/scripts/project-size.mjs "C:\projects\my-app"
 4. بعد اختياري فقط، املأ project_map.md (شاملاً القسمين 1 و10 حتى لا يُقترح /kickoff — مع ضبط مستوى الخبرة ووضع التعلّم واقتراحات التطوير: مفعّلة واسم النداء والالتزام بسطر «⭐ توصيتي» بعد كل خيارات — ومعها الأقسام 5 و7 و8 و9 و13) من واقع الكود، وصنّف الثغرات المؤكدة في bugs_log.md (🔴/🟠) والتحسينات في Backlog (⬜ مؤجلة)، ثم شغّل node .claude/scripts/health-report.mjs --audit و node .claude/scripts/roadmap.mjs.
 5. لا تعدّل أي كود تشغيلي قديم قبل عرض الخطة عليّ وموافقتي.
 ```
+
+---
+
+<a id="update-template"></a>
+
+## 7. تحديث القالب القائم بأمان (Update Existing Template)
+
+> **تحذير مهم:** لا تفك ضغط نسخة جديدة من القالب فوق مجلد مشروعك أبداً؛ ذلك سيمسح `project_map.md` و`changelog.md` و`bugs_log.md` و`decisions_log.md` وتعديلاتك على `CLAUDE.md`. إذا ظهرت لك رسالة `⬆️ يتوفر تحديث لـ AG Launchpad`، فالصق هذا النص في محادثة جديدة:
+
+```text
+أريد تحديث ملفات محرّك قالب AG Launchpad في هذا المشروع بأمان دون المساس بكودي أو سجلاتي:
+1. أنشئ أولاً فرع Git جديد باسم chore/update-ag-launchpad (وتوقّف وأخبرني لو كانت هناك تعديلات غير محفوظة).
+2. اسحب أحدث نسخة من https://github.com/bmubook/ag-launchpad-ar إلى مجلد مؤقت جديد خارج المشروع (git clone --depth 1).
+3. حدّث ملفات محرّك القالب فقط: .claude/{hooks,scripts,skills,agents,rules,statusline.mjs,version.json}، وlocales/، وmaster_rules.md، وrules_*.md، وblueprints/، و.agents/AGENTS.md، و.opencode/، و.cursor/hooks.json (وادمج أي جديد في .claude/settings.json وCLAUDE.md دون استبدال — وفي Cursor اكتب النتيجة في .claude/settings.merged.json لأراجعها وأستبدلها).
+4. يُمنع منعاً باتاً لمس كود مشروعي أو project_map.md أو changelog.md أو bugs_log.md أو decisions_log.md أو .env* أو .claude/launchpad.json أو .claude/settings.local.json.
+5. احذف المجلد المؤقت، ثم شغّل node .claude/scripts/check-update.mjs و node .claude/scripts/verify.mjs، واطلب مني فتح محادثة جديدة لتُحمَّل النسخة المحدّثة.
+```
+
+> **مستخدمو حقيبة الحارس (`Guard Kit`) فقط:** لتحديث الحارس بأمان، أعد تشغيل `guard-install.mjs` من أحدث نسخة للقالب؛ يستبدل الحواجز دون لمس كودك أو إعداداتك في `.claude/launchpad.json`.
 
 </div>

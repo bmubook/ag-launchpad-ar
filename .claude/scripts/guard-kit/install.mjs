@@ -43,7 +43,7 @@ const WRITTEN_PATHS = [
 ];
 
 export const DEFAULT_CONFIG = {
-  _help: 'mode: production أو prototype — ceilings: تنبيه سقف حجم الملفات (true أو false) — checks: أوامر الفحص مثل [{"step": "test", "run": "pytest -q"}]، وتركها فارغة يعني الاكتشاف التلقائي',
+  _help: 'mode: production أو prototype — ceilings: تنبيه سقف حجم الملفات (true أو false) — updateCheck: فحص تحديثات الحارس للتنبيه فقط كل 24 ساعة (true أو false) — checks: أوامر الفحص مثل [{"step": "test", "run": "pytest -q"}]، وتركها فارغة يعني الاكتشاف التلقائي',
   mode: 'production',
   ceilings: false,
   checks: [],
@@ -51,10 +51,13 @@ export const DEFAULT_CONFIG = {
 
 const isLink = (path) => { try { return lstatSync(path).isSymbolicLink(); } catch { return false; } };
 
-/** إصدار القالب: آخر مدخل في سجل تطويره (يصلح لنسخة git clone ولملف zip معاً). */
+/** إصدار القالب: .claude/version.json أولاً، ثم آخر مدخل في سجل تطويره (يصلح لـ git clone و zip). */
 export function templateVersion() {
-  const logPath = join(TEMPLATE, 'docs', 'template-changelog.md');
-  const log = existsSync(logPath) ? readFileSync(logPath, 'utf8') : '';
+  try {
+    const ver = JSON.parse(readFileSync(join(TEMPLATE, '.claude', 'version.json'), 'utf8'))?.version;
+    if (typeof ver === 'string' && /^\d+\.\d+\.\d+$/.test(ver.trim())) return ver.trim();
+  } catch { /* fallback to template-changelog.md */ }
+  const log = existsSync(join(TEMPLATE, 'docs', 'template-changelog.md')) ? readFileSync(join(TEMPLATE, 'docs', 'template-changelog.md'), 'utf8') : '';
   const versions = [...log.matchAll(/\|\s*v(\d+\.\d+\.\d+)\s*\|/g)];
   return versions.length ? versions[versions.length - 1][1] : '0.0.0';
 }

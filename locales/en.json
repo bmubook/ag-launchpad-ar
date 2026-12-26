@@ -65,7 +65,7 @@
     "emptyDecisions": "No decisions recorded yet",
     "missingGovernance": "⚠️ Missing governance files: {files} — alert the user before any work.",
     "footerReminder": "• Reminder: Automated enforcement is active (.env guard, file size ceilings, shortcut scanner, proof gate, mandatory docs). After every code edit: verify then document via /document.",
-    "updateAvailable": "• ⬆️ AG Launchpad update available: v{current} → v{latest} (notify-only, never auto-modifies files; say «update launchpad» or see https://github.com/bmubook/ag-launchpad-ar).",
+    "updateAvailable": "• ⬆️ AG Launchpad update available: v{current} → v{latest} (notify-only, never auto-modifies files; say «update launchpad» or follow docs/adopt-existing-project.md#update-template).",
     "updateAvailableKit": "• ⬆️ AG Launchpad Guard Kit update available: v{current} → v{latest} (re-run guard-install.mjs from the latest template to update safely; set updateCheck: false in .claude/launchpad.json to disable)."
   },
   "roadmap": {
