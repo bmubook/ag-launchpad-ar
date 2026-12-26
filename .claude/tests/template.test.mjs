@@ -586,4 +586,8 @@ check('SUBQ LOCAL MCP TIMEOUT v4.32.5: warns that SubQ naturally takes >3 min wh
   && projSizeSrc.includes('حد 3 دقائق من MCP المحلي') && projSizeSrc.includes('بلا إعادة محاولة تلقائية')
   && projSizeSrc.split(/\r?\n/).length <= 250);
 
+// ---------- تنبيه تفعيل stream: true لمنع socket hang up في الطلبات الطويلة (v4.32.6)
+check('SUBQ STREAMING v4.32.6: adopt-existing-project warns to enable stream: true (SSE) to prevent idle socket hang up',
+  ['stream: true', 'socket hang up', 'api.subq.ai'].every((t) => adoptDoc.includes(t)));
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) report();
