@@ -8,7 +8,7 @@
     "fontFamily": "\"Inter\", \"Segoe UI\", system-ui, -apple-system, sans-serif"
   },
   "agent": {
-    "languageReminder": "🔤 Mandatory for this entire response (master_rules.md §2): Write all user-facing text in clear, direct English — your reply, short status updates between steps, terminal command descriptions, task checklist items, final summary, and questions/options. Keep exact identifiers, paths, and code snippets as-is. Do not wrap English output in <div dir=\"rtl\">.",
+    "languageReminder": "🔤 Mandatory for this entire response (master_rules.md §2): Write all user-facing text in clear, direct English — your reply, short status updates between steps, terminal command descriptions, task checklist items, final summary, and questions/options. Keep exact identifiers, paths, and code snippets as-is. Do not wrap English output in <div dir=\"rtl\">. Whenever you present multiple options or next-step suggestions, end with «⭐ My recommendation: <number> — <one-sentence reason>» (or «⭐ No recommendation: taste choice» for purely aesthetic choices).",
     "checkpointHeader": "🔄 Mandatory Checkpoint (User message #{count}) — master_rules.md §12-b:",
     "checkpointStep1": "1. Re-read master_rules.md from disk, and review the active phase in project_map.md.",
     "checkpointStep2": "2. Write in your reply right after the call sign: 🔄 Checkpoint: Phase [{phase}], Mode [{mode}], Last change [brief summary].",
@@ -19,9 +19,9 @@
     "redAdviceKit": "Notify the user in your first reply and fix the root cause before any new feature.",
     "redAdviceFull": "Stability precedes features (Rule 0): notify the user in your first reply and fix it via /fix before any new feature.",
     "experienceLine": "• User experience level: {value}",
-    "beginnerReminder": "• ✂️ Non-programmer user: keep replies short and simple — summary first, no unexplained technical jargon, and at most 2–3 options (master_rules.md §2).",
+    "beginnerReminder": "• ✂️ Non-programmer user: keep replies short and simple — summary first, no unexplained technical jargon, and at most 2–3 options followed by «⭐ My recommendation: <number> — <reason>» (master_rules.md §2).",
     "learningLine": "• 🎓 Learning Mode enabled: after every important decision or edit, add a brief «🎓 Learn:» block (2–3 plain lines), explain technical terms on first use, and append new terms to docs/glossary.md.",
-    "suggestionsLine": "• 💡 Feature Suggestions enabled: after completing and documenting any task, run the Suggestions Protocol from .claude/skills/next/SKILL.md.",
+    "suggestionsLine": "• 💡 Feature Suggestions enabled: after completing and documenting any task, run the Suggestions Protocol from .claude/skills/next/SKILL.md (3 numbered options: ✨ feature, 🛡️ quality/security, 🎨 UX + mandatory «⭐ My recommendation: <number> — <reason>» line).",
     "backlogLine": "• Open Backlog items (project_map.md §12): {count}",
     "shortcutsOpen": "• 🚩 Open shortcuts (Rule 11) in {count} file(s): {files}. Remove them or disclose them explicitly before building on top.",
     "gateGreen": "• 🧪 Proof Gate: last check passed ✅{tests}. After any code edit, run {run} before ending your turn.",

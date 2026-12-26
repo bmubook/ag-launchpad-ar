@@ -8,7 +8,7 @@
     "fontFamily": "\"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\", system-ui, sans-serif"
   },
   "agent": {
-    "languageReminder": "🔤 本次回复全程强制要求（master_rules.md §2）：所有面向用户的文本必须使用简体中文——包括正文回复、步骤间简短说明、终端命令描述、任务清单、最终总结及提问选项。代码、命令、文件路径、技术名词和 Git 提交信息保留英文。不要使用 <div dir=\"rtl\">。",
+    "languageReminder": "🔤 本次回复全程强制要求（master_rules.md §2）：所有面向用户的文本必须使用简体中文——包括正文回复、步骤间简短说明、终端命令描述、任务清单、最终总结及提问选项。代码、命令、文件路径、技术名词和 Git 提交信息保留英文。不要使用 <div dir=\"rtl\">。每次给出多个选项或后续改进建议时，末尾必须附一行「⭐ 我的建议：<编号> — <一句话理由>」（纯审美偏好写「⭐ 无推荐：纯个人偏好」）。",
     "checkpointHeader": "🔄 强制检查点（第 {count} 条用户消息）— master_rules.md §12-b：",
     "checkpointStep1": "1. 从磁盘重新读取 master_rules.md，并核对 project_map.md 中的当前阶段。",
     "checkpointStep2": "2. 在回复称呼之后立即写明：🔄 检查点：阶段 [{phase}]，模式 [{mode}]，上次改动 [简要说明]。",
@@ -19,9 +19,9 @@
     "redAdviceKit": "请在首条回复中告知用户，并在开发任何新功能前先修复根本原因。",
     "redAdviceFull": "稳定性优先于功能（第 0 条）：请在首条回复中告知用户，并通过 /fix 修复后再开发任何新功能。",
     "experienceLine": "• 用户开发经验：{value}",
-    "beginnerReminder": "• ✂️ 非程序员用户：请保持回复简短通俗——结论先行，不出现未解释的技术术语，每次最多提供 2–3 个选项（master_rules.md §2）。",
+    "beginnerReminder": "• ✂️ 非程序员用户：请保持回复简短通俗——结论先行，不出现未解释的技术术语，每次最多提供 2–3 个选项并附「⭐ 我的建议：<编号> — <理由>」（master_rules.md §2）。",
     "learningLine": "• 🎓 学习模式已开启：每次重要决策或修改后添加「🎓 学一点：」说明（2–3 句白话），首次出现技术术语时简要解释并记入 docs/glossary.md。",
-    "suggestionsLine": "• 💡 改进建议已开启：每次完成任务并记录文档后，执行 .claude/skills/next/SKILL.md 中的「建议协议」。",
+    "suggestionsLine": "• 💡 改进建议已开启：每次完成任务并记录文档后，执行 .claude/skills/next/SKILL.md 中的「建议协议」（3 个编号选项：✨ 功能、🛡️ 质量/安全、🎨 体验 + 必填「⭐ 我的建议：<编号> — <理由>」）。",
     "backlogLine": "• 待办列表中的未完成想法（project_map.md §12）：{count}",
     "shortcutsOpen": "• 🚩 存在未解决的捷径代码（第 11 条），涉及 {count} 个文件：{files}。继续开发前请先清除或明确告知用户。",
     "gateGreen": "• 🧪 验证门禁：上次检查通过 ✅{tests}。修改任何代码后，请在结束回复前运行 {run}。",

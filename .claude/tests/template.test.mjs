@@ -396,4 +396,21 @@ check('SKILL next & AGENT contract-reviewer v4.31.5: covers multi-mode behavior 
   contractStep.includes('Modes & Invariants') && contractStep.includes('أكثر من وضع تشغيل')
   && contractReviewer.includes('Modes') && contractReviewer.includes('Invariants') && contractReviewer.includes('تعدد أوضاع تشغيل'));
 
+// ---------- إلزام سطر التوصية (⭐ توصيتي) في الـ Hooks وملخص الجلسة والتبنّي والمهارات (v4.31.6)
+const arLoc = JSON.parse(read('locales/ar.json'));
+const enLoc = JSON.parse(read('locales/en.json'));
+const zhLoc = JSON.parse(read('locales/zh-CN.json'));
+check('LOCALES v4.31.6: languageReminder, beginnerReminder, and suggestionsLine enforce ⭐ recommendation in ar, en, and zh-CN',
+  [arLoc.agent.languageReminder, arLoc.summary.beginnerReminder, arLoc.summary.suggestionsLine].every((s) => s.includes('⭐ توصيتي'))
+  && [enLoc.agent.languageReminder, enLoc.summary.beginnerReminder, enLoc.summary.suggestionsLine].every((s) => s.includes('⭐ My recommendation'))
+  && [zhLoc.agent.languageReminder, zhLoc.summary.beginnerReminder, zhLoc.summary.suggestionsLine].every((s) => s.includes('⭐ 我的建议')));
+
+const agentsMd = read('.agents/AGENTS.md');
+check('AGENTS & ADOPT v4.31.6: .agents/AGENTS.md and adopt-existing-project.md preserve ⭐ توصيتي and Section 1/3/8 rules on brownfield adoption',
+  agentsMd.includes('اقتراحات التطوير = مفعّلة') && agentsMd.includes('واختمها إلزامياً بسطر `⭐ توصيتي')
+  && adoptDoc.includes('قسمَي التواصل والإرشاد') && adoptDoc.includes('اقتراحات التطوير: مفعّلة') && adoptDoc.includes('سطر «⭐ توصيتي»'));
+
+check('SKILLS v4.31.6: fix, db-change, launch-check, and health-check all require ⭐ توصيتي after numbered options',
+  ['fix', 'db-change', 'launch-check', 'health-check'].every((name) => read(`.claude/skills/${name}/SKILL.md`).includes('⭐ توصيتي')));
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) report();
