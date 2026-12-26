@@ -32,6 +32,7 @@ const ALREADY_IGNORED = /^\/?\.claude(\/state)?\/?[ \t]*$/m;
 const PAYLOAD = [
   ['.claude/hooks', `${KIT_DIR}/hooks`],
   ['.claude/scripts/verify.mjs', `${KIT_DIR}/scripts/verify.mjs`],
+  ['.claude/scripts/check-update.mjs', `${KIT_DIR}/scripts/check-update.mjs`],
   ['.claude/statusline.mjs', `${KIT_DIR}/statusline.mjs`],
   ['locales', `${KIT_DIR}/locales`],
 ];

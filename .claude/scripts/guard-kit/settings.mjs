@@ -5,7 +5,12 @@
  */
 const KIT_MARK = '.claude/launchpad/';
 // قراءة نتيجة الفحص فقط؛ تشغيل الفحص نفسه يبقى بموافقة صاحب المشروع لأنه ينفّذ أوامر مشروعه
-const KIT_ALLOW = ['Bash(node .claude/launchpad/scripts/verify.mjs --status)'];
+const KIT_ALLOW = [
+  'Bash(node .claude/launchpad/scripts/verify.mjs --status)',
+  'Bash(node .claude/launchpad/scripts/check-update.mjs)',
+  'Bash(node .claude/launchpad/scripts/check-update.mjs --json)',
+  'Bash(node .claude/launchpad/scripts/check-update.mjs --force)',
+];
 
 const isObject = (value) => Boolean(value) && typeof value === 'object' && !Array.isArray(value);
 const isKitCommand = (command) => String(command || '').replace(/\\/g, '/').includes(KIT_MARK);

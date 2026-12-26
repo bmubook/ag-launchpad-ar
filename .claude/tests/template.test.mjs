@@ -479,4 +479,14 @@ check('DOCS tool-controls v4.32.0: covers Antigravity advanced commands (/swarm,
   ['/swarm', '/teamwork', '/boost', '/schedule', '/automation', '/migrate-agent-settings', 'Quota', 'نسخ سوء الفهم', '/learn']
     .every((t) => toolDoc.includes(t)));
 
+// ---------- تكافؤ التحديث ودليل الأوامر عبر جميع الأدوات والشركات (v4.32.1)
+check('PARITY UPDATE CHECK v4.32.1: all hosts (Claude Code, Antigravity, Cursor, OpenCode, Codex/AGENTS.md, Guard Kit) wire check-update.mjs',
+  ['.agents/AGENTS.md', 'AGENTS.md', 'CLAUDE.md', '.claude/scripts/guard-kit/install.mjs', '.claude/scripts/guard-kit/settings.mjs', '.claude/scripts/guard-kit/guard-rules.md']
+    .every((rel) => read(rel).includes('check-update.mjs'))
+  && read('CLAUDE.md').split(/\r?\n/).length <= 130);
+
+check('PARITY COMMANDS DOC v4.32.1: docs/tool-controls-and-shortcuts.md covers Claude Code, Antigravity, Cursor, OpenCode, and OpenAI Codex commands + /run-everything warning',
+  ['/context', '/usage', '/effort', '/permissions', '/memory', '/summarize', '/ask', '/run-everything', '/undo', '/sessions', '/thinking', 'OpenAI Codex', '/review']
+    .every((t) => toolDoc.includes(t)));
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) report();

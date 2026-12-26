@@ -15,7 +15,7 @@ function project({ settings = null, node = true, git = true } = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'aglp-kit-'));
   made.push(dir);
   const put = (file, content) => { mkdirSync(dirname(join(dir, file)), { recursive: true }); writeFileSync(join(dir, file), content); };
-  const env = { ...process.env, CLAUDE_PROJECT_DIR: dir.replace(/\\/g, '/') };
+  const env = { ...process.env, CLAUDE_PROJECT_DIR: dir.replace(/\\/g, '/'), AG_NO_UPDATE_CHECK: '1' };
   const node$ = (script, input, args = []) => {
     const r = spawnSync('node', [join(dir, script), ...args], { input: JSON.stringify(input), encoding: 'utf8', env, cwd: dir });
     let json = null;
