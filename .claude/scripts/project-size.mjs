@@ -184,12 +184,12 @@ function formatRecommendation(result) {
   if (result.tier === 'small') return 'مسح مباشر بالوكيل الحالي لتعبئة project_map.md ثم تشغيل وكلاء الفحص بالتوازي (< 100K توكن).';
   if (result.tier === 'large') {
     if (result.estimatedTokens < 500_000) return 'الفئة المتوسطة-الكبيرة (100K–500K): يُفضّل التقسيم الطبقي بـ 4 وكلاء قراءة فقط، أو SubQ Savant (4M توكن) اختيارياً.';
-    return 'أوصِ بـ SubQ Savant أولاً (سياق 4M توكن / 25 MiB في الـ API؛ افحص سقوف MCP عبر dryRun: true قبل موافقة ثانية)، والبديل المحلي: 4 وكلاء.';
+    return 'أوصِ بـ SubQ Savant أولاً (4M توكن / 25 MiB في الـ API؛ SubQ يأخذ بطبيعته >3 دقائق فحد 3 دقائق من MCP المحلي — ارفع مهلته أو قسّم عند الحاجة، بلا إعادة محاولة تلقائية، وافحص عبر dryRun: true)، والبديل: 4 وكلاء.';
   }
   if (result.truncated && result.estimatedTokens <= SUBQ_TOKEN_LIMIT) {
-    return 'مسح جزئي بسبب كثرة الملفات (الجزء الممسوح ≤ 4M): افصل الكود عن المراجع و.temp/، ثم SubQ Savant (تحقق من سقوف MCP عبر dryRun: true) أو 4 وكلاء.';
+    return 'مسح جزئي بسبب كثرة الملفات (الجزء الممسوح ≤ 4M): افصل الكود عن المراجع و.temp/، ثم SubQ Savant (ملاحظة: SubQ يأخذ بطبيعته >3 دقائق فحد 3 دقائق من MCP المحلي — ارفع مهلته أو قسّم عند الحاجة، بلا إعادة محاولة تلقائية، وdryRun: true) أو 4 وكلاء.';
   }
-  return 'مشروع ضخم (> 4M توكن): افصل الكود عن المراجع و.temp/ أولاً، ثم أوصِ بـ SubQ Savant (4M توكن / 25 MiB، مع فحص سقوف MCP عبر dryRun: true) أو 4 وكلاء محلياً.';
+  return 'مشروع ضخم (> 4M توكن): افصل الكود عن المراجع و.temp/ أولاً، ثم أوصِ بـ SubQ Savant (4M توكن / 25 MiB؛ SubQ يأخذ بطبيعته >3 دقائق فحد 3 دقائق من MCP المحلي — ارفع مهلته أو قسّم عند الحاجة، بلا إعادة محاولة تلقائية، وdryRun: true) أو 4 وكلاء محلياً.';
 }
 
 function toMarkdown(result) {

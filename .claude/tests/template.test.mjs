@@ -570,4 +570,20 @@ check('AUDIT DOCS & GOVERNANCE v4.32.4: safe update flow, locales & version.json
   && read('.claude/skills/launch-check/SKILL.md').includes('عند الحكم 🟢 جاهزاً')
   && healthSkill.includes('يُعرض فقط إذا تجاوز حجم المشروع 500K'));
 
+// ---------- توضيح مهلة MCP المحلية الافتراضية (3 دقائق) مقابل زمن SubQ الفعلي (v4.32.5)
+const projSizeSrc = read('.claude/scripts/project-size.mjs');
+const launchSkill = read('.claude/skills/launch-check/SKILL.md');
+check('SUBQ LOCAL MCP TIMEOUT v4.32.5: warns that SubQ naturally takes >3 min while 3 min is local MCP default, recommends raising local timeout first, forbids auto-retry, and avoids forced 35-50 batching',
+  ['يستغرق أكثر من 3 دقائق', 'المهلة الافتراضية في عميل/غلاف `MCP` المحلي', 'رفع مهلة الانتظار', 'يُمنع منعاً باتاً إعادة المحاولة تلقائياً', 'عندها فقط']
+    .every((t) => adoptDoc.includes(t))
+  && [adoptDoc, read('README.ar.md'), read('README.md'), read('README.zh-CN.md'), healthSkill, launchSkill, projSizeSrc]
+    .every((t) => !t.includes('35–50') && !t.includes('35-50'))
+  && read('README.ar.md').includes('حد 3 دقائق افتراضي في MCP المحلي') && read('README.ar.md').includes('عدم إعادة المحاولة تلقائياً')
+  && read('README.md').includes('local MCP default') && read('README.md').includes('never auto-retrying')
+  && read('README.zh-CN.md').includes('本地 MCP 的默认超时') && read('README.zh-CN.md').includes('切勿自动重试')
+  && healthSkill.includes('تعذّر رفع مهلة `MCP` المحلية') && healthSkill.includes('دون إعادة محاولة تلقائية')
+  && launchSkill.includes('تعذّر رفع مهلة `MCP` المحلية') && launchSkill.includes('دون إعادة محاولة تلقائية')
+  && projSizeSrc.includes('حد 3 دقائق من MCP المحلي') && projSizeSrc.includes('بلا إعادة محاولة تلقائية')
+  && projSizeSrc.split(/\r?\n/).length <= 250);
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) report();

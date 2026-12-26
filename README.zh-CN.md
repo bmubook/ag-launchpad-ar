@@ -66,7 +66,7 @@
    - 检查 git check-ignore -q .claude：若 .claude/ 被忽略，先备份 .claude/settings.json 并提醒我切换分支不会回滚它。
    - 忽略大小写检查是否已有治理体系（如 MASTER_RULES.md、PROJECT_MAP.md 或已有 Stop Hook）：若存在，先暂停问我，勿叠加两套冲突规则或双 Stop Hook。
 4. 无冲突则按安全合并表仅做增量合并（绝不运行 /kickoff，不覆盖业务代码、README.md、.env、.gitignore、CLAUDE.md、.claude/settings.json），删除临时目录后运行 node .claude/scripts/project-size.mjs . --json。
-5. 用通俗简短的语言汇报（≤ 12 行，不列出不适合当前体量的选项）并提示我开启新对话。请区分实际代码目录与文档/参考目录：若代码 > 500K Token，优先推荐 SubQ Savant（API 支持 4M Token / 最高 25 MiB，排除 .temp/，须在 dryRun: true 后检查 MCP 封装上限、仅在超限时分批，且仅显示脱敏文件名等待第二次确认）— 若未接入 subq_audit_files 则用 3 步说明如何在 https://console.subq.ai 注册接入 — 并将 4 个只读子代理作为本地/保密备选；未经同意勿改业务代码。
+5. 用通俗简短的语言汇报（≤ 12 行，不列出不适合当前体量的选项）并提示我开启新对话。请区分实际代码目录与文档/参考目录：若代码 > 500K Token，优先推荐 SubQ Savant（API 支持 4M Token / 最高 25 MiB，排除 .temp/，须在 dryRun: true 后检查 MCP 封装上限，仅在超上限时分批 — 并提醒我 SubQ 深度审计本身通常超过 3 分钟，3 分钟只是本地 MCP 的默认超时而非 SubQ 限制，优先调高本地 MCP 超时，无法调高时再按层分批，超时后切勿自动重试以保护额度，且仅显示脱敏文件名等待第二次确认）— 若未接入 subq_audit_files 则用 3 步说明如何在 https://console.subq.ai 注册接入 — 并将 4 个只读子代理作为本地/保密备选；未经同意勿改业务代码。
 ```
 
 > 💡 **合并完成后：** 请开启一个**新对话**以确保新规则与 Hook 生效。完整指南（阿拉伯语）：[`docs/adopt-existing-project.md`](docs/adopt-existing-project.md)。
@@ -109,7 +109,7 @@ node .claude/scripts/guard-install.mjs /path/to/your-project --remove
 | 主题 | 链接 |
 |:-----|:-----|
 | **技术蓝图（Web / Flutter / React Native / 后端 / AI 层）** | [`blueprints/README.md`](blueprints/README.md) · [`blueprints/ai-layer.md`](blueprints/ai-layer.md) |
-| **自动化测试（1,141 项断言 / 16 个测试套件）与安全防护** | [`docs/testing-and-security.md`](docs/testing-and-security.md) |
+| **自动化测试（1,142 项断言 / 16 个测试套件）与安全防护** | [`docs/testing-and-security.md`](docs/testing-and-security.md) |
 | **入门指南、规则与 Hook 机制（阿拉伯语）** | [`SETUP_GUIDE.md`](SETUP_GUIDE.md) · [`docs/how-rules-work.md`](docs/how-rules-work.md) |
 | **想法拆解框架、设计技能与工具审批指南（阿拉伯语）** | [`docs/idea-decomposition.md`](docs/idea-decomposition.md) · [`docs/design-skills.md`](docs/design-skills.md) · [`docs/tool-controls-and-shortcuts.md`](docs/tool-controls-and-shortcuts.md) |
 | **已有项目接入与 `SubQ Savant`（4M 长上下文）、EGM 与已知限制（阿拉伯语）** | [`docs/adopt-existing-project.md`](docs/adopt-existing-project.md) · [`docs/egm-integration.md`](docs/egm-integration.md) · [`docs/known-limits.md`](docs/known-limits.md) |
