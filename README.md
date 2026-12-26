@@ -119,7 +119,7 @@ node .claude/scripts/guard-install.mjs /path/to/your-project --remove
 | Topic | Link |
 |:------|:-----|
 | **Blueprints (Web, Flutter, React Native, Backend, Firebase/Supabase, AI Layer)** | [`blueprints/README.md`](blueprints/README.md) · [`blueprints/ai-layer.md`](blueprints/ai-layer.md) |
-| **Test Suite (`1,138` assertions / 16 suites) &amp; Security Guards** | [`docs/testing-and-security.md`](docs/testing-and-security.md) |
+| **Test Suite (`1,139` assertions / 16 suites) &amp; Security Guards** | [`docs/testing-and-security.md`](docs/testing-and-security.md) |
 | **Setup, 17 Commands, Auto-Hooks &amp; Architecture (Arabic)** | [`SETUP_GUIDE.md`](SETUP_GUIDE.md) · [`docs/how-rules-work.md`](docs/how-rules-work.md) |
 | **Idea Decomposition, UI Skills &amp; Tool Controls (Arabic)** | [`docs/idea-decomposition.md`](docs/idea-decomposition.md) · [`docs/design-skills.md`](docs/design-skills.md) · [`docs/tool-controls-and-shortcuts.md`](docs/tool-controls-and-shortcuts.md) |
 | **Brownfield Adoption &amp; `SubQ Savant` (4M-token audit), EGM &amp; Known Limits (Arabic)** | [`docs/adopt-existing-project.md`](docs/adopt-existing-project.md) · [`docs/egm-integration.md`](docs/egm-integration.md) · [`docs/known-limits.md`](docs/known-limits.md) |

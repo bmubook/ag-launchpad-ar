@@ -125,7 +125,7 @@
 | **أوضاع الموافقة وأوامر زر `/` (`/goal` و`/btw`)** | [`docs/tool-controls-and-shortcuts.md`](docs/tool-controls-and-shortcuts.md) |
 | **التبنّي الكامل للمشاريع القائمة وفحص السياق الطويل عبر `SubQ Savant` (`4M` توكن)** | [`docs/adopt-existing-project.md`](docs/adopt-existing-project.md) |
 | **التكامل مع Elephant-Goldfish Model (EGM)** | [`docs/egm-integration.md`](docs/egm-integration.md) |
-| **الاختبارات الفعلية (`1,138` تحققاً في 16 مجموعة) وحقن الأوامر** | [`docs/testing-and-security.md`](docs/testing-and-security.md) |
+| **الاختبارات الفعلية (`1,139` تحققاً في 16 مجموعة) وحقن الأوامر** | [`docs/testing-and-security.md`](docs/testing-and-security.md) |
 | **الحدود المعروفة لكل بيئة** | [`docs/known-limits.md`](docs/known-limits.md) |
 | **الترجمة والمساهمة والرخصة (`MIT`)** | [`TRANSLATING.md`](TRANSLATING.md) · [`CONTRIBUTING.md`](CONTRIBUTING.md) · [`LICENSE`](LICENSE) |
 

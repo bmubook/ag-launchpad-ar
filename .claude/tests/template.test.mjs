@@ -497,4 +497,11 @@ check('DESIGN SYSTEMS v4.32.2: rules_ui, design-skills, and ux-critic define 6 o
     .every((t) => designSkills.includes(t))
   && uxCritic.includes('No Mixed Scales') && uxCritic.includes('4/8/12'));
 
+// ---------- بوابة الفرز وتوجيه النماذج والمراجعة المتبادلة ومهارة الحركة لجميع الأدوات (v4.32.3)
+check('CROSS-TOOL WORKFLOW v4.32.3: ai-layer adds Decisions Gate, tool-controls adds universal Model Routing & Cross-Model Review (incl. Copilot), design-skills adds emilkowalski/skills',
+  aiLayer.includes('Classification / Decisions Gate') && aiLayer.includes('Decisions API')
+  && ['Model Routing & Cross-Model Review', 'GitHub Copilot', 'Cross-Model Review', 'Haiku', 'Orchestrator']
+    .every((t) => toolDoc.includes(t))
+  && designSkills.includes('emilkowalski/skills'));
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) report();
