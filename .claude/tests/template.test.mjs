@@ -489,4 +489,12 @@ check('PARITY COMMANDS DOC v4.32.1: docs/tool-controls-and-shortcuts.md covers C
   ['/context', '/usage', '/effort', '/permissions', '/memory', '/summarize', '/ask', '/run-everything', '/undo', '/sessions', '/thinking', 'OpenAI Codex', '/review']
     .every((t) => toolDoc.includes(t)));
 
+// ---------- أنظمة التصميم المرجعية ومنع خلط المقاييس وشبكة اللوحات (v4.32.2)
+check('DESIGN SYSTEMS v4.32.2: rules_ui, design-skills, and ux-critic define 6 official anchor design systems, No Mixed Scales, and 24-col dashboard grid',
+  ['Anchor Design System', 'No Mixed Scales', 'Apple HIG', 'Material Design 3', 'Fluent 2', 'IBM Carbon', 'Atlassian', 'Ant Design', '12 أو 24']
+    .every((t) => rulesUi.includes(t))
+  && ['Apple Human Interface Guidelines', 'Google Material Design 3', 'Microsoft Fluent 2', 'IBM Carbon Design System', 'Atlassian Design System', 'Ant Design', 'No Mixed Scales']
+    .every((t) => designSkills.includes(t))
+  && uxCritic.includes('No Mixed Scales') && uxCritic.includes('4/8/12'));
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) report();
