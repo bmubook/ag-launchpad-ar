@@ -91,7 +91,7 @@ check('I18N guard-install --lang zh-CN: installs locales and sets config lang',
   && JSON.parse(readFileSync(join(kitDir, '.claude/launchpad.json'), 'utf8')).lang === 'zh-CN',
   gi.stdout + gi.stderr);
 const kitStart = spawnSync('node', [join(kitDir, '.claude/launchpad/hooks/session-start.mjs')], {
-  input: '{"source":"startup"}', encoding: 'utf8', env: { ...process.env, CLAUDE_PROJECT_DIR: kitDir.replace(/\\/g, '/') },
+  input: '{"source":"startup"}', encoding: 'utf8', env: { ...process.env, CLAUDE_PROJECT_DIR: kitDir.replace(/\\/g, '/'), AG_NO_UPDATE_CHECK: '1' },
 });
 check('I18N guard-kit session-start: responds in Simplified Chinese', JSON.parse(kitStart.stdout).hookSpecificOutput.additionalContext.includes('守卫套件'), kitStart.stdout);
 const gr = spawnSync('node', [join(REPO, '.claude/scripts/guard-install.mjs'), kitDir, '--remove', '--lang', 'zh-CN'], { encoding: 'utf8' });

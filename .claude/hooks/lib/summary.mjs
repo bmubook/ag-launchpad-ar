@@ -13,6 +13,7 @@ import { hostTraits } from './host.mjs';
 import { getLocale } from './i18n.mjs';
 import { CONFIG_FILE, GUARD_KIT } from './kit.mjs';
 import { detectChecks, gateStatus, loadQuality, unverifiedFiles, verifyCommand } from './quality.mjs';
+import { readCachedUpdate } from './update-check.mjs';
 
 const RECENT_LIMIT = 5;
 
@@ -121,11 +122,19 @@ function section(title, items, emptyText) {
   return [`• ${title}:`, ...(items.length ? items : [`  - ${emptyText}`])];
 }
 
+function updateLines(t) {
+  const upd = readCachedUpdate(projectDir());
+  if (!upd?.updateAvailable) return [];
+  const key = GUARD_KIT ? 'summary.updateAvailableKit' : 'summary.updateAvailable';
+  return [t(key, { current: upd.current, latest: upd.latest })];
+}
+
 /** ملخص حقيبة الحارس: سطر الحارس وحالة بوابة الإثبات فقط — لا إقلاع ولا سجلات ولا اسم نداء. */
 function buildGuardContext(t) {
   const lines = [t('summary.guardHeader')];
   if (detectChecks().length) lines.push(...gateLines(readProjectState().mode, t));
   else lines.push(t('summary.guardNoChecks', { configFile: CONFIG_FILE }));
+  lines.push(...updateLines(t));
   return lines.join('\n');
 }
 
@@ -167,6 +176,7 @@ export function buildSessionContext(source, host) {
   if (missing.length) {
     lines.push(t('summary.missingGovernance', { files: missing.join(t('summary.listSeparator')) }));
   }
+  lines.push(...updateLines(t));
   lines.push(t('summary.footerReminder'));
   return lines.join('\n');
 }

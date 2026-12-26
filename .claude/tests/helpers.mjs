@@ -53,7 +53,7 @@ export function freshProject({ kicked = false, mode = 'production', extraChangel
 export function runNode(script, input, { args = [] } = {}) {
   const r = spawnSync('node', [join(tmp, script), ...args], {
     input: typeof input === 'string' ? input : JSON.stringify(input), encoding: 'utf8',
-    env: { ...process.env, CLAUDE_PROJECT_DIR: tmp.replace(/\\/g, '/') }, timeout: 90000,
+    env: { ...process.env, CLAUDE_PROJECT_DIR: tmp.replace(/\\/g, '/'), AG_NO_UPDATE_CHECK: process.env.AG_NO_UPDATE_CHECK ?? '1' }, timeout: 90000,
   });
   let json = null; try { json = r.stdout.trim() ? JSON.parse(r.stdout) : null; } catch { /* plain */ }
   return { code: r.status, out: r.stdout, err: r.stderr, json };

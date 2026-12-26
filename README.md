@@ -13,7 +13,7 @@
   <img src="https://img.shields.io/badge/Multi--Language-AR_|_EN_|_ZH-2dd4a8?style=for-the-badge" alt="Multi-Language">
   <img src="https://img.shields.io/badge/Firebase-Standard-FFCA28?style=for-the-badge&logo=firebase&logoColor=black" alt="Firebase">
   <img src="https://img.shields.io/badge/Supabase-Supported-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white" alt="Supabase">
-  <img src="https://img.shields.io/badge/Version-4.31-f59e0b?style=for-the-badge" alt="Version 4.31">
+  <img src="https://img.shields.io/badge/Version-4.32-f59e0b?style=for-the-badge" alt="Version 4.32">
   <img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="MIT License">
 </p>
 
@@ -119,7 +119,7 @@ node .claude/scripts/guard-install.mjs /path/to/your-project --remove
 | Topic | Link |
 |:------|:-----|
 | **Blueprints (Web, Flutter, React Native, Backend, Firebase/Supabase, AI Layer)** | [`blueprints/README.md`](blueprints/README.md) · [`blueprints/ai-layer.md`](blueprints/ai-layer.md) |
-| **Test Suite (`1,130` assertions / 16 suites) &amp; Security Guards** | [`docs/testing-and-security.md`](docs/testing-and-security.md) |
+| **Test Suite (`1,135` assertions / 16 suites) &amp; Security Guards** | [`docs/testing-and-security.md`](docs/testing-and-security.md) |
 | **Setup, 17 Commands, Auto-Hooks &amp; Architecture (Arabic)** | [`SETUP_GUIDE.md`](SETUP_GUIDE.md) · [`docs/how-rules-work.md`](docs/how-rules-work.md) |
 | **Idea Decomposition, UI Skills &amp; Tool Controls (Arabic)** | [`docs/idea-decomposition.md`](docs/idea-decomposition.md) · [`docs/design-skills.md`](docs/design-skills.md) · [`docs/tool-controls-and-shortcuts.md`](docs/tool-controls-and-shortcuts.md) |
 | **Brownfield Adoption &amp; `SubQ Savant` (4M-token audit), EGM &amp; Known Limits (Arabic)** | [`docs/adopt-existing-project.md`](docs/adopt-existing-project.md) · [`docs/egm-integration.md`](docs/egm-integration.md) · [`docs/known-limits.md`](docs/known-limits.md) |

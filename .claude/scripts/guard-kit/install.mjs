@@ -111,7 +111,7 @@ function addGitignoreBlock(target) {
 /** ملفات الحالة التي تكتبها Hooks الحقيبة وحدها. */
 function removeState(target) {
   const dir = join(target, STATE_DIR);
-  for (const name of list(dir)) if (name === 'quality.json' || /^session-.+\.json$/.test(name)) rmSync(join(dir, name), { force: true });
+  for (const name of list(dir)) if (name === 'quality.json' || name === 'update-check.json' || /^session-.+\.json$/.test(name)) rmSync(join(dir, name), { force: true });
   removeIfEmpty(dir);
 }
 

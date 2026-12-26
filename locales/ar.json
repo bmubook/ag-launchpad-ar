@@ -64,7 +64,9 @@
     "sectionDecisions": "آخر القرارات (decisions_log.md)",
     "emptyDecisions": "لا قرارات مسجلة بعد",
     "missingGovernance": "⚠️ ملفات حاكمة مفقودة: {files} — نبّه المستخدم قبل أي عمل.",
-    "footerReminder": "• تذكير: الإنفاذ الآلي مفعّل (حماية .env، أسقف الملفات، كاشف الاختصارات، بوابة الإثبات، التوثيق الإلزامي). بعد كل تعديل كودي: افحص ثم وثّق عبر /document."
+    "footerReminder": "• تذكير: الإنفاذ الآلي مفعّل (حماية .env، أسقف الملفات، كاشف الاختصارات، بوابة الإثبات، التوثيق الإلزامي). بعد كل تعديل كودي: افحص ثم وثّق عبر /document.",
+    "updateAvailable": "• ⬆️ يتوفر تحديث لـ AG Launchpad: v{current} ← v{latest} (للتنبيه فقط ولا يعدّل شيئاً تلقائياً؛ عند الرغبة بالتحديث الآمن قل «حدّث القالب» أو راجع https://github.com/bmubook/ag-launchpad-ar).",
+    "updateAvailableKit": "• ⬆️ يتوفر تحديث لحقيبة الحارس (AG Launchpad): v{current} ← v{latest} (للتحديث الآمن أعد تشغيل guard-install.mjs من أحدث نسخة للقالب؛ للتعطيل اضبط updateCheck: false في .claude/launchpad.json)."
   },
   "roadmap": {
     "defaultProject": "مشروعك",

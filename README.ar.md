@@ -15,7 +15,7 @@
   <img src="https://img.shields.io/badge/Arabic_First-AR_|_EN_|_ZH-2dd4a8?style=for-the-badge" alt="Arabic First">
   <img src="https://img.shields.io/badge/Firebase-Standard-FFCA28?style=for-the-badge&logo=firebase&logoColor=black" alt="Firebase">
   <img src="https://img.shields.io/badge/Supabase-Supported-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white" alt="Supabase">
-  <img src="https://img.shields.io/badge/Version-4.31-f59e0b?style=for-the-badge" alt="Version 4.31">
+  <img src="https://img.shields.io/badge/Version-4.32-f59e0b?style=for-the-badge" alt="Version 4.32">
   <img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="MIT License">
 </p>
 
@@ -125,7 +125,7 @@
 | **أوضاع الموافقة وأوامر زر `/` (`/goal` و`/btw`)** | [`docs/tool-controls-and-shortcuts.md`](docs/tool-controls-and-shortcuts.md) |
 | **التبنّي الكامل للمشاريع القائمة وفحص السياق الطويل عبر `SubQ Savant` (`4M` توكن)** | [`docs/adopt-existing-project.md`](docs/adopt-existing-project.md) |
 | **التكامل مع Elephant-Goldfish Model (EGM)** | [`docs/egm-integration.md`](docs/egm-integration.md) |
-| **الاختبارات الفعلية (`1,130` تحققاً في 16 مجموعة) وحقن الأوامر** | [`docs/testing-and-security.md`](docs/testing-and-security.md) |
+| **الاختبارات الفعلية (`1,135` تحققاً في 16 مجموعة) وحقن الأوامر** | [`docs/testing-and-security.md`](docs/testing-and-security.md) |
 | **الحدود المعروفة لكل بيئة** | [`docs/known-limits.md`](docs/known-limits.md) |
 | **الترجمة والمساهمة والرخصة (`MIT`)** | [`TRANSLATING.md`](TRANSLATING.md) · [`CONTRIBUTING.md`](CONTRIBUTING.md) · [`LICENSE`](LICENSE) |
 

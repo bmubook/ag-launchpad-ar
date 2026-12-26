@@ -15,6 +15,7 @@ import { getLocale } from './lib/i18n.mjs';
 import { GUARD_KIT } from './lib/kit.mjs';
 import { PROTECTED_INSTRUCTION_PATHS } from './lib/patterns.mjs';
 import { buildSessionContext } from './lib/summary.mjs';
+import { maybeRefreshUpdateCache } from './lib/update-check.mjs';
 
 const CHECKPOINT_EVERY = 15;
 const FS_CLOCK_SLACK_MS = 15;
@@ -41,6 +42,7 @@ runHook(async () => {
   const context = [];
   if (!hostTraits(input.host).sessionContext && prompts === 1) {
     pruneOldSessions();
+    await maybeRefreshUpdateCache(projectDir());
     context.push(buildSessionContext('startup', input.host));
   }
   // نقطة التفتيش تعيد قراءة الملفات الحاكمة، والحقيبة بلا ملفات حاكمة

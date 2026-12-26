@@ -11,7 +11,10 @@
       "Bash(node .claude/scripts/health-report.mjs:*)",
       "Bash(node .claude/scripts/open-setup.mjs:*)",
       "Bash(node .claude/scripts/roadmap.mjs:*)",
-      "Bash(node .claude/scripts/verify.mjs --status)"
+      "Bash(node .claude/scripts/verify.mjs --status)",
+      "Bash(node .claude/scripts/check-update.mjs)",
+      "Bash(node .claude/scripts/check-update.mjs --json)",
+      "Bash(node .claude/scripts/check-update.mjs --force)"
     ],
     "deny": [
       "Read(.env)",
