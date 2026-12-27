@@ -248,7 +248,7 @@ for (const rel of ['docs/beginner-success.md', 'SETUP_GUIDE.md', 'docs/how-rules
   check(`DOCS v4.29 references: ${rel} links idea-decomposition.md and tool-controls-and-shortcuts.md`,
     text.includes('idea-decomposition.md') && text.includes('tool-controls-and-shortcuts.md'));
 }
-check('DOCS version badge: README.ar.md shows Version-4.32', read('README.ar.md').includes('Version-4.32'));
+check('DOCS version badge: README.ar.md shows Version-4.33', read('README.ar.md').includes('Version-4.33'));
 
 // ---------- سدّ الفجوات الهندسية الخمس (v4.30.0)
 const rulesQuality = read('rules_code_quality.md');
@@ -589,5 +589,37 @@ check('SUBQ LOCAL MCP TIMEOUT v4.32.5: warns that SubQ naturally takes >3 min wh
 // ---------- تنبيه تفعيل stream: true لمنع socket hang up في الطلبات الطويلة (v4.32.6)
 check('SUBQ STREAMING v4.32.6: adopt-existing-project warns to enable stream: true (SSE) to prevent idle socket hang up',
   ['stream: true', 'socket hang up', 'api.subq.ai'].every((t) => adoptDoc.includes(t)));
+
+// ---------- حزمة الظهور العضوي SEO / AEO / GEO وملف llms.txt وصفحة GitHub Pages (v4.33.0)
+const llmsRoot = read('llms.txt');
+const llmsDocs = read('docs/llms.txt');
+const robotsTxt = read('docs/robots.txt');
+const sitemapXml = read('docs/sitemap.xml');
+const landingHtml = read('docs/index.html');
+const ldBlocks = [...landingHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+  .map((m) => { try { return JSON.parse(m[1].trim()); } catch { return null; } });
+const webBp = read('blueprints/web.md');
+const seoGlossaryTerms = ['GEO (Generative Engine Optimization)', 'AEO (Answer Engine Optimization)', 'llms.txt'];
+const gRows = glossary.split(/\r?\n/).filter((l) => l.startsWith('| ') && !l.startsWith('| المصطلح') && !l.startsWith('| :---'))
+  .map((l) => l.split('|')[1].trim().replace(/^ال/, ''));
+check('SEO AEO GEO v4.33.0: llms.txt, GitHub Pages landing site with valid JSON-LD, launch-check, web blueprint, and glossary terms',
+  llmsRoot.length > 200 && llmsRoot === llmsDocs
+  && existsSync(join(REPO, 'docs/.nojekyll'))
+  && robotsTxt.includes('Sitemap:') && robotsTxt.includes('OAI-SearchBot')
+  && sitemapXml.includes('https://bmubook.github.io/ag-launchpad-ar/') && sitemapXml.includes('llms.txt')
+  && landingHtml.includes('rel="canonical"') && landingHtml.includes('og:title')
+  && ldBlocks.length === 2 && ldBlocks.every(Boolean)
+  && ldBlocks.some((b) => b['@type'] === 'SoftwareApplication')
+  && ldBlocks.some((b) => b['@type'] === 'FAQPage' && Array.isArray(b.mainEntity) && b.mainEntity.length >= 5)
+  && ['AEO', 'GEO', 'llms.txt', 'JSON-LD'].every((t) => launchSkill.includes(t) && webBp.includes(t))
+  && seoGlossaryTerms.every((term) => {
+    const row = glossary.split(/\r?\n/).find((line) => line.includes(`| ${term} |`));
+    return Boolean(row) && (row.split('|')[3] || '').trim().split(/\s+/).length <= 15;
+  })
+  && gRows.indexOf('تجاوب') < gRows.indexOf('تحسين المحركات التوليدية')
+  && gRows.indexOf('تحسين المحركات التوليدية') < gRows.indexOf('تحسين محركات الإجابات')
+  && gRows.indexOf('تحسين محركات الإجابات') < gRows.indexOf('تحقق التطبيق')
+  && gRows.indexOf('خطأ برمجي') < gRows.indexOf('دليل النماذج اللغوية')
+  && gRows.indexOf('دليل النماذج اللغوية') < gRows.indexOf('دمج'));
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) report();

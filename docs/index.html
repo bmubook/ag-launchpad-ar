@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AG Launchpad AR — قالب إقلاع عربي وطبقة حماية آلية لوكلاء البرمجة</title>
+  <meta name="description" content="قالب إقلاع عربي ومفتوح المصدر (MIT) وطبقة حماية آلية بلا اعتماديات لوكلاء البرمجة: Claude Code وOpenCode 2 وCursor وGoogle Antigravity 2.0. يضم 37 بنداً حاكماً و17 أمراً و4 وكلاء مراجعة مستقلين و1,144 تحققاً آلياً.">
+  <link rel="canonical" href="https://bmubook.github.io/ag-launchpad-ar/">
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://bmubook.github.io/ag-launchpad-ar/llms.txt">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AG Launchpad AR — قالب إقلاع عربي وطبقة حماية آلية لوكلاء البرمجة">
+  <meta property="og:description" content="37 بنداً حاكماً، 17 أمراً، 4 وكلاء مراجعة مستقلين، و1,144 تحققاً آلياً لـ Claude Code وOpenCode 2 وCursor وGoogle Antigravity 2.0.">
+  <meta property="og:url" content="https://bmubook.github.io/ag-launchpad-ar/">
+  <meta property="og:image" content="https://bmubook.github.io/ag-launchpad-ar/images/setup-wizard-light.png">
+  <meta property="og:locale" content="ar_AR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AG Launchpad AR — Guardrails &amp; Governance for AI Coding Agents">
+  <meta name="twitter:description" content="Arabic-first starter template and zero-dependency Guard Kit with 37 rules, 17 commands, 4 isolated critics, and 1,144 automated assertions.">
+  <meta name="twitter:image" content="https://bmubook.github.io/ag-launchpad-ar/images/setup-wizard-light.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "AG Launchpad AR",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "softwareVersion": "4.33.0",
+  "url": "https://bmubook.github.io/ag-launchpad-ar/",
+  "codeRepository": "https://github.com/bmubook/ag-launchpad-ar",
+  "license": "https://opensource.org/licenses/MIT",
+  "inLanguage": ["ar", "en", "zh-CN"],
+  "description": "Arabic-first starter template and zero-dependency Node.js automated Guard Kit for Claude Code, OpenCode 2, Cursor, and Google Antigravity 2.0 with 37 governance rules, 17 workflows, 4 independent read-only review critics, and 1,144 automated assertions.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "ما هو AG Launchpad AR؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "AG Launchpad AR هو قالب إقلاع مجاني ومفتوح المصدر برخصة MIT يضيف 37 بنداً حاكماً و17 أمراً و4 وكلاء مراجعة مستقلين لوكلاء البرمجة: Claude Code وOpenCode 2 وCursor وGoogle Antigravity 2.0، بدعم أصيل للعربية والإنجليزية والصينية."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "كيف يمنع القالب قراءة ملفات الأسرار مثل .env؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "يفحص حارس القالب الآلي (guard-secrets.mjs) كل عملية قراءة أو كتابة أو بحث أو أمر طرفية قبل تنفيذها، ويمنع فوراً قراءة ملفات .env الحقيقية ومفاتيح SSH وحسابات الخدمة وكتابة المفاتيح السرية في الكود، بينما تبقى ملفات القالب مثل .env.example متاحة للعمل."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ما الفرق بين القالب الكامل وحقيبة الحارس (Guard Kit)؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "القالب الكامل مخصص للمشاريع الجديدة أو التبنّي الكامل، ويضيف 37 قاعدة و17 أمراً ومخططات تقنية وخارطة طريق و4 وكلاء مراجعة. أما حقيبة الحارس فهي طبقة حماية خفيفة بحجم 3 كيلوبايت تُركَّب في المشاريع القائمة بأي من 11 لغة دون لمس الكود."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "كيف يمنع القالب الوكيل من قول «تم» قبل الاختبار؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "تتحقق بوابة إنهاء الرد (stop-gate.mjs) من سجل آخر فحص أجراه verify.mjs بعد أي تعديل كودي. إذا لم ينجح الفحص أو بقيت اختصارات مثل TODO أو catch فارغ أو غاب التوثيق، تُوقف البوابة الرد وتعيد الوكيل للفحص والإصلاح أولاً."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل يعمل القالب على المشاريع القائمة الكبيرة؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "نعم. يقيس سكربت project-size.mjs حجم المشروع محلياً مع استبعاد الأسرار والملفات الثنائية، ثم يوصي بمسح مباشر للمشاريع الصغيرة، أو فحص شامل عبر SubQ Savant (حتى 4 ملايين توكن مع dryRun: true وبث stream: true) أو 4 وكلاء محليين للقراءة فقط."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "كيف يكتشف القالب التحديثات الجديدة دون تعديل ملفاتي؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "يفحص كاشف التحديثات check-update.mjs رقم الإصدار فقط (X.Y.Z) من GitHub كل 24 ساعة بمهلة ثانيتين وكاش محلي. وهو للتنبيه فقط ولا يعدّل أي ملف تلقائياً، ويمكن تعطيله بإضافة updateCheck: false في ملف .claude/launchpad.json."
+      }
+    }
+  ]
+}
+  </script>
+  <style>
+    :root {
+      --bg: #faf6f0;
+      --surface: #ffffff;
+      --surface-alt: #f2ece2;
+      --text: #1c1917;
+      --muted: #57534e;
+      --border: #e2d9cb;
+      --accent: #b45309;
+      --accent-soft: #fef3c7;
+      --accent-contrast: #ffffff;
+      --code-bg: #1c1917;
+      --code-text: #f5f0e8;
+      --radius: 12px;
+      --font-ar: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
+      --font-en: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-active: var(--font-ar);
+    }
+    [data-theme="dark"] {
+      --bg: #151412;
+      --surface: #1f1d1a;
+      --surface-alt: #282520;
+      --text: #f5f0e8;
+      --muted: #a8a29e;
+      --border: #3a352d;
+      --accent: #f59e0b;
+      --accent-soft: #3a2a12;
+      --accent-contrast: #151412;
+      --code-bg: #0f0e0c;
+      --code-text: #f5f0e8;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-active);
+      font-size: 16px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { width: 100%; max-width: 1040px; margin-inline: auto; padding-inline: 20px; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding-block: 14px; flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-weight: 700; font-size: 1.05rem; color: var(--text);
+    }
+    .brand svg { width: 20px; height: 20px; stroke: var(--accent); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 44px; padding-inline: 16px;
+      border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text);
+      font: inherit; font-size: 0.92rem; font-weight: 600;
+      cursor: pointer; transition: border-color 150ms ease, background 150ms ease;
+    }
+    .btn:hover { border-color: var(--accent); text-decoration: none; }
+    .btn-primary {
+      background: var(--accent); color: var(--accent-contrast); border-color: var(--accent);
+    }
+    .btn-primary:hover { opacity: 0.92; }
+    .hero { padding-block: 56px 40px; }
+    .eyebrow {
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent);
+      font-size: 0.85rem; font-weight: 600; margin-bottom: 16px;
+    }
+    h1 { margin: 0 0 16px; font-size: clamp(1.85rem, 4vw, 2.75rem); line-height: 1.25; }
+    .lead { margin: 0 0 28px; max-width: 65ch; color: var(--muted); font-size: 1.08rem; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px; margin-top: 36px;
+    }
+    .stat {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px;
+    }
+    .stat-num { font-size: 1.6rem; font-weight: 700; color: var(--accent); line-height: 1.2; }
+    .stat-label { font-size: 0.88rem; color: var(--muted); margin-top: 4px; }
+    section { padding-block: 36px; }
+    h2 { margin: 0 0 12px; font-size: 1.5rem; line-height: 1.3; }
+    .section-desc { margin: 0 0 20px; color: var(--muted); max-width: 65ch; }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .card h3 { margin: 0; font-size: 1.12rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.96rem; }
+    .card-icon { width: 22px; height: 22px; stroke: var(--accent); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; min-width: 560px; text-align: start; }
+    th, td { padding: 14px 16px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-alt); font-size: 0.9rem; font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+    .code-box {
+      background: var(--code-bg); color: var(--code-text);
+      padding: 16px; border-radius: var(--radius);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88rem; direction: ltr; text-align: left; overflow-x: auto;
+    }
+    .faq-list { display: grid; gap: 12px; }
+    details {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px 18px;
+    }
+    summary { cursor: pointer; font-weight: 700; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    details p { margin: 10px 0 0; color: var(--muted); max-width: 68ch; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding-block: 28px 40px; margin-top: 24px;
+      color: var(--muted); font-size: 0.92rem;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px; }
+    [data-lang="en"] { display: none; }
+    html[lang="en"] [data-lang="ar"] { display: none; }
+    html[lang="en"] [data-lang="en"] { display: revert; }
+    html[lang="en"] { --font-active: var(--font-en); }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="https://github.com/bmubook/ag-launchpad-ar">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3l8 4v6c0 5-3.5 7.5-8 8-4.5-.5-8-3-8-8V7l8-4z"/>
+          <path d="M9 12l2 2 4-4"/>
+        </svg>
+        <span>AG Launchpad AR</span>
+      </a>
+      <div class="nav-actions">
+        <button id="langToggle" class="btn" type="button" aria-label="Switch language">English</button>
+        <button id="themeToggle" class="btn" type="button" aria-label="Toggle color theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+          </svg>
+        </button>
+        <a class="btn btn-primary" href="https://github.com/bmubook/ag-launchpad-ar" rel="noopener">
+          <span data-lang="ar">المستودع على GitHub</span>
+          <span data-lang="en">View on GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">
+        <span data-lang="ar">الإصدار v4.33.0 · رخصة MIT · بلا اعتماديات</span>
+        <span data-lang="en">Version v4.33.0 · MIT License · Zero Dependencies</span>
+      </span>
+      <h1>
+        <span data-lang="ar">قالب إقلاع عربي وطبقة حماية آلية لوكلاء البرمجة بالذكاء الاصطناعي</span>
+        <span data-lang="en">Arabic-First Starter Template &amp; Automated Guard Kit for AI Coding Agents</span>
+      </h1>
+      <p class="lead">
+        <span data-lang="ar">يحوّل Claude Code وOpenCode 2 وCursor وGoogle Antigravity 2.0 إلى مهندس برمجيات منضبط: يحمي ملفات الأسرار، يمنع إعلان «تم» قبل نجاح الاختبارات، ويفحص الكود عبر 4 وكلاء مراجعة مستقلين.</span>
+        <span data-lang="en">Turns Claude Code, OpenCode 2, Cursor, and Google Antigravity 2.0 into disciplined software engineers: blocks secret leaks, prevents unverified "done" claims, and reviews code through 4 isolated read-only critics.</span>
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/bmubook/ag-launchpad-ar/archive/refs/heads/main.zip" rel="noopener">
+          <span data-lang="ar">تحميل القالب (ZIP)</span>
+          <span data-lang="en">Download Template (ZIP)</span>
+        </a>
+        <a class="btn" href="https://github.com/bmubook/ag-launchpad-ar/blob/main/SETUP_GUIDE.md" rel="noopener">
+          <span data-lang="ar">دليل التشغيل الكامل</span>
+          <span data-lang="en">Setup Guide</span>
+        </a>
+        <a class="btn" href="./llms.txt">llms.txt</a>
+      </div>
+
+      <div class="stats" aria-label="Project facts">
+        <div class="stat">
+          <div class="stat-num">37</div>
+          <div class="stat-label"><span data-lang="ar">بنداً حاكماً</span><span data-lang="en">Governance Rules</span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">17</div>
+          <div class="stat-label"><span data-lang="ar">أمراً ومهارة</span><span data-lang="en">Slash Commands</span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">4</div>
+          <div class="stat-label"><span data-lang="ar">وكلاء مراجعة مستقلين</span><span data-lang="en">Isolated Critics</span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">1,144</div>
+          <div class="stat-label"><span data-lang="ar">تحققاً آلياً ناجحاً</span><span data-lang="en">Automated Assertions</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="paths">
+      <h2>
+        <span data-lang="ar">ثلاثة مسارات واضحة حسب حالة مشروعك</span>
+        <span data-lang="en">Three Paths for Any Project</span>
+      </h2>
+      <p class="section-desc">
+        <span data-lang="ar">سواء كنت تبدأ فكرة جديدة من الصفر أو لديك مشروع يعمل منذ شهور، اختر المسار الأنسب دون المخاطرة بكودك.</span>
+        <span data-lang="en">Start clean from scratch or protect an active production repository without overwriting existing code.</span>
+      </p>
+      <div class="grid">
+        <article class="card">
+          <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <h3><span data-lang="ar">مشروع جديد من الصفر</span><span data-lang="en">New Project</span></h3>
+          <p><span data-lang="ar">رحلة كاملة من الفكرة حتى الإطلاق: معالج SETUP_GUIDE.html، عصف ذهني، مخططات Firebase وSupabase وطبقة AI، وخارطة طريق مرئية.</span><span data-lang="en">End-to-end guided workflow: offline setup wizard, brainstorming, Firebase/Supabase/AI blueprints, and live visual roadmap.</span></p>
+        </article>
+        <article class="card">
+          <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>
+          <h3><span data-lang="ar">مشروع قائم (التبنّي الكامل)</span><span data-lang="en">Full Brownfield Adoption</span></h3>
+          <p><span data-lang="ar">قياس حجم المشروع بأمان عبر project-size.mjs، ودمج الحوكمة على فرع Git منفصل، مع خيار SubQ Savant (حتى 4M توكن) أو 4 وكلاء محليين.</span><span data-lang="en">Safe sizing via project-size.mjs, non-destructive branch merge, and optional SubQ Savant (4M tokens) or 4 local read-only critics.</span></p>
+        </article>
+        <article class="card">
+          <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><path d="M12 3l8 4v6c0 5-3.5 7.5-8 8-4.5-.5-8-3-8-8V7l8-4z"/></svg>
+          <h3><span data-lang="ar">مشروع قائم (الحارس فقط — 3 KB)</span><span data-lang="en">Guard Kit Only (3 KB)</span></h3>
+          <p><span data-lang="ar">فرامل أمان خفيفة تُركَّب بأمر واحد وتكتشف أوامر الفحص في 11 لغة برمجة، دون لمس كودك أو CLAUDE.md.</span><span data-lang="en">Lightweight enforcement layer auto-detecting test commands across 11 languages without touching your code or CLAUDE.md.</span></p>
+        </article>
+      </div>
+      <pre class="code-box" aria-label="Guard Kit install command">node .claude/scripts/guard-install.mjs /path/to/your-project --lang ar</pre>
+    </section>
+
+    <section id="tools">
+      <h2>
+        <span data-lang="ar">التطبيقات الأربعة المدعومة رسمياً</span>
+        <span data-lang="en">Four Officially Supported AI Coding Tools</span>
+      </h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th><span data-lang="ar">التطبيق</span><span data-lang="en">Tool</span></th>
+              <th><span data-lang="ar">مستوى الإنفاذ</span><span data-lang="en">Enforcement</span></th>
+              <th><span data-lang="ar">أبرز الميزات</span><span data-lang="en">Highlights</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Claude Code</strong></td>
+              <td><span data-lang="ar">فرض آلي كامل</span><span data-lang="en">Full Automated</span></td>
+              <td><span data-lang="ar">جميع الـ Hooks، 17 أمراً، 4 وكلاء مراجعة مستقلين، سطر الحالة، وضع التعلّم.</span><span data-lang="en">All hooks, 17 slash commands, 4 independent critics, status line, Learning Mode.</span></td>
+            </tr>
+            <tr>
+              <td><strong>OpenCode 2</strong> (Beta)</td>
+              <td><span data-lang="ar">فرض آلي + نافذة موافقة</span><span data-lang="en">Automated + Approval</span></td>
+              <td><span data-lang="ar">نفس طبقة الحماية ونافذة الموافقة، و17 أمراً في قائمة /، و4 وكلاء مستقلين.</span><span data-lang="en">Same hooks with native approval dialog, 17 slash commands, and 4 subagents.</span></td>
+            </tr>
+            <tr>
+              <td><strong>Cursor</strong> (Beta)</td>
+              <td><span data-lang="ar">فرض آلي (منع مباشر)</span><span data-lang="en">Automated (Strict Deny)</span></td>
+              <td><span data-lang="ar">ملف .cursor/hooks.json الأصلي يمنع الإجراءات المشكوك فيها بلا نافذة موافقة.</span><span data-lang="en">Native .cursor/hooks.json denies risky actions directly without an approval dialog.</span></td>
+            </tr>
+            <tr>
+              <td><strong>Google Antigravity 2.0</strong></td>
+              <td><span data-lang="ar">قواعد مكتوبة</span><span data-lang="en">Rule-Guided</span></td>
+              <td><span data-lang="ar">37 بنداً عبر .agents/AGENTS.md والمخططات ووكلاء فرعيون في App/CLI.</span><span data-lang="en">37 rules via .agents/AGENTS.md, blueprints, and subagents in App/CLI.</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>
+        <span data-lang="ar">أسئلة شائعة (إجابات مباشرة)</span>
+        <span data-lang="en">Frequently Asked Questions</span>
+      </h2>
+      <div class="faq-list">
+        <details open>
+          <summary><span data-lang="ar">ما هو AG Launchpad AR؟</span><span data-lang="en">What is AG Launchpad AR?</span></summary>
+          <p><span data-lang="ar">AG Launchpad AR هو قالب إقلاع مجاني ومفتوح المصدر برخصة MIT يضيف 37 بنداً حاكماً و17 أمراً و4 وكلاء مراجعة مستقلين لوكلاء البرمجة: Claude Code وOpenCode 2 وCursor وGoogle Antigravity 2.0، بدعم أصيل للعربية والإنجليزية والصينية.</span><span data-lang="en">AG Launchpad AR is a free, MIT-licensed starter template and zero-dependency Node.js guard layer adding 37 rules, 17 workflows, and 4 isolated read-only critics to Claude Code, OpenCode 2, Cursor, and Google Antigravity 2.0 in Arabic, English, and Simplified Chinese.</span></p>
+        </details>
+        <details>
+          <summary><span data-lang="ar">كيف يمنع القالب قراءة ملفات الأسرار مثل .env؟</span><span data-lang="en">How does it prevent reading .env secrets?</span></summary>
+          <p><span data-lang="ar">يفحص حارس القالب الآلي (guard-secrets.mjs) كل عملية قراءة أو كتابة أو بحث أو أمر طرفية قبل تنفيذها، ويمنع فوراً قراءة ملفات .env الحقيقية ومفاتيح SSH وحسابات الخدمة وكتابة المفاتيح السرية في الكود، بينما تبقى ملفات القالب مثل .env.example متاحة للعمل.</span><span data-lang="en">PreToolUse hooks (guard-secrets.mjs) inspect reads, writes, edits, grep paths, and shell commands before execution, blocking real .env files, SSH keys, cloud service accounts, and hardcoded API keys while keeping safe templates like .env.example readable.</span></p>
+        </details>
+        <details>
+          <summary><span data-lang="ar">ما الفرق بين القالب الكامل وحقيبة الحارس (Guard Kit)؟</span><span data-lang="en">What is the difference between the Full Template and Guard Kit?</span></summary>
+          <p><span data-lang="ar">القالب الكامل مخصص للمشاريع الجديدة أو التبنّي الكامل، ويضيف 37 قاعدة و17 أمراً ومخططات تقنية وخارطة طريق و4 وكلاء مراجعة. أما حقيبة الحارس فهي طبقة حماية خفيفة بحجم 3 كيلوبايت تُركَّب في المشاريع القائمة بأي من 11 لغة دون لمس الكود.</span><span data-lang="en">The Full Template provides 37 rules, 17 commands, blueprints, roadmaps, and 4 review critics. The Guard Kit is a 3 KB enforcement-only installer for existing projects across 11 languages that protects secrets and enforces passing tests without modifying app code.</span></p>
+        </details>
+        <details>
+          <summary><span data-lang="ar">كيف يمنع القالب الوكيل من قول «تم» قبل الاختبار؟</span><span data-lang="en">How does it stop agents from claiming "done" without testing?</span></summary>
+          <p><span data-lang="ar">تتحقق بوابة إنهاء الرد (stop-gate.mjs) من سجل آخر فحص أجراه verify.mjs بعد أي تعديل كودي. إذا لم ينجح الفحص أو بقيت اختصارات مثل TODO أو catch فارغ أو غاب التوثيق، تُوقف البوابة الرد وتعيد الوكيل للفحص والإصلاح أولاً.</span><span data-lang="en">The Stop hook (stop-gate.mjs) verifies the latest verify.mjs proof record after every code edit. If checks did not pass, shortcuts like TODO or empty catch remain, or changelog updates are missing, it blocks completion until fixed.</span></p>
+        </details>
+        <details>
+          <summary><span data-lang="ar">هل يعمل القالب على المشاريع القائمة الكبيرة؟</span><span data-lang="en">Does it work on large existing repositories?</span></summary>
+          <p><span data-lang="ar">نعم. يقيس سكربت project-size.mjs حجم المشروع محلياً مع استبعاد الأسرار والملفات الثنائية، ثم يوصي بمسح مباشر للمشاريع الصغيرة، أو فحص شامل عبر SubQ Savant (حتى 4 ملايين توكن مع dryRun: true وبث stream: true) أو 4 وكلاء محليين للقراءة فقط.</span><span data-lang="en">Yes. project-size.mjs measures repo size locally while excluding secrets and binaries, then recommends direct scanning for small repos, or SubQ Savant (up to 4M tokens with dryRun: true and stream: true) or 4 local read-only critics for large repos.</span></p>
+        </details>
+        <details>
+          <summary><span data-lang="ar">كيف يكتشف القالب التحديثات الجديدة دون تعديل ملفاتي؟</span><span data-lang="en">How does the update checker stay safe?</span></summary>
+          <p><span data-lang="ar">يفحص كاشف التحديثات check-update.mjs رقم الإصدار فقط (X.Y.Z) من GitHub كل 24 ساعة بمهلة ثانيتين وكاش محلي. وهو للتنبيه فقط ولا يعدّل أي ملف تلقائياً، ويمكن تعطيله بإضافة updateCheck: false في ملف .claude/launchpad.json.</span><span data-lang="en">check-update.mjs fetches only the X.Y.Z version string from GitHub every 24 hours with a 2-second timeout and local cache. It is notify-only, never modifies files automatically, and can be disabled with updateCheck: false in .claude/launchpad.json.</span></p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>AG Launchpad AR · v4.33.0 · MIT License</div>
+      <div class="footer-links">
+        <a href="https://github.com/bmubook/ag-launchpad-ar" rel="noopener">GitHub</a>
+        <a href="./llms.txt">llms.txt</a>
+        <a href="./sitemap.xml">sitemap.xml</a>
+        <a href="https://github.com/bmubook/ag-launchpad-ar/blob/main/docs/testing-and-security.md" rel="noopener">Testing &amp; Security</a>
+        <a href="https://github.com/bmubook/ag-launchpad-ar/blob/main/docs/adopt-existing-project.md" rel="noopener">Brownfield Adoption</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var html = document.documentElement;
+      var langBtn = document.getElementById('langToggle');
+      var themeBtn = document.getElementById('themeToggle');
+      langBtn.addEventListener('click', function () {
+        var next = html.getAttribute('lang') === 'ar' ? 'en' : 'ar';
+        html.setAttribute('lang', next);
+        html.setAttribute('dir', next === 'ar' ? 'rtl' : 'ltr');
+        langBtn.textContent = next === 'ar' ? 'English' : 'العربية';
+      });
+      themeBtn.addEventListener('click', function () {
+        var next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        html.setAttribute('data-theme', next);
+      });
+    })();
+  </script>
+</body>
+</html>
