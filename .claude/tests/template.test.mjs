@@ -590,28 +590,17 @@ check('SUBQ LOCAL MCP TIMEOUT v4.32.5: warns that SubQ naturally takes >3 min wh
 check('SUBQ STREAMING v4.32.6: adopt-existing-project warns to enable stream: true (SSE) to prevent idle socket hang up',
   ['stream: true', 'socket hang up', 'api.subq.ai'].every((t) => adoptDoc.includes(t)));
 
-// ---------- حزمة الظهور العضوي SEO / AEO / GEO وملف llms.txt وصفحة GitHub Pages (v4.33.0)
-const llmsRoot = read('llms.txt');
-const llmsDocs = read('docs/llms.txt');
-const robotsTxt = read('docs/robots.txt');
-const sitemapXml = read('docs/sitemap.xml');
-const landingHtml = read('docs/index.html');
-const ldBlocks = [...landingHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
-  .map((m) => { try { return JSON.parse(m[1].trim()); } catch { return null; } });
+// ---------- حصر توعية SEO / AEO / GEO والمنصتين والنشر اليومي داخل القالب للأعضاء (v4.33.1)
 const webBp = read('blueprints/web.md');
 const seoGlossaryTerms = ['GEO (Generative Engine Optimization)', 'AEO (Answer Engine Optimization)', 'llms.txt'];
 const gRows = glossary.split(/\r?\n/).filter((l) => l.startsWith('| ') && !l.startsWith('| المصطلح') && !l.startsWith('| :---'))
   .map((l) => l.split('|')[1].trim().replace(/^ال/, ''));
-check('SEO AEO GEO v4.33.0: llms.txt, GitHub Pages landing site with valid JSON-LD, launch-check, web blueprint, and glossary terms',
-  llmsRoot.length > 200 && llmsRoot === llmsDocs
-  && existsSync(join(REPO, 'docs/.nojekyll'))
-  && robotsTxt.includes('Sitemap:') && robotsTxt.includes('OAI-SearchBot')
-  && sitemapXml.includes('https://bmubook.github.io/ag-launchpad-ar/') && sitemapXml.includes('llms.txt')
-  && landingHtml.includes('rel="canonical"') && landingHtml.includes('og:title')
-  && ldBlocks.length === 2 && ldBlocks.every(Boolean)
-  && ldBlocks.some((b) => b['@type'] === 'SoftwareApplication')
-  && ldBlocks.some((b) => b['@type'] === 'FAQPage' && Array.isArray(b.mainEntity) && b.mainEntity.length >= 5)
-  && ['AEO', 'GEO', 'llms.txt', 'JSON-LD'].every((t) => launchSkill.includes(t) && webBp.includes(t))
+check('SEO AEO GEO AWARENESS v4.33.1: no repo landing site files, and template educates members on SEO/AEO/GEO + 2 platforms + daily posting + honest 10-point audit',
+  ['llms.txt', 'docs/llms.txt', 'docs/.nojekyll', 'docs/robots.txt', 'docs/sitemap.xml', 'docs/index.html']
+    .every((rel) => !existsSync(join(REPO, rel)))
+  && ['AEO', 'GEO', 'llms.txt', 'JSON-LD', 'منصتين فقط', 'نشر يومي', 'من 10', 'بلا مجاملات']
+    .every((t) => launchSkill.includes(t) && webBp.includes(t))
+  && launchSkill.includes('noindex') && launchSkill.includes('private, no-store')
   && seoGlossaryTerms.every((term) => {
     const row = glossary.split(/\r?\n/).find((line) => line.includes(`| ${term} |`));
     return Boolean(row) && (row.split('|')[3] || '').trim().split(/\s+/).length <= 15;

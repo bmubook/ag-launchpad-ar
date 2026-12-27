@@ -126,7 +126,6 @@
 | **التبنّي الكامل للمشاريع القائمة وفحص السياق الطويل عبر `SubQ Savant` (`4M` توكن)** | [`docs/adopt-existing-project.md`](docs/adopt-existing-project.md) |
 | **التكامل مع Elephant-Goldfish Model (EGM)** | [`docs/egm-integration.md`](docs/egm-integration.md) |
 | **الاختبارات الفعلية (`1,144` تحققاً في 16 مجموعة) وحقن الأوامر** | [`docs/testing-and-security.md`](docs/testing-and-security.md) |
-| **صفحة المشروع الحية (`SEO`/`AEO`/`GEO`) ودليل النماذج (`llms.txt`)** | [الموقع المباشر](https://bmubook.github.io/ag-launchpad-ar/) · [`llms.txt`](llms.txt) |
 | **الحدود المعروفة لكل بيئة** | [`docs/known-limits.md`](docs/known-limits.md) |
 | **الترجمة والمساهمة والرخصة (`MIT`)** | [`TRANSLATING.md`](TRANSLATING.md) · [`CONTRIBUTING.md`](CONTRIBUTING.md) · [`LICENSE`](LICENSE) |
 

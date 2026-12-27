@@ -110,7 +110,6 @@ node .claude/scripts/guard-install.mjs /path/to/your-project --remove
 |:-----|:-----|
 | **技术蓝图（Web / Flutter / React Native / 后端 / AI 层）** | [`blueprints/README.md`](blueprints/README.md) · [`blueprints/ai-layer.md`](blueprints/ai-layer.md) |
 | **自动化测试（1,144 项断言 / 16 个测试套件）与安全防护** | [`docs/testing-and-security.md`](docs/testing-and-security.md) |
-| **在线主页（`SEO`/`AEO`/`GEO`）与 AI 索引（`llms.txt`）** | [在线页面](https://bmubook.github.io/ag-launchpad-ar/) · [`llms.txt`](llms.txt) |
 | **入门指南、规则与 Hook 机制（阿拉伯语）** | [`SETUP_GUIDE.md`](SETUP_GUIDE.md) · [`docs/how-rules-work.md`](docs/how-rules-work.md) |
 | **想法拆解框架、设计技能与工具审批指南（阿拉伯语）** | [`docs/idea-decomposition.md`](docs/idea-decomposition.md) · [`docs/design-skills.md`](docs/design-skills.md) · [`docs/tool-controls-and-shortcuts.md`](docs/tool-controls-and-shortcuts.md) |
 | **已有项目接入与 `SubQ Savant`（4M 长上下文）、EGM 与已知限制（阿拉伯语）** | [`docs/adopt-existing-project.md`](docs/adopt-existing-project.md) · [`docs/egm-integration.md`](docs/egm-integration.md) · [`docs/known-limits.md`](docs/known-limits.md) |
