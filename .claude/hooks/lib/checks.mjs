@@ -42,16 +42,25 @@ function implicitTypesCommand(dir) {
   return hasNextTypegen(dir) ? `npx --no-install next typegen && ${tsc}` : tsc;
 }
 
+function implicitBiomeCommand(dir, scripts) {
+  if (scripts.lint || scripts['format:check'] || scripts.check) return null;
+  if (!existsSync(join(dir, 'biome.json')) && !existsSync(join(dir, 'biome.jsonc'))) return null;
+  if (!existsSync(join(dir, 'node_modules', '@biomejs', 'biome'))) return null;
+  return 'npx --no-install biome ci .';
+}
+
 function nodeSteps(dir, prefix) {
   const scripts = readJson(join(dir, 'package.json'))?.scripts || {};
   const pm = packageManager(dir);
   const steps = [];
   for (const def of NODE_STEPS) {
     const script = def.scripts.find((s) => scripts[s] && !/no test specified/i.test(scripts[s]));
-    const cmd = script ? `${pm} run ${script}` : def.name === 'types' ? implicitTypesCommand(dir) : null;
+    const biomeCmd = !script && def.name === 'lint' ? implicitBiomeCommand(dir, scripts) : null;
+    const cmd = script ? `${pm} run ${script}` : def.name === 'types' ? implicitTypesCommand(dir) : biomeCmd;
     if (!cmd) continue;
     const fix = def.name === 'format' && scripts.format ? `${pm} run format` : null;
-    steps.push({ ...def, name: prefix + def.name, cmd, cwd: dir, fix });
+    const label = biomeCmd ? 'التنسيق والتدقيق (Biome)' : def.label;
+    steps.push({ ...def, name: prefix + def.name, label, cmd, cwd: dir, fix });
   }
   if (!steps.length && scripts.check) steps.push({ name: `${prefix}check`, label: 'الفحص', cmd: `${pm} run check`, cwd: dir });
   return steps;

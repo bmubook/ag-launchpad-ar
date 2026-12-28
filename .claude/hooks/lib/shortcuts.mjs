@@ -75,8 +75,8 @@ export const SHORTCUTS = [
   { kind: 'placeholder', label: PLACEHOLDER, files: ANY_CODE, match: (text) => PLACEHOLDER_TEXT.test(text) || markedComment(text) },
   // TODO() في Kotlin دالة ترمي استثناء؛ حساسة لحالة الأحرف حتى لا تُحسب todo() في تطبيق مهام
   { kind: 'placeholder', label: PLACEHOLDER, files: /\.kts?$/i, re: /\bTODO\(/ },
-  { kind: 'checks-off', label: 'تعطيل فحص (ts-ignore / eslint-disable / ignore)', files: ANY_CODE,
-    re: /@ts-(ignore|nocheck)\b|eslint-disable\b|\/\/[ \t]*ignore(_for_file)?:|#[ \t]*type:[ \t]*ignore|#[ \t]*noqa\b|(istanbul|v8|c8) ignore|#[ \t]*(pylint|pyright):[ \t]*(disable|ignore)|\/\/[ \t]*nolint\b|#!?\[allow\(|@SuppressWarnings\b|@Suppress\(|#pragma warning disable|@phpstan-ignore|@psalm-suppress|rubocop:disable|swiftlint:disable/ },
+  { kind: 'checks-off', label: 'تعطيل فحص (ts-ignore / eslint-disable / biome-ignore / NOSONAR / ignore)', files: ANY_CODE,
+    re: /@ts-(ignore|nocheck)\b|eslint-disable\b|biome-ignore\b|\bNOSONAR\b|\/\/[ \t]*ignore(_for_file)?:|#[ \t]*type:[ \t]*ignore|#[ \t]*noqa\b|(istanbul|v8|c8) ignore|#[ \t]*(pylint|pyright):[ \t]*(disable|ignore)|\/\/[ \t]*nolint\b|#!?\[allow\(|@SuppressWarnings\b|@Suppress\(|#pragma warning disable|@phpstan-ignore|@psalm-suppress|rubocop:disable|swiftlint:disable/ },
   { kind: 'config-loosened', label: 'إرخاء إعدادات الفحص أو البناء (ignoreBuildErrors / strict: false)', files: /\.(json|[cm]?[jt]s|toml|ini|cfg|csproj|props)$/i,
     re: /ignore(BuildErrors|DuringBuilds)\s*:\s*true|"(strict|noImplicitAny|strictNullChecks)"\s*:\s*false|passWithNoTests|ignore_errors[ \t]*=[ \t]*[Tt]rue|<TreatWarningsAsErrors>\s*false|<Nullable>\s*disable/ },
   { kind: 'test-skip', label: 'اختبار معطّل أو محصور (skip / only)', files: ANY_CODE,

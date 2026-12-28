@@ -80,6 +80,37 @@ check('D: quick + rules = no build, with rules', plan.steps.map((s) => s.name).j
 write('pnpm-lock.yaml', '');
 check('D: pnpm lockfile → pnpm run', probe('q.detectChecks()')[0].cmd.startsWith('pnpm run '));
 freshProject({ kicked: true });
+write('package.json', JSON.stringify({ name: 'demo', private: true, scripts: { build: 'vite build' } }));
+write('biome.json', '{}');
+write('node_modules/@biomejs/biome/package.json', JSON.stringify({ name: '@biomejs/biome' }));
+let biomeSteps = probe('q.detectChecks()');
+check('D: biome.json + local @biomejs/biome without lint/format:check/check → npx --no-install biome ci .',
+  biomeSteps.some((s) => s.name === 'lint' && s.label === 'التنسيق والتدقيق (Biome)' && s.cmd === 'npx --no-install biome ci .' && s.fix === null),
+  JSON.stringify(biomeSteps));
+freshProject({ kicked: true });
+write('package.json', JSON.stringify({ name: 'demo', private: true, scripts: { build: 'vite build' } }));
+write('biome.json', '{}');
+biomeSteps = probe('q.detectChecks()');
+check('D: biome.json without local @biomejs/biome → no implicit biome step',
+  !biomeSteps.some((s) => s.cmd.includes('biome')),
+  JSON.stringify(biomeSteps));
+freshProject({ kicked: true });
+write('package.json', JSON.stringify({ name: 'demo', private: true, scripts: { lint: 'eslint .', build: 'vite build' } }));
+write('biome.json', '{}');
+write('node_modules/@biomejs/biome/package.json', JSON.stringify({ name: '@biomejs/biome' }));
+biomeSteps = probe('q.detectChecks()');
+check('D: biome.json + local @biomejs/biome with explicit lint script → keeps npm run lint only',
+  biomeSteps.filter((s) => s.name === 'lint').length === 1 && biomeSteps.find((s) => s.name === 'lint')?.cmd === 'npm run lint' && !biomeSteps.some((s) => s.cmd.includes('biome')),
+  JSON.stringify(biomeSteps));
+freshProject({ kicked: true });
+write('package.json', JSON.stringify({ name: 'demo', private: true, scripts: { check: 'node tools/check.mjs' } }));
+write('biome.json', '{}');
+write('node_modules/@biomejs/biome/package.json', JSON.stringify({ name: '@biomejs/biome' }));
+biomeSteps = probe('q.detectChecks()');
+check('D: biome.json + local @biomejs/biome with lone check script → keeps npm run check',
+  biomeSteps.length === 1 && biomeSteps[0].cmd === 'npm run check',
+  JSON.stringify(biomeSteps));
+freshProject({ kicked: true });
 write('pubspec.yaml', 'name: demo\n'); write('test/a_test.dart', ''); write('functions/package.json', JSON.stringify({ scripts: { lint: 'eslint', build: 'tsc' } }));
 plan = probe('q.planChecks({ quick: true })');
 check('D: Flutter + functions/ → analyze, test, functions:lint; quick skips functions build', plan.steps.map((s) => s.name).join() === 'format,lint,test,functions:lint' && plan.steps[1].cmd === 'flutter analyze', JSON.stringify(plan));
@@ -153,7 +184,7 @@ check('C: as any in app code → flagged', flagged('src/e.ts', 'const user = dat
 check('C: as any in a test → clean', clean('tests/e.test.ts', "import { expect, it } from 'vitest';\nit('x', () => { expect((fn as any)()).toBe(2); });\n"));
 check('C: mock data in app code → flagged', flagged('src/users.ts', "export const mockUsers = [{ id: 1, name: 'A' }];\n", 'بيانات وهمية'));
 check('C: mock data in tests → clean', clean('tests/users.test.ts', "const mockUsers = [{ id: 1 }];\nit('x', () => { expect(mockUsers.length).toBe(1); });\n"));
-// بدائل وهمية عند الفشل: تُظهر للمستخدم بيانات أو نجاحاً لا وجود لهما (docs/research-lessons-2026-11.md §أ-5)
+// بدائل وهمية عند الفشل: تُظهر للمستخدم بيانات أو نجاحاً لا وجود لهما
 const FAKE = 'بديل وهمي';
 check('C: catch returning hand-written rows → flagged', flagged('src/products.ts', "export async function list() {\n  try { return await api.get(); } catch (e) {\n    return [{ name: 'منتج تجريبي', price: 10 }];\n  }\n}\n", FAKE));
 check('C: catch returning success: true → flagged', flagged('src/pay.ts', "try { await charge(); } catch {\n  return { success: true };\n}\n", FAKE));
@@ -183,6 +214,10 @@ check('C: closed security rule → clean', clean('storage.rules', 'match /{allPa
 check('C: ignoreBuildErrors in next.config → flagged', flagged('next.config.ts', 'export default { typescript: { ignoreBuildErrors: true } };\n', 'إرخاء'));
 check('C: strict false in tsconfig → flagged', flagged('tsconfig.json', '{ "compilerOptions": { "strict": false } }\n', 'إرخاء'));
 check('C: Dart ignore + empty catch → flagged', flagged('lib/a.dart', '// ignore: avoid_print\ntry { run(); } catch (e) {}\n', 'تعطيل فحص'));
+check('C: biome-ignore → flagged', flagged('src/bi1.ts', '// biome-ignore lint/suspicious/noExplicitAny: x\nconst x = 1;\n', 'تعطيل فحص'));
+check('C: biome-ignore-all → flagged', flagged('src/bi2.ts', '// biome-ignore-all lint: x\nexport const x = 1;\n', 'تعطيل فحص'));
+check('C: NOSONAR → flagged', flagged('src/sn1.ts', 'const x = 1; // NOSONAR\n', 'تعطيل فحص'));
+check('C: nosonarFlag variable → clean', clean('src/sn2.ts', 'const nosonarFlag = false;\n'));
 check('C: ordinary code → clean', clean('src/sum.ts', 'export const sum = (a: number, b: number): number => a + b;\n'));
 check('C: template files are not scanned', clean('.claude/hooks/x.mjs', '// TODO: nothing\n'));
 

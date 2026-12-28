@@ -248,7 +248,7 @@ for (const rel of ['docs/beginner-success.md', 'SETUP_GUIDE.md', 'docs/how-rules
   check(`DOCS v4.29 references: ${rel} links idea-decomposition.md and tool-controls-and-shortcuts.md`,
     text.includes('idea-decomposition.md') && text.includes('tool-controls-and-shortcuts.md'));
 }
-check('DOCS version badge: README.ar.md shows Version-4.33', read('README.ar.md').includes('Version-4.33'));
+check('DOCS version badge: README.ar.md shows Version-4.34', read('README.ar.md').includes('Version-4.34'));
 
 // ---------- سدّ الفجوات الهندسية الخمس (v4.30.0)
 const rulesQuality = read('rules_code_quality.md');
@@ -610,5 +610,15 @@ check('SEO AEO GEO AWARENESS v4.33.1: no repo landing site files, and template e
   && gRows.indexOf('تحسين محركات الإجابات') < gRows.indexOf('تحقق التطبيق')
   && gRows.indexOf('خطأ برمجي') < gRows.indexOf('دليل النماذج اللغوية')
   && gRows.indexOf('دليل النماذج اللغوية') < gRows.indexOf('دمج'));
+
+// ---------- دعم Biome ورصد biome-ignore/NOSONAR وخريطة طبقات الجودة المجانية (v4.34.0)
+const qualitySetupSkill = read('.claude/skills/quality-setup/SKILL.md');
+const qualityLayersSection = sectionOf(toolDoc, '### و. طبقات جودة الكود', '## 3. أربع قواعد ذهبية');
+check('QUALITY LAYERS & BIOME v4.34.0: rules, quality-setup, web blueprint, and free-first layers doc',
+  rulesQuality.includes('biome-ignore') && rulesQuality.includes('NOSONAR')
+  && qualitySetupSkill.includes('biome.json')
+  && webBp.includes('Biome')
+  && ['لا نوصي بأي اشتراك مدفوع', 'Superpowers', 'master_rules.md', 'SonarQube', 'CodeRabbit', 'Qodo', 'البند 6']
+    .every((t) => qualityLayersSection.includes(t)));
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) report();
